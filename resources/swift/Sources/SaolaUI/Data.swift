@@ -1,0 +1,75 @@
+import SwiftUI
+
+public struct SUIListItem<Leading: View, Trailing: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+
+    public let headline: String
+    public let supporting: String
+    public let icon: String
+    public let selected: Bool
+    public let disabled: Bool
+    public let layout: SUILayoutProps
+    public let onClick: () -> Void
+    private let leading: () -> Leading
+    private let trailing: () -> Trailing
+
+    public init(
+        headline: String,
+        supporting: String = "",
+        icon: String = "",
+        selected: Bool = false,
+        disabled: Bool = false,
+        layout: SUILayoutProps = .default,
+        onClick: @escaping () -> Void = {},
+        @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
+        @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() }
+    ) {
+        self.headline = headline
+        self.supporting = supporting
+        self.icon = icon
+        self.selected = selected
+        self.disabled = disabled
+        self.layout = layout
+        self.onClick = onClick
+        self.leading = leading
+        self.trailing = trailing
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let fg = selected ? colors.onSecondaryContainer : colors.onSurface
+        Button(action: { if !disabled { onClick() } }) {
+            HStack(spacing: 12) {
+                if Leading.self != EmptyView.self {
+                    leading().foregroundStyle(colors.onSurfaceVariant)
+                } else if !icon.isEmpty {
+                    SUIIcon(name: icon, size: 20, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(headline)
+                        .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
+                        .lineLimit(1)
+                    if !supporting.isEmpty {
+                        Text(supporting)
+                            .font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale))
+                            .foregroundStyle(colors.onSurfaceVariant)
+                            .lineLimit(1)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                trailing().foregroundStyle(colors.onSurfaceVariant)
+            }
+            .foregroundStyle(fg)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .frame(minHeight: 48)
+            .background(Capsule().fill(selected ? colors.secondaryContainer : Color.clear))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .opacity(disabled ? 0.38 : 1)
+        .suiLayout(layout)
+    }
+}

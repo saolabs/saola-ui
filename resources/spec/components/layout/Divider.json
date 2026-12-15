@@ -1,0 +1,23 @@
+{
+  "name": "Divider",
+  "path": "saolaui::layout::Divider",
+  "exportRoot": true,
+  "phase": "U1",
+  "role": "separator",
+  "layoutProps": true,
+  "props": {
+    "inset": { "type": "space", "default": "0" },
+    "vertical": { "type": "boolean", "default": false },
+    "thickness": { "type": "number", "default": 1, "min": 1, "max": 8 }
+  },
+  "events": {},
+  "slots": {},
+  "states": ["enabled"],
+  "tokens": {
+    "color": "color.outlineVariant"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "separator"
+  }
+}

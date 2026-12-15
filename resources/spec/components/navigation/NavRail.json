@@ -1,0 +1,38 @@
+{
+  "name": "NavRail",
+  "path": "saolaui::navigation::NavRail",
+  "exportRoot": true,
+  "phase": "U4",
+  "role": "navigation",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "header": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    },
+    "footer": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "width": 80,
+    "container": "color.surfaceContainer"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

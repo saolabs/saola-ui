@@ -1,0 +1,26 @@
+@viewtype('component')
+@props(
+    padding: string = '0',
+    background: string = '',
+    shape: string = 'none',
+    border: boolean = false,
+    elevation: string = '0',
+    material: string = 'solid',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div
+        class="sui-box {{ suiClass }}"
+        @class({
+            'sui-surface--glass': material == 'glass',
+            'sui-hidden': suiHidden
+        })
+        :style="'padding: ' + (padding == 'xs' ? '4px' : (padding == 'sm' ? '8px' : (padding == 'md' ? '16px' : (padding == 'lg' ? '24px' : (padding == 'xl' ? '32px' : (padding == 'none' ? '0px' : padding + 'px')))))) + '; border-radius: var(--sui-radius-' + shape + '); box-shadow: var(--sui-shadow-' + elevation + ');' + (background ? ' background-color: ' + background + ';' : '') + (border ? ' border: 1px solid var(--sui-color-outline-variant);' : '') + suiLayoutStyle + suiStyle"
+    >
+        @children
+    </div>
+</template>

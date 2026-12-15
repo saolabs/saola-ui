@@ -1,0 +1,21 @@
+{
+  "name": "Spacer",
+  "path": "saolaui::layout::Spacer",
+  "exportRoot": true,
+  "phase": "U1",
+  "role": "none",
+  "layoutProps": true,
+  "props": {
+    "size": { "type": "space", "optional": true }
+  },
+  "events": {},
+  "slots": {},
+  "states": ["enabled"],
+  "tokens": {
+    "space": "space.scale"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

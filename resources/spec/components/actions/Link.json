@@ -1,0 +1,29 @@
+{
+  "name": "Link",
+  "path": "saolaui::actions::Link",
+  "exportRoot": true,
+  "phase": "U2",
+  "role": "link",
+  "layoutProps": true,
+  "props": {
+    "to": { "type": "route", "required": true },
+    "params": { "type": "object", "optional": true },
+    "external": { "type": "boolean", "default": false },
+    "underline": { "type": "enum", "values": ["hover", "always", "none"], "default": "hover" },
+    "disabled": { "type": "boolean", "default": false }
+  },
+  "events": {
+    "click": { "payload": null, "when": "khi nhấn link" }
+  },
+  "slots": {
+    "default": { "content": "inline", "required": true, "many": true }
+  },
+  "states": ["enabled", "hovered", "focused", "pressed", "disabled"],
+  "tokens": {
+    "color": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "slot.default"
+  }
+}

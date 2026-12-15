@@ -1,0 +1,2 @@
+@viewtype('component')
+<template><em class="sui-em">@children</em></template>

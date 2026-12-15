@@ -1,0 +1,16 @@
+@viewtype('component')
+@props(
+    size: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div
+        class="sui-spacer {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :style="(size ? 'width: ' + (size == 'xs' ? '4px' : (size == 'sm' ? '8px' : (size == 'md' ? '16px' : (size == 'lg' ? '24px' : (size == 'xl' ? '32px' : size + 'px'))))) + '; height: ' + (size == 'xs' ? '4px' : (size == 'sm' ? '8px' : (size == 'md' ? '16px' : (size == 'lg' ? '24px' : (size == 'xl' ? '32px' : size + 'px'))))) + ';' : 'flex: 1 1 0%;') + suiLayoutStyle + suiStyle"
+    ></div>
+</template>

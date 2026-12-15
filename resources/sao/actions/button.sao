@@ -1,0 +1,49 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    variant: string = 'filled',
+    size: string = 'md',
+    disabled: boolean = false,
+    loading: boolean = false,
+    icon: string = '',
+    trailingIcon: string = '',
+    fullWidth: boolean = false,
+    type: string = 'button',
+    press: string = 'inherit',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button
+        :type="type"
+        class="sui-btn {{ suiClass }}"
+        @class({
+            'sui-btn--filled': variant == 'filled',
+            'sui-btn--tonal': variant == 'tonal',
+            'sui-btn--outlined': variant == 'outlined',
+            'sui-btn--text': variant == 'text',
+            'sui-btn--elevated': variant == 'elevated',
+            'sui-btn--glass': variant == 'glass',
+            'sui-hidden': suiHidden
+        })
+        @disabled(disabled || loading)
+        :data-press="press"
+        :style="'height: calc(var(--sui-control-' + size + ') + var(--sui-density-delta, 0px)); min-height: var(--sui-control-' + size + ');' + (fullWidth ? ' width: 100%;' : '') + suiLayoutStyle + suiStyle"
+        @click(!disabled && !loading && $view.emit('click'))
+    >
+        @if(icon)
+            <Icon :name="icon" :size="18" />
+        @endif
+        @if(loading)
+            <span>...</span>
+        @else
+            <span>@children</span>
+        @endif
+        @if(trailingIcon)
+            <Icon :name="trailingIcon" :size="18" />
+        @endif
+    </button>
+</template>

@@ -1,0 +1,29 @@
+{
+  "name": "Box",
+  "path": "saolaui::layout::Box",
+  "exportRoot": true,
+  "phase": "U1",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "padding": { "type": "space", "default": "0" },
+    "background": { "type": "string", "optional": true },
+    "shape": { "type": "enum", "values": ["none", "xs", "sm", "md", "lg", "xl", "full"], "default": "none" },
+    "border": { "type": "boolean", "default": false },
+    "elevation": { "type": "enum", "values": ["0", "1", "2", "3", "4", "5"], "default": "0" },
+    "material": { "type": "enum", "values": ["solid", "tonal", "glass"], "default": "solid" }
+  },
+  "events": {},
+  "slots": {
+    "default": { "content": "block", "required": false, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "space": "space.scale",
+    "shape": "shape.radius"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

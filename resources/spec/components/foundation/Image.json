@@ -1,0 +1,31 @@
+{
+  "name": "Image",
+  "path": "saolaui::foundation::Image",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "img",
+  "layoutProps": true,
+  "props": {
+    "src": { "type": "string", "required": true },
+    "alt": { "type": "string", "default": "" },
+    "fit": { "type": "enum", "values": ["cover", "contain", "fill", "none"], "default": "cover" },
+    "ratio": { "type": "number", "optional": true, "min": 0.1 },
+    "placeholder": { "type": "string", "optional": true },
+    "lazy": { "type": "boolean", "default": true },
+    "shape": { "type": "enum", "values": ["none", "xs", "sm", "md", "lg", "xl", "full"], "default": "none" }
+  },
+  "events": {
+    "load": { "payload": null, "when": "ảnh tải xong" },
+    "error": { "payload": null, "when": "tải ảnh thất bại" }
+  },
+  "slots": {},
+  "states": ["enabled", "loading", "error"],
+  "tokens": {
+    "shape": "shape.radius",
+    "placeholder": "color.surfaceContainerHighest"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "alt"
+  }
+}

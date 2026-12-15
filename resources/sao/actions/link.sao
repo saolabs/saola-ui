@@ -1,0 +1,32 @@
+@viewtype('component')
+@props(
+    to: string = '',
+    params: any = {},
+    external: boolean = false,
+    underline: string = 'hover',
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <a
+        class="sui-link {{ suiClass }}"
+        @class({
+            'sui-link--hover': underline == 'hover',
+            'sui-link--always': underline == 'always',
+            'sui-link--none': underline == 'none',
+            'sui-link--disabled': disabled,
+            'sui-hidden': suiHidden
+        })
+        :href="disabled ? null : (external ? to : href(to, params))"
+        :target="external ? '_blank' : null"
+        :rel="external ? 'noopener noreferrer' : null"
+        :style="suiLayoutStyle + suiStyle"
+        @click(!disabled && $view.emit('click'))
+    >
+        @children
+    </a>
+</template>

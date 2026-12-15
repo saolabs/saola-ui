@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "press": {
+    "default": "ripple",
+    "modes": ["ripple", "fade", "none"]
+  },
+  "styles": {
+    "saola": { "press": "ripple", "radiusScale": 1.0, "fontWeightBoost": 0 },
+    "glass": { "press": "ripple", "radiusScale": 1.5, "fontWeightBoost": 0 },
+    "cupertino": { "press": "fade", "radiusScale": 1.5, "fontWeightBoost": 100 }
+  },
+  "densities": {
+    "comfortable": { "controlDelta": 0, "paddingDelta": 0 },
+    "compact": { "controlDelta": -8, "paddingDelta": -4 }
+  }
+}

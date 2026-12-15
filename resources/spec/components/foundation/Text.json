@@ -1,0 +1,48 @@
+{
+  "name": "Text",
+  "path": "saolaui::foundation::Text",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "text",
+  "layoutProps": true,
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "displayLarge", "displayMedium", "displaySmall",
+        "headlineLarge", "headlineMedium", "headlineSmall",
+        "titleLarge", "titleMedium", "titleSmall",
+        "bodyLarge", "bodyMedium", "bodySmall",
+        "labelLarge", "labelMedium", "labelSmall"
+      ],
+      "default": "bodyMedium"
+    },
+    "color": {
+      "type": "enum",
+      "values": [
+        "onSurface", "onSurfaceVariant", "primary", "onPrimary",
+        "secondary", "tertiary", "error", "success", "warning", "info", "inherit"
+      ],
+      "default": "onSurface"
+    },
+    "weight": { "type": "enum", "values": ["400", "500", "600", "700", "regular", "medium", "semibold", "bold"], "optional": true },
+    "align": { "type": "enum", "values": ["start", "center", "end", "justify"], "default": "start" },
+    "maxLines": { "type": "number", "optional": true, "min": 1 },
+    "ellipsis": { "type": "boolean", "default": false },
+    "selectable": { "type": "boolean", "default": false },
+    "tabularNums": { "type": "boolean", "default": false }
+  },
+  "events": {},
+  "slots": {
+    "default": { "content": "inline", "required": true, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "roles": "typography.roles",
+    "fontFamily": "typography.fontFamily"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "slot.default"
+  }
+}

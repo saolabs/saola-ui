@@ -1,0 +1,22 @@
+@viewtype('component')
+@props(
+    gap: string = '0',
+    align: string = 'center',
+    justify: string = 'start',
+    padding: string = '0',
+    wrap: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div
+        class="sui-row {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :style="'gap: ' + (gap == 'xs' ? '4px' : (gap == 'sm' ? '8px' : (gap == 'md' ? '16px' : (gap == 'lg' ? '24px' : (gap == 'xl' ? '32px' : (gap == 'none' ? '0px' : gap + 'px')))))) + '; padding: ' + (padding == 'xs' ? '4px' : (padding == 'sm' ? '8px' : (padding == 'md' ? '16px' : (padding == 'lg' ? '24px' : (padding == 'xl' ? '32px' : (padding == 'none' ? '0px' : padding + 'px')))))) + '; align-items: ' + (align == 'start' ? 'flex-start' : (align == 'end' ? 'flex-end' : align)) + '; justify-content: ' + (justify == 'start' ? 'flex-start' : (justify == 'end' ? 'flex-end' : (justify == 'between' ? 'space-between' : (justify == 'around' ? 'space-around' : (justify == 'evenly' ? 'space-evenly' : justify))))) + '; flex-wrap: ' + (wrap ? 'wrap' : 'nowrap') + ';' + suiLayoutStyle + suiStyle"
+    >
+        @children
+    </div>
+</template>

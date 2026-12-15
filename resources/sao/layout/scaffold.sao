@@ -1,0 +1,35 @@
+@viewtype('component')
+@props(
+    drawerOpen: boolean = false,
+    sidebarWidth: number = 280,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Từ 900px: rail + sidebar cố định, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar thành ngăn kéo. Ngưỡng nằm ở CSS (.sui-scaffold). --}}
+<template>
+    <div
+        class="sui-scaffold {{ suiClass }}"
+        @class({ 'sui-scaffold--open': drawerOpen, 'sui-hidden': suiHidden })
+        :style="'--sui-sidebar-w: ' + sidebarWidth + 'px;' + suiLayoutStyle + suiStyle"
+    >
+        @if(@hasSlot('rail'))
+            <div class="sui-scaffold__rail">@slot('rail')</div>
+        @endif
+        @if(@hasSlot('sidebar'))
+            <aside class="sui-scaffold__sidebar">@slot('sidebar')</aside>
+            <div class="sui-scaffold__scrim" @click($view.emit('drawerClose'))></div>
+        @endif
+        <div class="sui-scaffold__main">
+            @if(@hasSlot('topBar'))
+                <div class="sui-scaffold__top">@slot('topBar')</div>
+            @endif
+            <div class="sui-scaffold__content">@children</div>
+            @if(@hasSlot('bottomBar'))
+                <div class="sui-scaffold__bottom">@slot('bottomBar')</div>
+            @endif
+        </div>
+    </div>
+</template>

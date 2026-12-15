@@ -1,0 +1,32 @@
+@viewtype('component')
+@props(
+    material: string = 'solid',
+    elevation: string = '0',
+    shape: string = 'md',
+    border: boolean = false,
+    tone: string = 'surface',
+    padding: string = '0',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div
+        class="sui-surface {{ suiClass }}"
+        @class({
+            'sui-surface--glass': material == 'glass',
+            'sui-hidden': suiHidden
+        })
+        :style="'background-color: var(--sui-color-' + (tone == 'surfaceContainerLowest' ? 'surface-container-lowest' : (tone == 'surfaceContainerLow' ? 'surface-container-low' : (tone == 'surfaceContainer' ? 'surface-container' : (tone == 'surfaceContainerHigh' ? 'surface-container-high' : (tone == 'surfaceContainerHighest' ? 'surface-container-highest' : (tone == 'primaryContainer' ? 'primary-container' : (tone == 'secondaryContainer' ? 'secondary-container' : (tone == 'tertiaryContainer' ? 'tertiary-container' : (tone == 'errorContainer' ? 'error-container' : 'surface'))))))))) + '); box-shadow: var(--sui-shadow-' + elevation + '); border-radius: var(--sui-radius-' + shape + '); padding: ' + (padding == 'xs' ? '4px' : (padding == 'sm' ? '8px' : (padding == 'md' ? '16px' : (padding == 'lg' ? '24px' : (padding == 'xl' ? '32px' : (padding == 'none' ? '0px' : padding + 'px')))))) + ';' + (border ? ' border: 1px solid var(--sui-color-outline-variant);' : '') + suiLayoutStyle + suiStyle"
+    >
+        @if(@hasSlot('header'))
+            <div class="sui-surface__header">@slot('header')</div>
+        @endif
+        <div class="sui-surface__body">@children</div>
+        @if(@hasSlot('footer'))
+            <div class="sui-surface__footer">@slot('footer')</div>
+        @endif
+    </div>
+</template>

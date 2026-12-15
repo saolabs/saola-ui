@@ -1,0 +1,11 @@
+@viewtype('component')
+@props(
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <nav class="sui-nav-bar {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">@children</nav>
+</template>

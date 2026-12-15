@@ -1,0 +1,44 @@
+{
+  "name": "ScrollView",
+  "path": "saolaui::layout::ScrollView",
+  "exportRoot": true,
+  "phase": "U1",
+  "role": "scroll",
+  "layoutProps": true,
+  "props": {
+    "anchor": {
+      "type": "enum",
+      "values": [
+        "top",
+        "bottom"
+      ],
+      "default": "top"
+    },
+    "padding": {
+      "type": "space",
+      "default": "0"
+    },
+    "gap": {
+      "type": "space",
+      "default": "0"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "anchor": "bottom = bám đáy khi nội dung thêm (danh sách tin nhắn)"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

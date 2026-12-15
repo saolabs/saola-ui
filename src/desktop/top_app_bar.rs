@@ -1,0 +1,20 @@
+use super::{LayoutProps, Node, styled, text_node};
+
+#[derive(Clone, Debug, Default)]
+pub struct Props {
+    pub title: String,
+    pub layout: LayoutProps,
+}
+
+pub fn render(props: &Props, key: impl Into<String>, leading: Vec<Node>, trailing: Vec<Node>) -> Node {
+    let key = key.into();
+    let mut title = text_node(format!("{key}-t"), props.title.clone());
+    title.style.set("font-size", "22px");
+    title.style.set("flex-grow", "1");
+    let mut children = leading;
+    children.push(title);
+    children.extend(trailing);
+    let mut node = styled("header", key, &[("display", "flex"), ("flex-direction", "row"), ("align-items", "center"), ("gap", "4px"), ("height", "64px"), ("padding", "0 4px")], children);
+    props.layout.apply(&mut node.style);
+    node
+}

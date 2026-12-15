@@ -1,0 +1,21 @@
+@viewtype('component')
+@props(
+    anchor: string = 'top',
+    padding: string = '0',
+    gap: string = '0',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- anchor="bottom": khung column-reverse nên trình duyệt tự cuộn tới đáy và bám đáy khi thêm nội dung --}}
+<template>
+    <div
+        class="sui-scroll sui-scroll--{{ anchor }} {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :style="suiLayoutStyle + suiStyle"
+    >
+        <div class="sui-scroll__inner" :style="'gap: var(--sui-space-' + gap + ', ' + gap + 'px); padding: var(--sui-space-' + padding + ', ' + padding + 'px);'">@children</div>
+    </div>
+</template>

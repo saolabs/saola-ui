@@ -1,0 +1,32 @@
+@viewtype('component')
+@props(
+    src: string = '',
+    alt: string = '',
+    fit: string = 'cover',
+    ratio: number = 0,
+    placeholder: string = '',
+    lazy: boolean = true,
+    shape: string = 'none',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div
+        class="sui-image-wrap {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :style="'border-radius: var(--sui-radius-' + shape + ');' + (ratio > 0 ? ' aspect-ratio: ' + ratio + ';' : '') + (placeholder ? ' background-color: ' + placeholder + ';' : '') + suiLayoutStyle + suiStyle"
+    >
+        <img
+            class="sui-image"
+            :src="src"
+            :alt="alt"
+            :loading="lazy ? 'lazy' : 'eager'"
+            :style="'object-fit: ' + fit"
+            @load($view.emit('load'))
+            @error($view.emit('error'))
+        />
+    </div>
+</template>

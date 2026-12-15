@@ -1,0 +1,144 @@
+package dev.saola.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+
+@Immutable
+data class SUIThemeState(
+    val mode: SUIMode = SUIMode.SYSTEM,
+    val density: SUIDensity = SUIDensity.COMFORTABLE,
+    val style: SUIStyle = SUIStyle.SAOLA,
+    val fontScale: Float = 1.0f,
+    val radiusScale: Float = 1.0f,
+    val motion: String = "normal",
+    val press: String = "ripple",
+    val dark: Boolean = false,
+    val colors: SUIColorScheme = SUIColorScheme.light,
+    /** Seed của bảng màu (`null` = bảng sinh sẵn); Theme lồng không đặt `seed` thì kế thừa. */
+    val seed: String? = null,
+) {
+    val densityDeltaDp: Float get() = if (density == SUIDensity.COMPACT) -4f else 0f
+
+    fun resolveColor(role: String, fallback: Color = colors.onSurface): Color {
+        if (role == "inherit") return fallback
+        if (role.startsWith("#")) return parseHexColor(role) ?: fallback
+        return colors.role(role)
+    }
+}
+
+val LocalSUITheme = compositionLocalOf { SUIThemeState() }
+
+internal fun parseHexColor(raw: String): Color? {
+    val s = raw.trim()
+    if (!s.startsWith("#")) return null
+    val hex = s.drop(1)
+    return try {
+        when (hex.length) {
+            6 -> {
+                val rgb = hex.toLong(16).toInt()
+                Color(
+                    red = ((rgb shr 16) and 0xff) / 255f,
+                    green = ((rgb shr 8) and 0xff) / 255f,
+                    blue = (rgb and 0xff) / 255f,
+                    alpha = 1f,
+                )
+            }
+            8 -> {
+                val rgba = hex.toLong(16)
+                Color(
+                    red = ((rgba shr 24) and 0xff).toInt() / 255f,
+                    green = ((rgba shr 16) and 0xff).toInt() / 255f,
+                    blue = ((rgba shr 8) and 0xff).toInt() / 255f,
+                    alpha = (rgba and 0xff).toInt() / 255f,
+                )
+            }
+            else -> null
+        }
+    } catch (_: Throwable) {
+        null
+    }
+}
+
+internal fun parseMode(name: String?): SUIMode? = when (name?.lowercase()) {
+    "system" -> SUIMode.SYSTEM
+    "light" -> SUIMode.LIGHT
+    "dark" -> SUIMode.DARK
+    "contrast" -> SUIMode.CONTRAST
+    else -> null
+}
+
+internal fun parseDensity(name: String?): SUIDensity? = when (name?.lowercase()) {
+    "comfortable" -> SUIDensity.COMFORTABLE
+    "compact" -> SUIDensity.COMPACT
+    else -> null
+}
+
+internal fun parseStyle(name: String?): SUIStyle? = when (name?.lowercase()) {
+    "saola" -> SUIStyle.SAOLA
+    "glass" -> SUIStyle.GLASS
+    "cupertino" -> SUIStyle.CUPERTINO
+    else -> null
+}
+
+@Composable
+fun SUITheme(
+    seed: String? = null,
+    mode: String? = null,
+    density: String? = null,
+    style: String? = null,
+    fontScale: Double? = null,
+    radiusScale: Double? = null,
+    motion: String? = null,
+    press: String? = null,
+    content: @Composable () -> Unit,
+) {
+    val parent = LocalSUITheme.current
+    val nextMode = parseMode(mode) ?: parent.mode
+    val sysDark = isSystemInDarkTheme()
+    val (base, isDark) = when (nextMode) {
+        SUIMode.LIGHT -> SUIColorScheme.light to false
+        SUIMode.DARK -> SUIColorScheme.dark to true
+        SUIMode.CONTRAST -> SUIColorScheme.contrast to false
+        SUIMode.SYSTEM -> if (sysDark) SUIColorScheme.dark to true else SUIColorScheme.light to false
+    }
+    // seed khác seed mặc định: bảng suy từ seed (cùng công thức với web); seed hỏng thì giữ bảng sinh sẵn
+    val nextSeed = seed ?: parent.seed
+    val modeIndex = when {
+        nextMode == SUIMode.CONTRAST -> 2
+        isDark -> 1
+        else -> 0
+    }
+    val colors = nextSeed
+        ?.takeIf { !it.equals(SUI_DEFAULT_SEED, ignoreCase = true) }
+        ?.let { remember(it, modeIndex) { SUIColorScheme.seeded(it, modeIndex) } }
+        ?: base
+    val next = SUIThemeState(
+        mode = nextMode,
+        density = parseDensity(density) ?: parent.density,
+        style = parseStyle(style) ?: parent.style,
+        fontScale = fontScale?.toFloat() ?: parent.fontScale,
+        radiusScale = radiusScale?.toFloat() ?: parent.radiusScale,
+        motion = motion ?: parent.motion,
+        press = press ?: parent.press,
+        dark = isDark,
+        colors = colors,
+        seed = nextSeed,
+    )
+    CompositionLocalProvider(
+        LocalSUITheme provides next,
+        LocalContentColor provides colors.onSurface,
+    ) {
+        Box(modifier = Modifier.background(colors.surface)) {
+            content()
+        }
+    }
+}

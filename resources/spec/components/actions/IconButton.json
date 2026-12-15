@@ -1,0 +1,80 @@
+{
+  "name": "IconButton",
+  "path": "saolaui::actions::IconButton",
+  "exportRoot": true,
+  "phase": "U2",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "icon": {
+      "type": "icon"
+    },
+    "label": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "standard",
+        "filled",
+        "tonal",
+        "outlined"
+      ],
+      "default": "standard"
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "shape": "shape.radius.full",
+    "size": {
+      "sm": 32,
+      "md": 40,
+      "lg": 48
+    },
+    "standard": {
+      "content": "color.onSurfaceVariant",
+      "selected": "color.primary"
+    },
+    "filled": {
+      "container": "color.primary",
+      "content": "color.onPrimary"
+    },
+    "tonal": {
+      "container": "color.secondaryContainer",
+      "content": "color.onSecondaryContainer"
+    },
+    "outlined": {
+      "border": "color.outline"
+    }
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label (bắt buộc: nút chỉ có icon)"
+  }
+}

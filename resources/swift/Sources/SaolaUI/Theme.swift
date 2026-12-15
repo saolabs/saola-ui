@@ -1,0 +1,223 @@
+import SwiftUI
+
+public struct SUIThemeContext: Sendable {
+    public var mode: SUIMode
+    public var density: SUIDensity
+    public var style: SUIStyle
+    public var fontScale: CGFloat
+    public var radiusScale: CGFloat
+    public var motion: String
+    public var press: SUIPressMode
+    /// Seed của bảng màu (`nil` = bảng sinh sẵn); Theme lồng không đặt `seed` thì kế thừa.
+    public let seed: String?
+    /// Bảng suy từ seed (light, dark, contrast), tính một lần khi tạo context; `nil` = dùng bảng sinh sẵn.
+    private let seeded: (light: SUIColorScheme, dark: SUIColorScheme, contrast: SUIColorScheme)?
+
+    public init(
+        seed: String? = nil,
+        mode: SUIMode = .system,
+        density: SUIDensity = .comfortable,
+        style: SUIStyle = .saola,
+        fontScale: CGFloat = 1.0,
+        radiusScale: CGFloat = 1.0,
+        motion: String = "normal",
+        press: SUIPressMode = .fade
+    ) {
+        self.mode = mode
+        self.density = density
+        self.style = style
+        self.fontScale = fontScale
+        self.radiusScale = radiusScale
+        self.motion = motion
+        self.press = press
+        self.seed = seed
+        // seed khác seed mặc định: bảng suy từ seed (cùng công thức với web); seed hỏng thì giữ bảng sinh sẵn
+        if let seed, seed.lowercased() != suiDefaultSeed,
+           let l = SUIColorScheme.seeded(seed, mode: 0), let d = SUIColorScheme.seeded(seed, mode: 1), let c = SUIColorScheme.seeded(seed, mode: 2) {
+            self.seeded = (l, d, c)
+        } else {
+            self.seeded = nil
+        }
+    }
+
+    public func colors(systemScheme: ColorScheme) -> SUIColorScheme {
+        let (light, dark, contrast) = seeded ?? (SUIColorScheme.light, SUIColorScheme.dark, SUIColorScheme.contrast)
+        switch mode {
+        case .light: return light
+        case .dark: return dark
+        case .contrast: return contrast
+        case .system: return systemScheme == .dark ? dark : light
+        }
+    }
+
+    public func color(_ role: String, systemScheme: ColorScheme) -> Color {
+        if role == "inherit" { return .primary }
+        if role.hasPrefix("#") || role.hasPrefix("rgb") {
+            return SUIColorParse.parse(role) ?? colors(systemScheme: systemScheme).onSurface
+        }
+        return colors(systemScheme: systemScheme).role(role)
+    }
+
+    public var densityDelta: CGFloat {
+        density == .compact ? -4 : 0
+    }
+
+    public var effectivePress: SUIPressMode {
+        if press != .inherit { return press }
+        return .fade
+    }
+}
+
+private struct SUIThemeKey: EnvironmentKey {
+    static let defaultValue = SUIThemeContext()
+}
+
+private struct SUIThemeNestedKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+public extension EnvironmentValues {
+    var suiTheme: SUIThemeContext {
+        get { self[SUIThemeKey.self] }
+        set { self[SUIThemeKey.self] = newValue }
+    }
+
+    /// Đã nằm trong một `SUITheme`: chỉ Theme ngoài cùng quyết định sáng/tối của cửa sổ (thanh tiêu đề, thanh trạng thái).
+    fileprivate var suiThemeNested: Bool {
+        get { self[SUIThemeNestedKey.self] }
+        set { self[SUIThemeNestedKey.self] = newValue }
+    }
+}
+
+public struct SUITheme<Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var parentTheme
+    @Environment(\.suiThemeNested) private var nested
+
+    public let seed: String?
+    public let mode: SUIMode?
+    public let density: SUIDensity?
+    public let style: SUIStyle?
+    public let fontScale: CGFloat?
+    public let radiusScale: CGFloat?
+    public let motion: String?
+    public let press: SUIPressMode?
+    private let content: () -> Content
+
+    public init(
+        seed: String? = nil,
+        mode: String? = nil,
+        density: String? = nil,
+        style: String? = nil,
+        fontScale: Double? = nil,
+        radiusScale: Double? = nil,
+        motion: String? = nil,
+        press: String? = nil,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.seed = seed
+        self.mode = mode.flatMap { SUIMode(rawValue: $0) }
+        self.density = density.flatMap { SUIDensity(rawValue: $0) }
+        self.style = style.flatMap { SUIStyle(rawValue: $0) }
+        self.fontScale = fontScale.map { CGFloat($0) }
+        self.radiusScale = radiusScale.map { CGFloat($0) }
+        self.motion = motion
+        self.press = press.flatMap { SUIPressMode(rawValue: $0) }
+        self.content = content
+    }
+
+    private var resolved: SUIThemeContext {
+        SUIThemeContext(
+            seed: seed ?? parentTheme.seed,
+            mode: mode ?? parentTheme.mode,
+            density: density ?? parentTheme.density,
+            style: style ?? parentTheme.style,
+            fontScale: fontScale ?? parentTheme.fontScale,
+            radiusScale: radiusScale ?? parentTheme.radiusScale,
+            motion: motion ?? parentTheme.motion,
+            press: press ?? parentTheme.press
+        )
+    }
+
+    private var explicitColorScheme: ColorScheme? {
+        switch resolved.mode {
+        case .light, .contrast: return .light
+        case .dark: return .dark
+        case .system: return nil
+        }
+    }
+
+    public var body: some View {
+        let ctx = resolved
+        let colors = ctx.colors(systemScheme: explicitColorScheme ?? systemScheme)
+        content()
+            .environment(\.suiTheme, ctx)
+            .environment(\.suiThemeNested, true)
+            .foregroundStyle(colors.onSurface)
+            .background(colors.surface)
+            #if os(macOS)
+            // Theme ngoài cùng tô thanh tiêu đề theo màu của nó (chỉ khi trang này hiện); Theme lồng chỉ đổi màu vùng của nó.
+            // Không dùng preferredColorScheme/NSWindow.appearance: trên macOS cửa sổ và các màn khác kẹt ở dark sau khi rời trang.
+            .modifier(SUIWindowToolbar(enabled: !nested && explicitColorScheme != nil, background: colors.surface, scheme: explicitColorScheme))
+            #else
+            .preferredColorScheme(explicitColorScheme)
+            #endif
+    }
+}
+
+
+#if os(macOS)
+private struct SUIWindowToolbar: ViewModifier {
+    let enabled: Bool
+    let background: Color
+    let scheme: ColorScheme?
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .toolbarBackground(background, for: .windowToolbar)
+                .toolbarBackground(.visible, for: .windowToolbar)
+                .toolbarColorScheme(scheme, for: .windowToolbar)
+                // chữ tiêu đề cửa sổ không theo toolbarColorScheme trên macOS: chữ đen trên nền tối, nên ẩn đi
+                .modifier(HideWindowTitle(enabled: scheme == .dark))
+        } else {
+            content
+        }
+    }
+
+    private struct HideWindowTitle: ViewModifier {
+        let enabled: Bool
+
+        func body(content: Content) -> some View {
+            if enabled, #available(macOS 15, *) {
+                content.toolbar(removing: .title)
+            } else {
+                content
+            }
+        }
+    }
+}
+#endif
+
+public enum SUIColorParse {
+    public static func parse(_ raw: String) -> Color? {
+        let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if s.hasPrefix("#") {
+            let hex = String(s.dropFirst())
+            if hex.count == 6, let val = UInt64(hex, radix: 16) {
+                let r = Double((val >> 16) & 0xff) / 255.0
+                let g = Double((val >> 8) & 0xff) / 255.0
+                let b = Double(val & 0xff) / 255.0
+                return Color(red: r, green: g, blue: b)
+            }
+            if hex.count == 8, let val = UInt64(hex, radix: 16) {
+                let r = Double((val >> 24) & 0xff) / 255.0
+                let g = Double((val >> 16) & 0xff) / 255.0
+                let b = Double((val >> 8) & 0xff) / 255.0
+                let a = Double(val & 0xff) / 255.0
+                return Color(red: r, green: g, blue: b, opacity: a)
+            }
+        }
+        return nil
+    }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saola.dev/schemas/saola-ui/component.schema.json",
+  "title": "Saola UI Component Spec",
+  "type": "object",
+  "required": ["name", "path", "role", "props", "events", "slots", "states", "tokens", "a11y"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "path": { "type": "string", "pattern": "^saolaui::([a-z]+::)*[A-Z][A-Za-z0-9]*$" },
+    "exportRoot": { "type": "boolean" },
+    "phase": { "type": "string", "pattern": "^U[0-7]$" },
+    "role": { "type": "string" },
+    "layoutProps": { "type": "boolean", "default": true },
+    "model": {
+      "type": "object",
+      "required": ["prop", "event"],
+      "properties": {
+        "prop": { "type": "string" },
+        "event": { "type": "string" }
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["prop", "event"],
+        "properties": {
+          "prop": { "type": "string" },
+          "event": { "type": "string" }
+        }
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["string", "boolean", "number", "enum", "icon", "space", "dimension", "route", "object", "array", "any"]
+          },
+          "values": { "type": "array", "items": { "type": "string" } },
+          "default": {},
+          "optional": { "type": "boolean" },
+          "required": { "type": "boolean" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "payload": { "type": ["string", "null"] },
+          "when": { "type": "string" }
+        }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "content": { "type": "string", "enum": ["inline", "block", "icon", "any"] },
+          "required": { "type": "boolean" },
+          "many": { "type": "boolean" }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tokens": { "type": "object" },
+    "a11y": {
+      "type": "object",
+      "properties": {
+        "minTarget": { "type": "number" },
+        "label": { "type": "string" }
+      }
+    }
+  }
+}

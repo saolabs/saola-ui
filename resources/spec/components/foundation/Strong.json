@@ -1,0 +1,21 @@
+{
+  "name": "Strong",
+  "path": "saolaui::foundation::Strong",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "strong",
+  "layoutProps": false,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": { "content": "inline", "required": true, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "weight": 700
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "slot.default"
+  }
+}

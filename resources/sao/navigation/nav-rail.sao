@@ -1,0 +1,19 @@
+@viewtype('component')
+@props(
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <nav class="sui-nav-rail {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(@hasSlot('header'))
+            <div class="sui-nav-rail__header">@slot('header')</div>
+        @endif
+        <div class="sui-nav-rail__items">@children</div>
+        @if(@hasSlot('footer'))
+            <div class="sui-nav-rail__footer">@slot('footer')</div>
+        @endif
+    </nav>
+</template>

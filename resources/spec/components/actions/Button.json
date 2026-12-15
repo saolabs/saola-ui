@@ -1,0 +1,41 @@
+{
+  "name": "Button",
+  "path": "saolaui::actions::Button",
+  "exportRoot": true,
+  "phase": "U2",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "variant": { "type": "enum", "values": ["filled", "tonal", "outlined", "text", "elevated", "glass"], "default": "filled" },
+    "size": { "type": "enum", "values": ["sm", "md", "lg"], "default": "md" },
+    "disabled": { "type": "boolean", "default": false },
+    "loading": { "type": "boolean", "default": false },
+    "icon": { "type": "icon", "optional": true },
+    "trailingIcon": { "type": "icon", "optional": true },
+    "fullWidth": { "type": "boolean", "default": false },
+    "type": { "type": "enum", "values": ["button", "submit"], "default": "button" },
+    "press": { "type": "enum", "values": ["inherit", "ripple", "fade", "none"], "default": "inherit" }
+  },
+  "events": {
+    "click": { "payload": null, "when": "chạm/nhấp rồi nhả trong vùng; Enter hoặc Space khi có focus; không phát khi disabled/loading" }
+  },
+  "slots": {
+    "default": { "content": "inline", "required": true, "many": true }
+  },
+  "states": ["enabled", "hovered", "focused", "pressed", "disabled", "loading"],
+  "tokens": {
+    "height": { "sm": "space.control.sm", "md": "space.control.md", "lg": "space.control.lg" },
+    "shape": "shape.radius.full",
+    "label": "typography.roles.labelLarge",
+    "filled": { "container": "color.primary", "content": "color.onPrimary" },
+    "tonal": { "container": "color.secondaryContainer", "content": "color.onSecondaryContainer" },
+    "outlined": { "border": "color.outline", "content": "color.primary" },
+    "text": { "content": "color.primary" },
+    "elevated": { "container": "color.surfaceContainerLow", "content": "color.primary" },
+    "disabled": { "containerOpacity": 0.12, "contentOpacity": 0.38 }
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "slot.default | aria-label"
+  }
+}

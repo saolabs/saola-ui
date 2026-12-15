@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "radius": {
+    "none": 0,
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 28,
+    "full": 9999
+  },
+  "smoothing": {
+    "saola": 0.0,
+    "glass": 0.6,
+    "cupertino": 0.6
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "levels": {
+    "0": { "key": { "y": 0, "blur": 0, "spread": 0, "alpha": 0.0 }, "ambient": { "y": 0, "blur": 0, "spread": 0, "alpha": 0.0 } },
+    "1": { "key": { "y": 1, "blur": 2, "spread": 0, "alpha": 0.30 }, "ambient": { "y": 1, "blur": 3, "spread": 1, "alpha": 0.15 } },
+    "2": { "key": { "y": 1, "blur": 2, "spread": 0, "alpha": 0.30 }, "ambient": { "y": 2, "blur": 6, "spread": 2, "alpha": 0.15 } },
+    "3": { "key": { "y": 1, "blur": 3, "spread": 0, "alpha": 0.30 }, "ambient": { "y": 4, "blur": 8, "spread": 3, "alpha": 0.15 } },
+    "4": { "key": { "y": 2, "blur": 3, "spread": 0, "alpha": 0.30 }, "ambient": { "y": 6, "blur": 10, "spread": 4, "alpha": 0.15 } },
+    "5": { "key": { "y": 4, "blur": 4, "spread": 0, "alpha": 0.30 }, "ambient": { "y": 8, "blur": 12, "spread": 6, "alpha": 0.15 } }
+  }
+}

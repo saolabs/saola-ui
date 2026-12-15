@@ -1,0 +1,36 @@
+{
+  "name": "Avatar",
+  "path": "saolaui::foundation::Avatar",
+  "exportRoot": true,
+  "phase": "U5",
+  "role": "image",
+  "layoutProps": true,
+  "props": {
+    "name": {
+      "type": "string"
+    },
+    "src": {
+      "type": "url",
+      "optional": true
+    },
+    "size": {
+      "type": "number",
+      "default": 40
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "shape": "shape.radius.full",
+    "label": "typography.roles.titleMedium (cỡ chữ = size × 0.4)",
+    "background": "hue = tổng mã ký tự của name mod 360, L 0.88 C 0.06 (dark: L 0.40)",
+    "initials": "chữ cái đầu của từ đầu + từ cuối, viết hoa, giữ dấu"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.name"
+  }
+}

@@ -1,0 +1,18 @@
+@viewtype('component')
+@props(
+    inset: string = '0',
+    vertical: boolean = false,
+    thickness: number = 1,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <hr
+        class="sui-divider {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :style="(vertical ? 'width: ' + thickness + 'px; height: auto; align-self: stretch; margin-top: ' + inset + 'px; margin-bottom: ' + inset + 'px;' : 'height: ' + thickness + 'px; width: 100%; margin-left: ' + inset + 'px; margin-right: ' + inset + 'px;') + suiLayoutStyle + suiStyle"
+    />
+</template>

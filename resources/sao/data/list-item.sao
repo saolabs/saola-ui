@@ -1,0 +1,39 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    headline: string,
+    supporting: string = '',
+    icon: string = '',
+    selected: boolean = false,
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button
+        type="button"
+        class="sui-list-item {{ suiClass }}"
+        @class({ 'sui-list-item--selected': selected, 'sui-hidden': suiHidden })
+        @disabled(disabled)
+        :style="suiLayoutStyle + suiStyle"
+        @click(!disabled && $view.emit('click'))
+    >
+        @if(@hasSlot('leading'))
+            <span class="sui-list-item__leading">@slot('leading')</span>
+        @elseif(icon)
+            <span class="sui-list-item__leading"><Icon :name="icon" :size="20" /></span>
+        @endif
+        <span class="sui-list-item__text">
+            <span class="sui-list-item__headline">{{ headline }}</span>
+            @if(supporting)
+                <span class="sui-list-item__supporting">{{ supporting }}</span>
+            @endif
+        </span>
+        @if(@hasSlot('trailing'))
+            <span class="sui-list-item__trailing">@slot('trailing')</span>
+        @endif
+    </button>
+</template>

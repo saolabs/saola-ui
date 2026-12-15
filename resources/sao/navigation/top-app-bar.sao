@@ -1,0 +1,25 @@
+@viewtype('component')
+@props(
+    title: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <header class="sui-top-bar {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(@hasSlot('leading'))
+            <div class="sui-top-bar__side">@slot('leading')</div>
+        @endif
+        <div class="sui-top-bar__title">
+            @if(title)
+                <h1 class="sui-top-bar__text">{{ title }}</h1>
+            @endif
+            @children
+        </div>
+        @if(@hasSlot('trailing'))
+            <div class="sui-top-bar__side">@slot('trailing')</div>
+        @endif
+    </header>
+</template>

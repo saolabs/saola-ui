@@ -1,0 +1,33 @@
+{
+  "name": "Icon",
+  "path": "saolaui::foundation::Icon",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "img",
+  "layoutProps": true,
+  "props": {
+    "name": { "type": "icon", "required": true },
+    "size": { "type": "number", "default": 24, "min": 12, "max": 96 },
+    "color": {
+      "type": "enum",
+      "values": [
+        "inherit", "onSurface", "onSurfaceVariant", "primary", "onPrimary",
+        "secondary", "tertiary", "error", "success", "warning", "info"
+      ],
+      "default": "inherit"
+    },
+    "filled": { "type": "boolean", "default": false },
+    "weight": { "type": "number", "default": 2, "min": 1, "max": 4 },
+    "label": { "type": "string", "optional": true }
+  },
+  "events": {},
+  "slots": {},
+  "states": ["enabled"],
+  "tokens": {
+    "sizes": [16, 20, 24, 32, 40]
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "label | decorative"
+  }
+}

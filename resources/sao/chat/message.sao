@@ -1,0 +1,19 @@
+@viewtype('component')
+@use saolaui::foundation::Avatar
+@props(
+    role: string = 'assistant',
+    name: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div class="sui-msg sui-msg--{{ role }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(role == 'assistant' && name)
+            <Avatar :name="name" :size="32" />
+        @endif
+        <div class="sui-msg__body">@children</div>
+    </div>
+</template>

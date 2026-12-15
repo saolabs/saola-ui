@@ -1,0 +1,31 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    icon: string,
+    label: string,
+    active: boolean = false,
+    badge: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button
+        type="button"
+        class="sui-nav-item {{ suiClass }}"
+        @class({ 'sui-nav-item--active': active, 'sui-hidden': suiHidden })
+        :aria-current="active ? 'page' : 'false'"
+        :style="suiLayoutStyle + suiStyle"
+        @click($view.emit('click'))
+    >
+        <span class="sui-nav-item__indicator">
+            <Icon :name="icon" :size="24" />
+            @if(badge)
+                <span class="sui-nav-item__badge">{{ badge }}</span>
+            @endif
+        </span>
+        <span class="sui-nav-item__label">{{ label }}</span>
+    </button>
+</template>

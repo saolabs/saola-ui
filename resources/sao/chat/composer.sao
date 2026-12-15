@@ -1,0 +1,57 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+<script setup lang="ts">
+    @props(
+        placeholder: string = '',
+        disabled: boolean = false,
+        maxRows: number = 6,
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+    )
+    @state(text: string = '')
+
+    function send() {
+        const t = text.trim();
+        if (!t || disabled) return;
+        emit('send', t);
+        setText('');
+    }
+
+    function onKey(e: KeyboardEvent) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            send();
+        }
+    }
+</script>
+
+{{-- Ô chữ tự giãn bằng field-sizing (CSS), tới maxRows dòng rồi cuộn. Enter gửi, Shift+Enter xuống dòng. --}}
+<template>
+    <div class="sui-composer {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(@hasSlot('leading'))
+            <div class="sui-composer__side">@slot('leading')</div>
+        @endif
+        <textarea
+            class="sui-composer__input"
+            rows="1"
+            :placeholder="placeholder"
+            :aria-label="placeholder"
+            :style="'max-height: ' + (maxRows * 24) + 'px'"
+            @disabled(disabled)
+            @bind(text)
+            @keydown(onKey($event))
+        ></textarea>
+        <button
+            type="button"
+            class="sui-icon-btn sui-icon-btn--filled sui-icon-btn--md"
+            aria-label="Gửi"
+            title="Gửi"
+            @disabled(disabled || !text.trim())
+            @click(send())
+        >
+            <Icon name="send" :size="20" />
+        </button>
+    </div>
+</template>

@@ -1,0 +1,45 @@
+[package]
+name = "saola-ui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "Cross-platform UI component library for Saola (Web SSR+SPA, SwiftUI, Jetpack Compose, GTK 4 / WinUI 3)"
+repository = "https://github.com/saolabs/saola-ui"
+readme = "README.md"
+keywords = ["saola", "ui", "components", "design-system", "cross-platform"]
+categories = ["gui", "web-programming"]
+include = [
+    "src/**",
+    "resources/**",
+    "Cargo.toml",
+    "Package.swift",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE*",
+]
+exclude = [
+    "resources/swift/.build/**",
+    "resources/kotlin/.gradle/**",
+    "resources/kotlin/**/build/**",
+]
+
+[workspace]
+members = ["."]
+exclude = ["xtask", "gallery"]
+
+[package.metadata.saola]
+ui = "saolaui"
+resources = "resources"
+manifest = "resources/saola-ui.json"
+
+[features]
+default = []
+desktop = ["dep:saolakit", "dep:serde_json"]
+
+[dependencies]
+saolakit = { package = "saola-native", version = "0.3.1", path = "../saola-native", default-features = false, features = ["desktop"], optional = true }
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+serde_json = "1"

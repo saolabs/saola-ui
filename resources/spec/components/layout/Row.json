@@ -1,0 +1,27 @@
+{
+  "name": "Row",
+  "path": "saolaui::layout::Row",
+  "exportRoot": true,
+  "phase": "U1",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "gap": { "type": "space", "default": "0" },
+    "align": { "type": "enum", "values": ["start", "center", "end", "stretch"], "default": "center" },
+    "justify": { "type": "enum", "values": ["start", "center", "end", "between", "around", "evenly"], "default": "start" },
+    "padding": { "type": "space", "default": "0" },
+    "wrap": { "type": "boolean", "default": false }
+  },
+  "events": {},
+  "slots": {
+    "default": { "content": "block", "required": false, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "space": "space.scale"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

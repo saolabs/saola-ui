@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "classes": {
+    "compact":    { "minWidth": 0,    "maxWidth": 599,  "navigation": "bar",    "columns": 4,  "margin": 16 },
+    "medium":     { "minWidth": 600,  "maxWidth": 839,  "navigation": "rail",   "columns": 8,  "margin": 24 },
+    "expanded":   { "minWidth": 840,  "maxWidth": 1199, "navigation": "rail",   "columns": 12, "margin": 24 },
+    "large":      { "minWidth": 1200, "maxWidth": 1599, "navigation": "drawer", "columns": 12, "margin": 24 },
+    "extraLarge": { "minWidth": 1600, "maxWidth": null, "navigation": "drawer", "columns": 12, "margin": 24 }
+  }
+}

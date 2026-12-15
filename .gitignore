@@ -1,0 +1,13 @@
+/target
+/gallery/node_modules
+/gallery/public/saola
+/gallery/build
+/gallery/platforms/*/generated
+/gallery/platforms/android/.gradle
+/gallery/platforms/android/build
+/gallery/storage/saola
+/resources/swift/.build
+/resources/kotlin/.gradle
+/resources/kotlin/**/build
+/.build
+.DS_Store

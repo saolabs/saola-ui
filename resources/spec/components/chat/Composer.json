@@ -1,0 +1,47 @@
+{
+  "name": "Composer",
+  "path": "saolaui::chat::Composer",
+  "exportRoot": true,
+  "phase": "U5b",
+  "role": "form",
+  "layoutProps": true,
+  "props": {
+    "placeholder": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "maxRows": {
+      "type": "number",
+      "default": 6
+    }
+  },
+  "events": {
+    "send": {
+      "payload": "string",
+      "when": "bấm nút gửi hoặc Enter (không Shift) khi chữ khác rỗng sau trim; ô chữ tự xoá sau khi phát"
+    }
+  },
+  "slots": {
+    "leading": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "shape": "shape.radius.xl",
+    "container": "color.surfaceContainerHigh",
+    "send": "IconButton filled"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.placeholder"
+  }
+}

@@ -1,0 +1,29 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    icon: string,
+    label: string,
+    variant: string = 'standard',
+    size: string = 'md',
+    selected: boolean = false,
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button
+        type="button"
+        class="sui-icon-btn sui-icon-btn--{{ variant }} sui-icon-btn--{{ size }} {{ suiClass }}"
+        @class({ 'sui-icon-btn--selected': selected, 'sui-hidden': suiHidden })
+        :aria-label="label"
+        :title="label"
+        @disabled(disabled)
+        :style="suiLayoutStyle + suiStyle"
+        @click(!disabled && $view.emit('click'))
+    >
+        <Icon :name="icon" :size="size == 'sm' ? 18 : 24" />
+    </button>
+</template>

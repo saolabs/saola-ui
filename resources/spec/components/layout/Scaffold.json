@@ -1,0 +1,62 @@
+{
+  "name": "Scaffold",
+  "path": "saolaui::layout::Scaffold",
+  "exportRoot": true,
+  "phase": "U4",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "drawerOpen": {
+      "type": "boolean",
+      "default": false
+    },
+    "sidebarWidth": {
+      "type": "number",
+      "default": 280
+    }
+  },
+  "events": {
+    "drawerClose": {
+      "payload": null,
+      "when": "bấm lớp phủ khi ngăn kéo đang mở (màn hẹp)"
+    }
+  },
+  "slots": {
+    "rail": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "sidebar": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "topBar": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "bottomBar": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "breakpoint": "900px: rộng = rail + sidebar cố định, ẩn topBar/bottomBar; hẹp = topBar + bottomBar, sidebar thành ngăn kéo",
+    "scrim": "color.scrim 0.32"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

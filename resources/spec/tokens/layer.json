@@ -1,0 +1,14 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "z": {
+    "base": 0,
+    "sticky": 100,
+    "appBar": 200,
+    "fab": 300,
+    "drawer": 400,
+    "modal": 500,
+    "popover": 600,
+    "snackbar": 700,
+    "tooltip": 800
+  }
+}

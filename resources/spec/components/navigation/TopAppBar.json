@@ -1,0 +1,44 @@
+{
+  "name": "TopAppBar",
+  "path": "saolaui::navigation::TopAppBar",
+  "exportRoot": true,
+  "phase": "U4",
+  "role": "banner",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "events": {},
+  "slots": {
+    "leading": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "trailing": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "height": 64,
+    "title": "typography.roles.titleLarge",
+    "container": "color.surface"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

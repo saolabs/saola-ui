@@ -1,0 +1,51 @@
+{
+  "name": "Message",
+  "path": "saolaui::chat::Message",
+  "exportRoot": true,
+  "phase": "U5b",
+  "role": "article",
+  "layoutProps": true,
+  "props": {
+    "role": {
+      "type": "enum",
+      "values": [
+        "user",
+        "assistant"
+      ],
+      "default": "assistant"
+    },
+    "name": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "user": {
+      "container": "color.primaryContainer",
+      "content": "color.onPrimaryContainer",
+      "shape": "shape.radius.lg",
+      "maxWidth": "80%",
+      "align": "end"
+    },
+    "assistant": {
+      "avatar": "Avatar 32",
+      "align": "start",
+      "container": "không"
+    }
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

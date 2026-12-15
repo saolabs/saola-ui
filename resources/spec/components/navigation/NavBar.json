@@ -1,0 +1,28 @@
+{
+  "name": "NavBar",
+  "path": "saolaui::navigation::NavBar",
+  "exportRoot": true,
+  "phase": "U4",
+  "role": "navigation",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "height": 64,
+    "container": "color.surfaceContainer"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "ListItem",
+  "path": "saolaui::data::ListItem",
+  "exportRoot": true,
+  "phase": "U5",
+  "role": "listitem",
+  "layoutProps": true,
+  "props": {
+    "headline": {
+      "type": "string"
+    },
+    "supporting": {
+      "type": "string",
+      "optional": true
+    },
+    "icon": {
+      "type": "icon",
+      "optional": true
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {
+    "leading": {
+      "content": "block",
+      "required": false,
+      "many": false
+    },
+    "trailing": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "height": "56 (một dòng 48)",
+    "shape": "shape.radius.full",
+    "selected": {
+      "container": "color.secondaryContainer",
+      "content": "color.onSecondaryContainer"
+    },
+    "headline": "typography.roles.bodyLarge",
+    "supporting": "typography.roles.bodySmall + color.onSurfaceVariant"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.headline"
+  }
+}

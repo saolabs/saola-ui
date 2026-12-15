@@ -1,0 +1,328 @@
+import SwiftUI
+
+public struct SUIBox<Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+
+    public let padding: SUIEdgeInsets
+    public let background: String
+    public let shape: String
+    public let border: Bool
+    public let elevation: Int
+    public let material: String
+    public let layout: SUILayoutProps
+    private let contentBuilder: () -> Content
+
+    public init(
+        padding: String = "0",
+        background: String = "",
+        shape: String = "none",
+        border: Bool = false,
+        elevation: String = "0",
+        material: String = "solid",
+        layout: SUILayoutProps = .default,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.padding = SUIEdgeInsets.parsePadding(padding)
+        self.background = background
+        self.shape = shape
+        self.border = border
+        self.elevation = Int(elevation) ?? 0
+        self.material = material
+        self.layout = layout
+        self.contentBuilder = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let radius = SUIShape.radius(shape) * theme.radiusScale
+        let rounded = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        let shadow = SUIElevation.layers(elevation)
+        let bg: Color = background.isEmpty ? .clear : (SUIColorParse.parse(background) ?? colors.role(background))
+
+        contentBuilder()
+            .padding(EdgeInsets(top: padding.top, leading: padding.start, bottom: padding.bottom, trailing: padding.end))
+            .background {
+                if material == "glass" {
+                    ZStack {
+                        rounded.fill(.ultraThinMaterial)
+                        rounded.fill((background.isEmpty ? colors.surface : bg).opacity(0.78))
+                    }
+                } else {
+                    rounded.fill(bg)
+                }
+            }
+            .clipShape(rounded)
+            .overlay {
+                if border {
+                    rounded.strokeBorder(colors.outlineVariant, lineWidth: 1)
+                }
+            }
+            .shadow(color: colors.shadow.opacity(shadow.key.alpha), radius: shadow.key.blur, x: 0, y: shadow.key.y)
+            .shadow(color: colors.shadow.opacity(shadow.ambient.alpha), radius: shadow.ambient.blur, x: 0, y: shadow.ambient.y)
+            .suiLayout(layout)
+    }
+}
+
+public struct SUIStack<Content: View>: View {
+    public let gap: CGFloat
+    public let align: SUIAlign
+    public let justify: SUIJustify
+    public let padding: SUIEdgeInsets
+    public let layout: SUILayoutProps
+    private let contentBuilder: () -> Content
+
+    public init(
+        gap: String = "0",
+        align: String = "stretch",
+        justify: String = "start",
+        padding: String = "0",
+        layout: SUILayoutProps = .default,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.gap = SUISpace.parse(gap)
+        self.align = SUIAlign(rawValue: align) ?? .stretch
+        self.justify = SUIJustify(rawValue: justify) ?? .start
+        self.padding = SUIEdgeInsets.parsePadding(padding)
+        self.layout = layout
+        self.contentBuilder = content
+    }
+
+    public var body: some View {
+        SUIFlexLayout(axis: .vertical, gap: gap, padding: padding, align: align, justify: justify) {
+            contentBuilder()
+                .environment(\.suiInFlexLayout, true)
+        }
+        .suiLayout(layout)
+    }
+}
+
+public struct SUIRow<Content: View>: View {
+    public let gap: CGFloat
+    public let align: SUIAlign
+    public let justify: SUIJustify
+    public let padding: SUIEdgeInsets
+    public let wrap: Bool
+    public let layout: SUILayoutProps
+    private let contentBuilder: () -> Content
+
+    public init(
+        gap: String = "0",
+        align: String = "center",
+        justify: String = "start",
+        padding: String = "0",
+        wrap: Bool = false,
+        layout: SUILayoutProps = .default,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.gap = SUISpace.parse(gap)
+        self.align = SUIAlign(rawValue: align) ?? .center
+        self.justify = SUIJustify(rawValue: justify) ?? .start
+        self.padding = SUIEdgeInsets.parsePadding(padding)
+        self.wrap = wrap
+        self.layout = layout
+        self.contentBuilder = content
+    }
+
+    public var body: some View {
+        SUIFlexLayout(axis: .horizontal, gap: gap, padding: padding, align: align, justify: justify) {
+            contentBuilder()
+                .environment(\.suiInFlexLayout, true)
+        }
+        .suiLayout(layout)
+    }
+}
+
+public struct SUIDivider: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+
+    public let inset: CGFloat
+    public let vertical: Bool
+    public let thickness: CGFloat
+    public let layout: SUILayoutProps
+
+    public init(
+        inset: String = "0",
+        vertical: Bool = false,
+        thickness: Double = 1,
+        layout: SUILayoutProps = .default
+    ) {
+        self.inset = SUISpace.parse(inset)
+        self.vertical = vertical
+        self.thickness = CGFloat(thickness)
+        self.layout = layout
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        Group {
+            if vertical {
+                Rectangle()
+                    .fill(colors.outlineVariant)
+                    .frame(width: thickness)
+                    .frame(maxHeight: .infinity)
+                    .padding(.vertical, inset)
+            } else {
+                Rectangle()
+                    .fill(colors.outlineVariant)
+                    .frame(height: thickness)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, inset)
+            }
+        }
+        .accessibilityHidden(true)
+        .suiLayout(layout)
+    }
+}
+
+public struct SUISpacer: View {
+    public let size: CGFloat?
+    public let layout: SUILayoutProps
+
+    public init(
+        size: String = "",
+        layout: SUILayoutProps = .default
+    ) {
+        self.size = size.isEmpty ? nil : SUISpace.parse(size)
+        var effectiveLayout = layout
+        if size.isEmpty && effectiveLayout.grow == 0 {
+            effectiveLayout.grow = 1
+        }
+        self.layout = effectiveLayout
+    }
+
+    public var body: some View {
+        Group {
+            if let s = size {
+                Color.clear.frame(width: s, height: s)
+            } else {
+                Color.clear.frame(minWidth: 0, minHeight: 0)
+            }
+        }
+        .accessibilityHidden(true)
+        .suiLayout(layout)
+    }
+}
+
+public struct SUIScrollView<Content: View>: View {
+    public let anchor: String
+    public let padding: CGFloat
+    public let gap: CGFloat
+    public let layout: SUILayoutProps
+    private let content: () -> Content
+
+    public init(
+        anchor: String = "top",
+        padding: String = "0",
+        gap: String = "0",
+        layout: SUILayoutProps = .default,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.anchor = anchor
+        self.padding = SUISpace.parse(padding)
+        self.gap = SUISpace.parse(gap)
+        self.layout = layout
+        self.content = content
+    }
+
+    public var body: some View {
+        // anchor="bottom": nội dung ngắn nằm sát đáy (như column-reverse của web), dài thì cuộn sẵn ở đáy
+        GeometryReader { geo in
+            ScrollView(.vertical) {
+                VStack(alignment: .leading, spacing: gap) { content() }
+                    .padding(padding)
+                    .frame(maxWidth: .infinity, minHeight: anchor == "bottom" ? geo.size.height : nil, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
+            }
+            .defaultScrollAnchor(anchor == "bottom" ? .bottom : .top)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .suiLayout(layout)
+    }
+}
+
+/// Rộng từ 900pt: rail + sidebar cố định, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar là ngăn kéo (khớp CSS `.sui-scaffold`).
+public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: View, Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+
+    public let drawerOpen: Bool
+    public let sidebarWidth: CGFloat
+    public let layout: SUILayoutProps
+    public let onDrawerClose: () -> Void
+    private let rail: () -> Rail
+    private let sidebar: () -> Sidebar
+    private let topBar: () -> TopBar
+    private let bottomBar: () -> BottomBar
+    private let content: () -> Content
+
+    public init(
+        drawerOpen: Bool = false,
+        sidebarWidth: Double = 280,
+        layout: SUILayoutProps = .default,
+        onDrawerClose: @escaping () -> Void = {},
+        @ViewBuilder rail: @escaping () -> Rail = { EmptyView() },
+        @ViewBuilder sidebar: @escaping () -> Sidebar = { EmptyView() },
+        @ViewBuilder topBar: @escaping () -> TopBar = { EmptyView() },
+        @ViewBuilder bottomBar: @escaping () -> BottomBar = { EmptyView() },
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.drawerOpen = drawerOpen
+        self.sidebarWidth = sidebarWidth
+        self.layout = layout
+        self.onDrawerClose = onDrawerClose
+        self.rail = rail
+        self.sidebar = sidebar
+        self.topBar = topBar
+        self.bottomBar = bottomBar
+        self.content = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let hasSidebar = Sidebar.self != EmptyView.self
+        GeometryReader { geo in
+            let wide = geo.size.width >= 900
+            let drawerW = min(sidebarWidth, geo.size.width * 0.85)
+            ZStack(alignment: .leading) {
+                HStack(spacing: 0) {
+                    if wide {
+                        rail()
+                        if hasSidebar {
+                            sidebar()
+                                .frame(width: sidebarWidth)
+                                .frame(maxHeight: .infinity, alignment: .top)
+                                .background(colors.surfaceContainerLow)
+                                .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant).frame(width: 1) }
+                        }
+                    }
+                    VStack(spacing: 0) {
+                        if !wide { topBar() }
+                        // một khối dọc: ScrollView giãn, Composer giữ cỡ (frame trên cả nhóm sẽ chia đều chiều cao cho từng con)
+                        VStack(spacing: 0) { content() }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                        if !wide { bottomBar() }
+                    }
+                }
+                if !wide && hasSidebar {
+                    colors.scrim
+                        .opacity(drawerOpen ? 0.32 : 0)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(drawerOpen)
+                        .onTapGesture { onDrawerClose() }
+                    sidebar()
+                        .frame(width: drawerW)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                        .background(colors.surfaceContainerLow.ignoresSafeArea())
+                        .clipShape(UnevenRoundedRectangle(bottomTrailingRadius: 16, topTrailingRadius: 16))
+                        .shadow(color: colors.shadow.opacity(drawerOpen ? 0.2 : 0), radius: 8)
+                        .offset(x: drawerOpen ? 0 : -(drawerW + 24))
+                }
+            }
+            .animation(.easeOut(duration: 0.3), value: drawerOpen)
+        }
+        // cả màn hình (100dvh của web): compiler cho vỏ trang `scrollable: false`, nên giãn hết chỗ và co lại khi bàn phím mở
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(colors.surface)
+        .suiLayout(layout)
+    }
+}

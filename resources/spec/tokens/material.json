@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "materials": {
+    "solid": {
+      "tintOpacity": 1.0,
+      "blur": 0,
+      "saturate": 100,
+      "borderOpacity": 0.0
+    },
+    "tonal": {
+      "tintOpacity": 1.0,
+      "blur": 0,
+      "saturate": 100,
+      "borderOpacity": 0.0
+    },
+    "glass": {
+      "tintOpacity": 0.60,
+      "fallbackOpacity": 0.85,
+      "blur": 24,
+      "saturate": 180,
+      "borderOpacity": 0.28,
+      "minContrast": 4.5
+    }
+  }
+}

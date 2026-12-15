@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/tokens.schema.json",
+  "opacity": {
+    "hovered": 0.08,
+    "focused": 0.10,
+    "pressed": 0.10,
+    "dragged": 0.16,
+    "disabledContainer": 0.12,
+    "disabledContent": 0.38
+  },
+  "focusRing": {
+    "width": 2,
+    "offset": 2
+  }
+}

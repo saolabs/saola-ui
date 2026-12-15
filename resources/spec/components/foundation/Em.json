@@ -1,0 +1,21 @@
+{
+  "name": "Em",
+  "path": "saolaui::foundation::Em",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "emphasis",
+  "layoutProps": false,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": { "content": "inline", "required": true, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "style": "italic"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "slot.default"
+  }
+}

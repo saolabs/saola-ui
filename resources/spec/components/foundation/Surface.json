@@ -1,0 +1,41 @@
+{
+  "name": "Surface",
+  "path": "saolaui::foundation::Surface",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "region",
+  "layoutProps": true,
+  "props": {
+    "material": { "type": "enum", "values": ["solid", "tonal", "glass"], "default": "solid" },
+    "elevation": { "type": "enum", "values": ["0", "1", "2", "3", "4", "5"], "default": "0" },
+    "shape": { "type": "enum", "values": ["none", "xs", "sm", "md", "lg", "xl", "full"], "default": "md" },
+    "border": { "type": "boolean", "default": false },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "surface", "surfaceContainerLowest", "surfaceContainerLow",
+        "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest",
+        "primaryContainer", "secondaryContainer", "tertiaryContainer", "errorContainer"
+      ],
+      "default": "surface"
+    },
+    "padding": { "type": "space", "default": "0" }
+  },
+  "events": {},
+  "slots": {
+    "default": { "content": "block", "required": false, "many": true },
+    "header": { "content": "block", "required": false, "many": true },
+    "footer": { "content": "block", "required": false, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "elevation": "elevation.levels",
+    "material": "material.materials",
+    "shape": "shape.radius",
+    "borderColor": "color.outlineVariant"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "optional"
+  }
+}

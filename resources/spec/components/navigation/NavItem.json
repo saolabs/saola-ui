@@ -1,0 +1,48 @@
+{
+  "name": "NavItem",
+  "path": "saolaui::navigation::NavItem",
+  "exportRoot": true,
+  "phase": "U4",
+  "role": "tab",
+  "layoutProps": true,
+  "props": {
+    "icon": {
+      "type": "icon"
+    },
+    "label": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": false
+    },
+    "badge": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "indicator": {
+      "width": 56,
+      "height": 32,
+      "shape": "shape.radius.full",
+      "container": "color.secondaryContainer"
+    },
+    "label": "typography.roles.labelMedium",
+    "inactive": "color.onSurfaceVariant"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Theme",
+  "path": "saolaui::foundation::Theme",
+  "exportRoot": true,
+  "phase": "U0",
+  "role": "region",
+  "layoutProps": false,
+  "props": {
+    "seed": { "type": "string", "default": "#1f6feb" },
+    "mode": { "type": "enum", "values": ["system", "light", "dark", "contrast"], "default": "system" },
+    "density": { "type": "enum", "values": ["comfortable", "compact"], "default": "comfortable" },
+    "style": { "type": "enum", "values": ["saola", "glass", "cupertino"], "default": "saola" },
+    "fontScale": { "type": "number", "default": 1.0, "min": 0.5, "max": 2.5 },
+    "press": { "type": "enum", "values": ["ripple", "fade", "none"], "default": "ripple" }
+  },
+  "events": {},
+  "slots": {
+    "default": { "content": "block", "required": true, "many": true }
+  },
+  "states": ["enabled"],
+  "tokens": {
+    "background": "color.surface",
+    "foreground": "color.onSurface",
+    "fontFamily": "typography.fontFamily"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "theme root"
+  }
+}

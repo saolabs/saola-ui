@@ -1,0 +1,31 @@
+@viewtype('component')
+@props(
+    variant: string = 'bodyMedium',
+    color: string = 'onSurface',
+    weight: string = '',
+    align: string = 'start',
+    maxLines: number = 0,
+    ellipsis: boolean = false,
+    selectable: boolean = false,
+    tabularNums: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <span
+        class="sui-text {{ suiClass }}"
+        @class({
+            'sui-text--selectable': selectable,
+            'sui-text--tabular': tabularNums,
+            'sui-text--single-ellipsis': ellipsis && maxLines == 1,
+            'sui-text--ellipsis': ellipsis && maxLines > 1,
+            'sui-hidden': suiHidden
+        })
+        :style="'font-size: calc(var(--sui-type-' + (variant == 'displayLarge' ? 'display-large' : (variant == 'displayMedium' ? 'display-medium' : (variant == 'displaySmall' ? 'display-small' : (variant == 'headlineLarge' ? 'headline-large' : (variant == 'headlineMedium' ? 'headline-medium' : (variant == 'headlineSmall' ? 'headline-small' : (variant == 'titleLarge' ? 'title-large' : (variant == 'titleMedium' ? 'title-medium' : (variant == 'titleSmall' ? 'title-small' : (variant == 'bodyLarge' ? 'body-large' : (variant == 'bodySmall' ? 'body-small' : (variant == 'labelLarge' ? 'label-large' : (variant == 'labelMedium' ? 'label-medium' : (variant == 'labelSmall' ? 'label-small' : 'body-medium')))))))))))))) + '-size) * var(--sui-font-scale, 1)); line-height: calc(var(--sui-type-' + (variant == 'displayLarge' ? 'display-large' : (variant == 'displayMedium' ? 'display-medium' : (variant == 'displaySmall' ? 'display-small' : (variant == 'headlineLarge' ? 'headline-large' : (variant == 'headlineMedium' ? 'headline-medium' : (variant == 'headlineSmall' ? 'headline-small' : (variant == 'titleLarge' ? 'title-large' : (variant == 'titleMedium' ? 'title-medium' : (variant == 'titleSmall' ? 'title-small' : (variant == 'bodyLarge' ? 'body-large' : (variant == 'bodySmall' ? 'body-small' : (variant == 'labelLarge' ? 'label-large' : (variant == 'labelMedium' ? 'label-medium' : (variant == 'labelSmall' ? 'label-small' : 'body-medium')))))))))))))) + '-line) * var(--sui-font-scale, 1)); font-weight: ' + (weight ? (weight == 'bold' ? '700' : (weight == 'semibold' ? '600' : (weight == 'medium' ? '500' : (weight == 'regular' ? '400' : weight)))) : 'var(--sui-type-' + (variant == 'displayLarge' ? 'display-large' : (variant == 'displayMedium' ? 'display-medium' : (variant == 'displaySmall' ? 'display-small' : (variant == 'headlineLarge' ? 'headline-large' : (variant == 'headlineMedium' ? 'headline-medium' : (variant == 'headlineSmall' ? 'headline-small' : (variant == 'titleLarge' ? 'title-large' : (variant == 'titleMedium' ? 'title-medium' : (variant == 'titleSmall' ? 'title-small' : (variant == 'bodyLarge' ? 'body-large' : (variant == 'bodySmall' ? 'body-small' : (variant == 'labelLarge' ? 'label-large' : (variant == 'labelMedium' ? 'label-medium' : (variant == 'labelSmall' ? 'label-small' : 'body-medium')))))))))))))) + '-weight)') + '; color: ' + (color == 'inherit' ? 'inherit' : 'var(--sui-color-' + (color == 'onSurfaceVariant' ? 'on-surface-variant' : (color == 'onPrimary' ? 'on-primary' : (color == 'onSurface' ? 'on-surface' : color))) + ')') + '; text-align: ' + align + '; display: block;' + suiLayoutStyle + suiStyle"
+    >
+        @children
+    </span>
+</template>
