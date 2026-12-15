@@ -1,4 +1,5 @@
 import SwiftUI
+import SaolaKit
 
 public struct SUINavItem: View {
     @Environment(\.colorScheme) private var systemScheme
@@ -117,6 +118,7 @@ public struct SUINavBar<Content: View>: View {
 public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
+    @Environment(\.saolaCanGoBack) private var canGoBack
 
     public let title: String
     public let layout: SUILayoutProps
@@ -141,7 +143,15 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         HStack(spacing: 4) {
-            HStack(spacing: 0) { leading() }
+            HStack(spacing: 0) {
+                #if os(iOS)
+                // thanh này thay thanh điều hướng của hệ thống (đã ẩn): nút back vẽ ở đây
+                if canGoBack {
+                    SUIIconButton(icon: "arrow-left", label: "Quay lại", onClick: { SaolaRouter.back() })
+                }
+                #endif
+                leading()
+            }
             HStack(spacing: 8) {
                 if !title.isEmpty {
                     Text(title)
@@ -159,5 +169,8 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
         .foregroundStyle(colors.onSurface)
         .background(colors.surface.ignoresSafeArea(edges: .top))
         .suiLayout(layout)
+        #if os(iOS)
+        .saolaOwnsTopBar()
+        #endif
     }
 }

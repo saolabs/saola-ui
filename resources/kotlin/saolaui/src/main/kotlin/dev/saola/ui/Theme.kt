@@ -137,7 +137,8 @@ fun SUITheme(
         LocalSUITheme provides next,
         LocalContentColor provides colors.onSurface,
     ) {
-        Box(modifier = Modifier.background(colors.surface)) {
+        // khối như <div> của web: các con xếp dọc (Box sẽ chồng chúng lên nhau)
+        androidx.compose.foundation.layout.Column(modifier = Modifier.background(colors.surface)) {
             content()
         }
     }

@@ -155,6 +155,8 @@ public struct SUITheme<Content: View>: View {
             .environment(\.suiThemeNested, true)
             .foregroundStyle(colors.onSurface)
             .background(colors.surface)
+            // Theme ngoài cùng là nền của cả màn hình (như nền trang web), kể cả dưới thanh điều hướng
+            .saolaPageBackground(nested ? nil : colors.surface)
             #if os(macOS)
             // Theme ngoài cùng tô thanh tiêu đề theo màu của nó (chỉ khi trang này hiện); Theme lồng chỉ đổi màu vùng của nó.
             // Không dùng preferredColorScheme/NSWindow.appearance: trên macOS cửa sổ và các màn khác kẹt ở dark sau khi rời trang.
