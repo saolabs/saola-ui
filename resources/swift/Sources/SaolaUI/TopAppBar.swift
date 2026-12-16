@@ -1,0 +1,66 @@
+import SwiftUI
+import SaolaKit
+
+public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    @Environment(\.saolaCanGoBack) private var canGoBack
+
+    public let title: String
+    public let size: String
+    public let layout: SUILayoutProps
+    private let leading: () -> Leading
+    private let trailing: () -> Trailing
+    private let content: () -> Content
+
+    public init(
+        title: String = "",
+        size: String = "small",
+        layout: SUILayoutProps = .default,
+        @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
+        @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() },
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.title = title
+        self.size = size
+        self.layout = layout
+        self.leading = leading
+        self.trailing = trailing
+        self.content = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        HStack(spacing: 4) {
+            HStack(spacing: 0) {
+                #if os(iOS)
+                // thanh này thay thanh điều hướng của hệ thống (đã ẩn): nút back vẽ ở đây
+                if canGoBack {
+                    SUIIconButton(icon: "arrow-left", label: "Quay lại", onClick: { SaolaRouter.back() })
+                }
+                #endif
+                leading()
+            }
+            HStack(spacing: 8) {
+                if !title.isEmpty {
+                    Text(title)
+                        .font(SUIFont.font(size: size == "large" ? 32 : 22, weight: size == "large" ? 700 : 500, scale: theme.fontScale))
+                        .lineLimit(1)
+                }
+                content()
+            }
+            .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 0) { trailing() }
+        }
+        .padding(.horizontal, 4)
+        .padding(.top, size == "large" ? 8 : 0)
+        .frame(minHeight: 64)
+        .foregroundStyle(colors.onSurface)
+        .background(colors.surface.ignoresSafeArea(edges: .top))
+        .suiLayout(layout)
+        #if os(iOS)
+        .saolaOwnsTopBar()
+        #endif
+    }
+}

@@ -1,5 +1,4 @@
 package dev.saola.ui
-
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
@@ -141,24 +140,4 @@ fun SUIText(
     } else {
         draw()
     }
-}
-
-@Composable
-fun SUIStrong(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        fontWeight = FontWeight.Bold,
-        fontFamily = SUIFont.rememberFamily(),
-        modifier = modifier,
-    )
-}
-
-@Composable
-fun SUIEm(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        fontStyle = FontStyle.Italic,
-        fontFamily = SUIFont.rememberFamily(),
-        modifier = modifier,
-    )
 }

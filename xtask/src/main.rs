@@ -812,24 +812,12 @@ fn swift_symbol(name: &str) -> String {
     format!("SUI{name}")
 }
 
-fn swift_file(group: &str, name: &str) -> String {
-    match (group, name) {
-        ("foundation", "Strong") | ("foundation", "Em") => "swift/Sources/SaolaUI/Text.swift".into(),
-        ("foundation", _) => format!("swift/Sources/SaolaUI/{name}.swift"),
-        ("layout", _) => "swift/Sources/SaolaUI/Layout.swift".into(),
-        ("actions", _) => "swift/Sources/SaolaUI/Actions.swift".into(),
-        (group, _) => format!("swift/Sources/SaolaUI/{}.swift", pascal(group)),
-    }
+fn swift_file(name: &str) -> String {
+    format!("swift/Sources/SaolaUI/{name}.swift")
 }
 
-fn kotlin_file(group: &str, name: &str) -> String {
-    match (group, name) {
-        ("foundation", "Strong") | ("foundation", "Em") => "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Text.kt".into(),
-        ("foundation", _) => format!("kotlin/saolaui/src/main/kotlin/dev/saola/ui/{name}.kt"),
-        ("layout", _) => "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt".into(),
-        ("actions", _) => "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt".into(),
-        (group, _) => format!("kotlin/saolaui/src/main/kotlin/dev/saola/ui/{}.kt", pascal(group)),
-    }
+fn kotlin_file(name: &str) -> String {
+    format!("kotlin/saolaui/src/main/kotlin/dev/saola/ui/{name}.kt")
 }
 
 fn rust_fn(name: &str) -> String {
@@ -846,8 +834,8 @@ fn gen_manifest(specs: &[(String, PathBuf, Value)], icons: &[IconDef]) -> Value 
         let name = v["name"].as_str().unwrap();
         let group = key.split("::").next().unwrap();
         let sao = format!("sao/{group}/{name}.sao");
-        let swift_f = swift_file(group, name);
-        let kotlin_f = kotlin_file(group, name);
+        let swift_f = swift_file(name);
+        let kotlin_f = kotlin_file(name);
         let rust_f = format!("src/desktop/{}.rs", snake(name));
         let entry = json!({
             "name": name,
@@ -965,8 +953,8 @@ fn run(write: bool) -> Result<(), String> {
             let group = key.split("::").next().unwrap();
             let files = [
                 format!("resources/sao/{group}/{name}.sao"),
-                format!("resources/{}", swift_file(group, name)),
-                format!("resources/{}", kotlin_file(group, name)),
+                format!("resources/{}", swift_file(name)),
+                format!("resources/{}", kotlin_file(name)),
                 format!("src/desktop/{}.rs", snake(name)),
             ];
             for rel in files {

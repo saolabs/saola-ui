@@ -107,11 +107,11 @@
           "sao": "sao/actions/Button.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "file": "swift/Sources/SaolaUI/Button.swift",
           "symbol": "SUIButton"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Button.kt",
           "symbol": "SUIButton"
         },
         "rust": {
@@ -130,11 +130,11 @@
           "sao": "sao/actions/Chip.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "file": "swift/Sources/SaolaUI/Chip.swift",
           "symbol": "SUIChip"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Chip.kt",
           "symbol": "SUIChip"
         },
         "rust": {
@@ -153,11 +153,11 @@
           "sao": "sao/actions/Fab.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "file": "swift/Sources/SaolaUI/Fab.swift",
           "symbol": "SUIFab"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Fab.kt",
           "symbol": "SUIFab"
         },
         "rust": {
@@ -176,11 +176,11 @@
           "sao": "sao/actions/IconButton.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "file": "swift/Sources/SaolaUI/IconButton.swift",
           "symbol": "SUIIconButton"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/IconButton.kt",
           "symbol": "SUIIconButton"
         },
         "rust": {
@@ -199,11 +199,11 @@
           "sao": "sao/actions/Link.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "file": "swift/Sources/SaolaUI/Link.swift",
           "symbol": "SUILink"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Link.kt",
           "symbol": "SUILink"
         },
         "rust": {
@@ -222,11 +222,11 @@
           "sao": "sao/chat/Composer.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Chat.swift",
+          "file": "swift/Sources/SaolaUI/Composer.swift",
           "symbol": "SUIComposer"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Chat.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Composer.kt",
           "symbol": "SUIComposer"
         },
         "rust": {
@@ -245,11 +245,11 @@
           "sao": "sao/chat/Message.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Chat.swift",
+          "file": "swift/Sources/SaolaUI/Message.swift",
           "symbol": "SUIMessage"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Chat.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Message.kt",
           "symbol": "SUIMessage"
         },
         "rust": {
@@ -268,11 +268,11 @@
           "sao": "sao/data/Badge.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/Badge.swift",
           "symbol": "SUIBadge"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Badge.kt",
           "symbol": "SUIBadge"
         },
         "rust": {
@@ -291,11 +291,11 @@
           "sao": "sao/data/Cover.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/Cover.swift",
           "symbol": "SUICover"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Cover.kt",
           "symbol": "SUICover"
         },
         "rust": {
@@ -314,11 +314,11 @@
           "sao": "sao/data/ListItem.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/ListItem.swift",
           "symbol": "SUIListItem"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ListItem.kt",
           "symbol": "SUIListItem"
         },
         "rust": {
@@ -337,11 +337,11 @@
           "sao": "sao/data/Rating.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/Rating.swift",
           "symbol": "SUIRating"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Rating.kt",
           "symbol": "SUIRating"
         },
         "rust": {
@@ -360,11 +360,11 @@
           "sao": "sao/data/ReorderItem.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/ReorderItem.swift",
           "symbol": "SUIReorderItem"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ReorderItem.kt",
           "symbol": "SUIReorderItem"
         },
         "rust": {
@@ -383,11 +383,11 @@
           "sao": "sao/data/ReorderList.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/ReorderList.swift",
           "symbol": "SUIReorderList"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ReorderList.kt",
           "symbol": "SUIReorderList"
         },
         "rust": {
@@ -406,11 +406,11 @@
           "sao": "sao/data/SectionHeader.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/SectionHeader.swift",
           "symbol": "SUISectionHeader"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/SectionHeader.kt",
           "symbol": "SUISectionHeader"
         },
         "rust": {
@@ -429,11 +429,11 @@
           "sao": "sao/data/SwipeAction.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/SwipeAction.swift",
           "symbol": "SUISwipeAction"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/SwipeAction.kt",
           "symbol": "SUISwipeAction"
         },
         "rust": {
@@ -452,11 +452,11 @@
           "sao": "sao/data/SwipeItem.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Data.swift",
+          "file": "swift/Sources/SaolaUI/SwipeItem.swift",
           "symbol": "SUISwipeItem"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/SwipeItem.kt",
           "symbol": "SUISwipeItem"
         },
         "rust": {
@@ -475,11 +475,11 @@
           "sao": "sao/feedback/ProgressBar.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Feedback.swift",
+          "file": "swift/Sources/SaolaUI/ProgressBar.swift",
           "symbol": "SUIProgressBar"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Feedback.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ProgressBar.kt",
           "symbol": "SUIProgressBar"
         },
         "rust": {
@@ -498,11 +498,11 @@
           "sao": "sao/feedback/Skeleton.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Feedback.swift",
+          "file": "swift/Sources/SaolaUI/Skeleton.swift",
           "symbol": "SUISkeleton"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Feedback.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Skeleton.kt",
           "symbol": "SUISkeleton"
         },
         "rust": {
@@ -521,11 +521,11 @@
           "sao": "sao/feedback/Spinner.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Feedback.swift",
+          "file": "swift/Sources/SaolaUI/Spinner.swift",
           "symbol": "SUISpinner"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Feedback.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Spinner.kt",
           "symbol": "SUISpinner"
         },
         "rust": {
@@ -567,11 +567,11 @@
           "sao": "sao/foundation/Em.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Text.swift",
+          "file": "swift/Sources/SaolaUI/Em.swift",
           "symbol": "SUIEm"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Text.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Em.kt",
           "symbol": "SUIEm"
         },
         "rust": {
@@ -636,11 +636,11 @@
           "sao": "sao/foundation/Strong.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Text.swift",
+          "file": "swift/Sources/SaolaUI/Strong.swift",
           "symbol": "SUIStrong"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Text.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Strong.kt",
           "symbol": "SUIStrong"
         },
         "rust": {
@@ -728,11 +728,11 @@
           "sao": "sao/inputs/Checkbox.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/Checkbox.swift",
           "symbol": "SUICheckbox"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Checkbox.kt",
           "symbol": "SUICheckbox"
         },
         "rust": {
@@ -751,11 +751,11 @@
           "sao": "sao/inputs/DatePicker.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/DatePicker.swift",
           "symbol": "SUIDatePicker"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/DatePicker.kt",
           "symbol": "SUIDatePicker"
         },
         "rust": {
@@ -774,11 +774,11 @@
           "sao": "sao/inputs/Radio.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/Radio.swift",
           "symbol": "SUIRadio"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Radio.kt",
           "symbol": "SUIRadio"
         },
         "rust": {
@@ -797,11 +797,11 @@
           "sao": "sao/inputs/SearchField.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/SearchField.swift",
           "symbol": "SUISearchField"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/SearchField.kt",
           "symbol": "SUISearchField"
         },
         "rust": {
@@ -820,11 +820,11 @@
           "sao": "sao/inputs/Segment.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/Segment.swift",
           "symbol": "SUISegment"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Segment.kt",
           "symbol": "SUISegment"
         },
         "rust": {
@@ -843,11 +843,11 @@
           "sao": "sao/inputs/SegmentItem.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/SegmentItem.swift",
           "symbol": "SUISegmentItem"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/SegmentItem.kt",
           "symbol": "SUISegmentItem"
         },
         "rust": {
@@ -866,11 +866,11 @@
           "sao": "sao/inputs/Select.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/Select.swift",
           "symbol": "SUISelect"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Select.kt",
           "symbol": "SUISelect"
         },
         "rust": {
@@ -889,11 +889,11 @@
           "sao": "sao/inputs/SelectOption.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/SelectOption.swift",
           "symbol": "SUISelectOption"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/SelectOption.kt",
           "symbol": "SUISelectOption"
         },
         "rust": {
@@ -912,11 +912,11 @@
           "sao": "sao/inputs/Slider.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/Slider.swift",
           "symbol": "SUISlider"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Slider.kt",
           "symbol": "SUISlider"
         },
         "rust": {
@@ -935,11 +935,11 @@
           "sao": "sao/inputs/Switch.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/Switch.swift",
           "symbol": "SUISwitch"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Switch.kt",
           "symbol": "SUISwitch"
         },
         "rust": {
@@ -958,11 +958,11 @@
           "sao": "sao/inputs/TextField.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "file": "swift/Sources/SaolaUI/TextField.swift",
           "symbol": "SUITextField"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/TextField.kt",
           "symbol": "SUITextField"
         },
         "rust": {
@@ -981,11 +981,11 @@
           "sao": "sao/layout/Accordion.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Accordion.swift",
           "symbol": "SUIAccordion"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Accordion.kt",
           "symbol": "SUIAccordion"
         },
         "rust": {
@@ -1004,11 +1004,11 @@
           "sao": "sao/layout/Box.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Box.swift",
           "symbol": "SUIBox"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Box.kt",
           "symbol": "SUIBox"
         },
         "rust": {
@@ -1027,11 +1027,11 @@
           "sao": "sao/layout/Card.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Card.swift",
           "symbol": "SUICard"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Card.kt",
           "symbol": "SUICard"
         },
         "rust": {
@@ -1050,11 +1050,11 @@
           "sao": "sao/layout/Carousel.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Carousel.swift",
           "symbol": "SUICarousel"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Carousel.kt",
           "symbol": "SUICarousel"
         },
         "rust": {
@@ -1073,11 +1073,11 @@
           "sao": "sao/layout/Divider.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Divider.swift",
           "symbol": "SUIDivider"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Divider.kt",
           "symbol": "SUIDivider"
         },
         "rust": {
@@ -1096,11 +1096,11 @@
           "sao": "sao/layout/Grid.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Grid.swift",
           "symbol": "SUIGrid"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Grid.kt",
           "symbol": "SUIGrid"
         },
         "rust": {
@@ -1119,11 +1119,11 @@
           "sao": "sao/layout/Row.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Row.swift",
           "symbol": "SUIRow"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Row.kt",
           "symbol": "SUIRow"
         },
         "rust": {
@@ -1142,11 +1142,11 @@
           "sao": "sao/layout/Scaffold.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Scaffold.swift",
           "symbol": "SUIScaffold"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Scaffold.kt",
           "symbol": "SUIScaffold"
         },
         "rust": {
@@ -1165,11 +1165,11 @@
           "sao": "sao/layout/ScrollView.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/ScrollView.swift",
           "symbol": "SUIScrollView"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ScrollView.kt",
           "symbol": "SUIScrollView"
         },
         "rust": {
@@ -1188,11 +1188,11 @@
           "sao": "sao/layout/Spacer.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Spacer.swift",
           "symbol": "SUISpacer"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Spacer.kt",
           "symbol": "SUISpacer"
         },
         "rust": {
@@ -1211,11 +1211,11 @@
           "sao": "sao/layout/Stack.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "file": "swift/Sources/SaolaUI/Stack.swift",
           "symbol": "SUIStack"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Stack.kt",
           "symbol": "SUIStack"
         },
         "rust": {
@@ -1234,11 +1234,11 @@
           "sao": "sao/navigation/Breadcrumb.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "file": "swift/Sources/SaolaUI/Breadcrumb.swift",
           "symbol": "SUIBreadcrumb"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Breadcrumb.kt",
           "symbol": "SUIBreadcrumb"
         },
         "rust": {
@@ -1257,11 +1257,11 @@
           "sao": "sao/navigation/Breadcrumbs.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "file": "swift/Sources/SaolaUI/Breadcrumbs.swift",
           "symbol": "SUIBreadcrumbs"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Breadcrumbs.kt",
           "symbol": "SUIBreadcrumbs"
         },
         "rust": {
@@ -1280,11 +1280,11 @@
           "sao": "sao/navigation/NavBar.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "file": "swift/Sources/SaolaUI/NavBar.swift",
           "symbol": "SUINavBar"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/NavBar.kt",
           "symbol": "SUINavBar"
         },
         "rust": {
@@ -1303,11 +1303,11 @@
           "sao": "sao/navigation/NavItem.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "file": "swift/Sources/SaolaUI/NavItem.swift",
           "symbol": "SUINavItem"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/NavItem.kt",
           "symbol": "SUINavItem"
         },
         "rust": {
@@ -1326,11 +1326,11 @@
           "sao": "sao/navigation/NavRail.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "file": "swift/Sources/SaolaUI/NavRail.swift",
           "symbol": "SUINavRail"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/NavRail.kt",
           "symbol": "SUINavRail"
         },
         "rust": {
@@ -1349,11 +1349,11 @@
           "sao": "sao/navigation/TopAppBar.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "file": "swift/Sources/SaolaUI/TopAppBar.swift",
           "symbol": "SUITopAppBar"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/TopAppBar.kt",
           "symbol": "SUITopAppBar"
         },
         "rust": {
@@ -1372,11 +1372,11 @@
           "sao": "sao/overlays/Alert.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Overlays.swift",
+          "file": "swift/Sources/SaolaUI/Alert.swift",
           "symbol": "SUIAlert"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Overlays.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Alert.kt",
           "symbol": "SUIAlert"
         },
         "rust": {
@@ -1395,11 +1395,11 @@
           "sao": "sao/overlays/Loading.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Overlays.swift",
+          "file": "swift/Sources/SaolaUI/Loading.swift",
           "symbol": "SUILoading"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Overlays.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Loading.kt",
           "symbol": "SUILoading"
         },
         "rust": {
@@ -1418,11 +1418,11 @@
           "sao": "sao/overlays/Menu.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Overlays.swift",
+          "file": "swift/Sources/SaolaUI/Menu.swift",
           "symbol": "SUIMenu"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Overlays.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Menu.kt",
           "symbol": "SUIMenu"
         },
         "rust": {
@@ -1441,11 +1441,11 @@
           "sao": "sao/overlays/MenuItem.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Overlays.swift",
+          "file": "swift/Sources/SaolaUI/MenuItem.swift",
           "symbol": "SUIMenuItem"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Overlays.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/MenuItem.kt",
           "symbol": "SUIMenuItem"
         },
         "rust": {
@@ -1464,11 +1464,11 @@
           "sao": "sao/overlays/Modal.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Overlays.swift",
+          "file": "swift/Sources/SaolaUI/Modal.swift",
           "symbol": "SUIModal"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Overlays.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Modal.kt",
           "symbol": "SUIModal"
         },
         "rust": {
@@ -1487,11 +1487,11 @@
           "sao": "sao/overlays/Toast.sao"
         },
         "swift": {
-          "file": "swift/Sources/SaolaUI/Overlays.swift",
+          "file": "swift/Sources/SaolaUI/Toast.swift",
           "symbol": "SUIToast"
         },
         "kotlin": {
-          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Overlays.kt",
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Toast.kt",
           "symbol": "SUIToast"
         },
         "rust": {
