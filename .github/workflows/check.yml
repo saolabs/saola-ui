@@ -14,3 +14,36 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       # tệp sinh ra (CSS, token, icon, manifest) khớp nguồn; mỗi spec đủ bốn bản cài đặt; không trùng hoa/thường trong git
       - run: cargo xtask check
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Cargo.toml trỏ saola-native qua `../saola-native`: đặt hai repo cạnh nhau như trong saola-ecosystem
+      - uses: actions/checkout@v5
+        with:
+          path: saola-ui
+      - uses: actions/checkout@v5
+        with:
+          repository: saolabs/saola-native
+          path: saola-native
+      # tính năng `desktop` của saola-native dựng UI bằng GTK 4.12+ / libadwaita 1.5+ (có sẵn từ Ubuntu 24.04)
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev libadwaita-1-dev libdbus-1-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+        working-directory: saola-ui
+      - run: cargo test --locked --features desktop
+        working-directory: saola-ui
+
+  swift:
+    runs-on: macos-latest
+    steps:
+      # Package.swift trỏ ../saola-native/swift
+      - uses: actions/checkout@v5
+        with:
+          path: saola-ui
+      - uses: actions/checkout@v5
+        with:
+          repository: saolabs/saola-native
+          path: saola-native
+      - run: swift test
+        working-directory: saola-ui
