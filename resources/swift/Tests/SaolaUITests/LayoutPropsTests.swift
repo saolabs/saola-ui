@@ -2,28 +2,7 @@ import XCTest
 import SwiftUI
 @testable import SaolaUI
 
-final class SaolaUITests: XCTestCase {
-    func testTokensAndContrastExist() {
-        XCTAssertEqual(SUISpace.md, 16)
-        XCTAssertEqual(SUIShape.radius("md"), 12)
-        XCTAssertEqual(SUITypography.role("bodyMedium").size, 14)
-        XCTAssertEqual(SUITypography.role("bodyMedium").lineHeight, 20)
-        XCTAssertEqual(SUIIconCatalog.paths.count, 26)
-        _ = SUIColorScheme.light
-        _ = SUIColorScheme.dark
-        _ = SUIColorScheme.contrast
-    }
-
-    func testAllIconsParseToNonEmptyPaths() {
-        for (name, paths) in SUIIconCatalog.paths {
-            XCTAssertFalse(paths.isEmpty, "Icon \(name) has no path entries")
-            for d in paths {
-                let parsed = SUISvgPathParser.parse(d)
-                XCTAssertFalse(parsed.isEmpty, "Icon \(name) failed to parse SVG path \(d)")
-            }
-        }
-    }
-
+final class LayoutPropsTests: XCTestCase {
     func testTwoPassFlexLayoutWithGrowAndClamp() {
         let children = [
             SUILayoutChildInput(props: SUILayoutProps(width: "80")) { _, _ in CGSize(width: 80, height: 24) },

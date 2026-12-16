@@ -1,0 +1,75 @@
+fn parse_hex(hex: &str) -> (f64, f64, f64) {
+    let h = hex.trim_start_matches('#');
+    let r = u8::from_str_radix(&h[0..2], 16).unwrap() as f64 / 255.0;
+    let g = u8::from_str_radix(&h[2..4], 16).unwrap() as f64 / 255.0;
+    let b = u8::from_str_radix(&h[4..6], 16).unwrap() as f64 / 255.0;
+    (r, g, b)
+}
+
+fn rel_luminance((r, g, b): (f64, f64, f64)) -> f64 {
+    let ch = |c: f64| {
+        if c <= 0.03928 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+}
+
+fn contrast_ratio(a: (f64, f64, f64), b: (f64, f64, f64)) -> f64 {
+    let la = rel_luminance(a);
+    let lb = rel_luminance(b);
+    let (hi, lo) = if la > lb { (la, lb) } else { (lb, la) };
+    (hi + 0.05) / (lo + 0.05)
+}
+
+fn composite(fg: (f64, f64, f64), alpha: f64, bg: (f64, f64, f64)) -> (f64, f64, f64) {
+    (
+        fg.0 * alpha + bg.0 * (1.0 - alpha),
+        fg.1 * alpha + bg.1 * (1.0 - alpha),
+        fg.2 * alpha + bg.2 * (1.0 - alpha),
+    )
+}
+
+#[test]
+fn wcag_contrast_pairs_and_glass_tint_hold() {
+    let pairs = [
+        ("primary", "onPrimary"),
+        ("primaryContainer", "onPrimaryContainer"),
+        ("secondary", "onSecondary"),
+        ("secondaryContainer", "onSecondaryContainer"),
+        ("tertiary", "onTertiary"),
+        ("tertiaryContainer", "onTertiaryContainer"),
+        ("error", "onError"),
+        ("errorContainer", "onErrorContainer"),
+        ("success", "onSuccess"),
+        ("successContainer", "onSuccessContainer"),
+        ("warning", "onWarning"),
+        ("warningContainer", "onWarningContainer"),
+        ("info", "onInfo"),
+        ("infoContainer", "onInfoContainer"),
+        ("surface", "onSurface"),
+        ("surface", "onSurfaceVariant"),
+        ("inverseSurface", "inverseOnSurface"),
+    ];
+    for mode in ["light", "dark", "contrast"] {
+        for (bg_role, fg_role) in pairs {
+            let bg = parse_hex(saola_ui::tokens::color(mode, bg_role));
+            let fg = parse_hex(saola_ui::tokens::color(mode, fg_role));
+            let c = contrast_ratio(bg, fg);
+            assert!(c >= 4.5, "{mode}: {fg_role} on {bg_role} contrast {c:.2} < 4.5");
+        }
+        // Glass material tint (78% opacity) must maintain >= 4.5 contrast over harsh light/dark backdrops.
+        let surface = parse_hex(saola_ui::tokens::color(mode, "surface"));
+        let on_surface = parse_hex(saola_ui::tokens::color(mode, "onSurface"));
+        for backdrop in [(1.0, 1.0, 1.0), (0.0, 0.0, 0.0)] {
+            let eff_bg = composite(surface, 0.78, backdrop);
+            let c = contrast_ratio(eff_bg, on_surface);
+            assert!(
+                c >= 4.5,
+                "{mode} glass over backdrop {backdrop:?}: contrast {c:.2} < 4.5"
+            );
+        }
+    }
+}

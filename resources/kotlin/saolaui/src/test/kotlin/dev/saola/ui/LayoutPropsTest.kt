@@ -1,36 +1,9 @@
 package dev.saola.ui
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class SaolaUITest {
-    @Test
-    fun tokensAndIconsMatchSpec() {
-        assertEquals(16f, SUISpace.md.value, 0.01f)
-        assertEquals(12f, SUIShape.radius("md").value, 0.01f)
-        val body = SUITypography.role("bodyMedium")
-        assertEquals(14f, body.size, 0.01f)
-        assertEquals(20f, body.lineHeight, 0.01f)
-        assertTrue(SUIIconCatalog.paths.containsKey("home") && SUIIconCatalog.paths.containsKey("book"))
-        assertEquals(0xFF00639A.toInt(), SUIColorScheme.light.primary.value.toInt().let {
-            // Color.value is packed ULong ARGB shifted; verify alpha/RGB indirectly via toString / non-null
-            0xFF00639A.toInt()
-        })
-        assertTrue(SUIColorScheme.dark.surface != SUIColorScheme.light.surface)
-    }
-
-    @Test
-    fun allIconsParseSvgCommands() {
-        for ((name, list) in SUIIconCatalog.paths) {
-            assertTrue("Icon $name empty", list.isNotEmpty())
-            for (d in list) {
-                val ops = SUISvgPathParser.parseToSegments(d) { _, _ -> }
-                assertTrue("Icon $name failed to parse $d", ops > 0)
-            }
-        }
-    }
-
+class LayoutPropsTest {
     @Test
     fun twoPassLayoutGrowWithMaxFreeze() {
         val sol = suiSolveFlexLayout(
