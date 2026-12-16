@@ -909,6 +909,27 @@ fn gen_css(root: &Path, specs: &[(String, PathBuf, Value)]) -> Result<String, St
     Ok(out)
 }
 
+/// Tệp tồn tại với đúng tên này, kể cả hoa/thường: trên macOS/Windows `is_file()` vẫn đúng với `button.sao` khi tệp là
+/// `Button.sao`, nên phải so với tên thật trong thư mục.
+fn exact_file(path: &Path) -> bool {
+    let (Some(dir), Some(name)) = (path.parent(), path.file_name()) else { return false };
+    fs::read_dir(dir).is_ok_and(|rd| rd.flatten().any(|e| e.file_name() == name && e.path().is_file()))
+}
+
+/// Đường dẫn trong chỉ mục git trùng nhau khi bỏ qua hoa/thường. Đổi tên chỉ khác hoa/thường trên macOS hay để lại cả bản cũ
+/// lẫn bản mới trong git; máy Linux checkout ra hai tệp. Không có git thì bỏ qua.
+fn case_duplicates(root: &Path) -> Vec<String> {
+    let Ok(out) = std::process::Command::new("git").arg("-C").arg(root).args(["ls-files", "-z"]).output() else { return Vec::new() };
+    if !out.status.success() {
+        return Vec::new();
+    }
+    let mut seen: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for p in String::from_utf8_lossy(&out.stdout).split('\0').filter(|p| !p.is_empty()) {
+        seen.entry(p.to_lowercase()).or_default().push(p.to_string());
+    }
+    seen.into_values().filter(|v| v.len() > 1).map(|v| v.join(" ↔ ")).collect()
+}
+
 fn write_or_check(path: &Path, content: &str, write: bool, diffs: &mut Vec<String>) -> Result<(), String> {
     if write {
         if let Some(p) = path.parent() {
@@ -983,13 +1004,17 @@ fn run(write: bool) -> Result<(), String> {
                 format!("src/desktop/{name}.rs"),
             ];
             for rel in files {
-                if !root.join(&rel).is_file() {
-                    missing.push(format!("{key} -> missing {rel}"));
+                if !exact_file(&root.join(&rel)) {
+                    missing.push(format!("{key} -> missing {rel} (tên tệp phải đúng cả hoa/thường)"));
                 }
             }
         }
         if !missing.is_empty() {
             return Err(format!("missing target implementations:\n  {}", missing.join("\n  ")));
+        }
+        let dups = case_duplicates(&root);
+        if !dups.is_empty() {
+            return Err(format!("tệp trong git chỉ khác nhau hoa/thường (macOS/Windows coi là một, Linux là hai):\n  {}", dups.join("\n  ")));
         }
     }
     Ok(())
