@@ -1,0 +1,16 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  xtask-check:
+    # Linux phân biệt hoa/thường: bắt được tên tệp lệch mà máy macOS/Windows để lọt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      # tệp sinh ra (CSS, token, icon, manifest) khớp nguồn; mỗi spec đủ bốn bản cài đặt; không trùng hoa/thường trong git
+      - run: cargo xtask check
