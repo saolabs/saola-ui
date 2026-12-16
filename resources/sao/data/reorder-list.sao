@@ -7,9 +7,19 @@
         suiStyle: string = ''
     )
 
-    // Kéo tay nắm của một mục (pointer, chạy cả chuột lẫn cảm ứng); thả thì tính chỗ mới theo tâm mục.
+    // Kéo tay nắm của một mục (pointer, chạy cả chuột lẫn cảm ứng). Tâm các mục ghi lúc bắt đầu kéo;
+    // đích = số mục khác có tâm nằm trên tâm mục đang kéo. Các mục ở giữa dạt đi một chiều cao.
     function items(list: HTMLElement): HTMLElement[] {
         return Array.from(list.querySelectorAll('.sui-reorder__item')).filter((el) => el.closest('.sui-reorder') === list) as HTMLElement[];
+    }
+
+    function target(list: HTMLElement, clientY: number) {
+        const all = items(list);
+        const from = all.findIndex((el) => el.dataset.dragging);
+        const mids: number[] = JSON.parse(list.dataset.mids || '[]');
+        const dy = clientY - Number(list.dataset.startY);
+        const to = from < 0 ? -1 : mids.filter((m, i) => i !== from && m < mids[from] + dy).length;
+        return { all, from, to, dy };
     }
 
     function down(e: PointerEvent) {
@@ -21,30 +31,33 @@
         e.preventDefault();
         list.setPointerCapture(e.pointerId);
         list.dataset.startY = String(e.clientY);
+        list.dataset.mids = JSON.stringify(items(list).map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; }));
         (handle.closest('.sui-reorder__item') as HTMLElement).dataset.dragging = '1';
     }
 
     function move(e: PointerEvent) {
         const list = e.currentTarget as HTMLElement;
-        const item = items(list).find((el) => el.dataset.dragging);
-        if (item) {
-            item.style.transform = 'translateY(' + (e.clientY - Number(list.dataset.startY)) + 'px)';
+        const { all, from, to, dy } = target(list, e.clientY);
+        if (from < 0) {
+            return;
         }
+        const h = all[from].offsetHeight;
+        all.forEach((el, i) => {
+            const shift = i === from ? dy : from < to && i > from && i <= to ? -h : to < from && i >= to && i < from ? h : 0;
+            el.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+        });
     }
 
     function up(e: PointerEvent) {
         const list = e.currentTarget as HTMLElement;
-        const all = items(list);
-        const item = all.find((el) => el.dataset.dragging);
-        if (!item) {
+        const { all, from, to } = target(list, e.clientY);
+        if (from < 0) {
             return;
         }
-        const mid = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
-        const y = mid(item);
-        const from = all.indexOf(item);
-        const to = all.filter((el) => el !== item && mid(el) < y).length;
-        item.style.transform = '';
-        delete item.dataset.dragging;
+        // về chỗ không có hiệu ứng: thứ tự mới vẽ lại đúng chỗ các mục đang đứng
+        all.forEach((el) => { el.style.transition = 'none'; el.style.transform = ''; });
+        delete all[from].dataset.dragging;
+        requestAnimationFrame(() => all.forEach((el) => { el.style.transition = ''; }));
         if (to !== from) {
             const order = all.map((_, i) => i).filter((i) => i !== from);
             order.splice(to, 0, from);

@@ -334,15 +334,28 @@ final class SUIReorderModel {
     var dy: CGFloat = 0
     @ObservationIgnored var onReorder: (SaolaValue) -> Void = { _ in }
 
+    private var ordered: [UUID] { frames.sorted { $0.value.minY < $1.value.minY }.map(\.key) }
+
+    /// (chỉ số cũ, chỉ số đích) của mục đang kéo, theo tâm các mục lúc chưa kéo
+    private func move(_ id: UUID) -> (from: Int, to: Int)? {
+        let ids = ordered
+        guard let f = frames[id], let from = ids.firstIndex(of: id) else { return nil }
+        let y = f.midY + dy
+        return (from, ids.filter { $0 != id && (frames[$0]?.midY ?? 0) < y }.count)
+    }
+
+    /// mục khác dạt đi một chiều cao của mục đang kéo khi nằm giữa chỗ cũ và chỗ đích
+    func shift(_ id: UUID) -> CGFloat {
+        guard let d = dragging, d != id, let h = frames[d]?.height, let m = move(d), let i = ordered.firstIndex(of: id) else { return 0 }
+        if m.from < m.to && i > m.from && i <= m.to { return -h }
+        if m.to < m.from && i >= m.to && i < m.from { return h }
+        return 0
+    }
+
     func drop(_ id: UUID) {
         defer { dragging = nil; dy = 0 }
-        guard let f = frames[id] else { return }
-        let ids = frames.sorted { $0.value.minY < $1.value.minY }.map(\.key)
-        guard let from = ids.firstIndex(of: id) else { return }
-        let y = f.midY + dy
-        let to = ids.filter { $0 != id && (frames[$0]?.midY ?? 0) < y }.count
-        guard to != from else { return }
-        var order = Array(ids.indices)
+        guard let (from, to) = move(id), to != from else { return }
+        var order = Array(ordered.indices)
         order.remove(at: from)
         order.insert(from, at: to)
         onReorder(.array(order.map { .number(Double($0)) }))
@@ -388,6 +401,7 @@ public struct SUIReorderItem<Content: View>: View {
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         let dragging = model?.dragging == id
+        let shift = model?.shift(id) ?? 0
         HStack(spacing: 0) {
             content().frame(maxWidth: .infinity, alignment: .leading)
             SUIIcon(name: "grip", size: 20, color: "inherit")
@@ -401,13 +415,14 @@ public struct SUIReorderItem<Content: View>: View {
                 )
                 .accessibilityLabel("Kéo để sắp xếp")
         }
-        // khung chỉ ghi khi không kéo: lúc kéo vị trí đã cộng dy
+        // khung chỉ ghi khi không ai kéo: lúc kéo vị trí đã cộng phần dịch
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("suiReorder")) } action: { f in
-            if model?.dragging != id { model?.frames[id] = f }
+            if model?.dragging == nil { model?.frames[id] = f }
         }
         .onDisappear { model?.frames[id] = nil }
         .background(RoundedRectangle(cornerRadius: 12).fill(dragging ? colors.surfaceContainerHigh : .clear).shadow(color: .black.opacity(dragging ? 0.2 : 0), radius: 8, y: 4))
-        .offset(y: dragging ? (model?.dy ?? 0) : 0)
+        .offset(y: dragging ? (model?.dy ?? 0) : shift)
+        .animation(.snappy, value: shift)
         .zIndex(dragging ? 1 : 0)
         .suiLayout(layout)
     }

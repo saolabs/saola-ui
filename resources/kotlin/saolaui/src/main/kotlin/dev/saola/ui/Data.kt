@@ -268,18 +268,40 @@ class SUIReorderState {
     var dy by androidx.compose.runtime.mutableFloatStateOf(0f)
     var onReorder: (SaolaValue) -> Unit = {}
 
+    private fun ordered() = frames.entries.sortedBy { it.value.first }.map { it.key }
+
+    /** (chỉ số cũ, chỉ số đích) của mục đang kéo, theo tâm các mục lúc chưa kéo */
+    private fun move(id: Any): Pair<Int, Int>? {
+        val f = frames[id] ?: return null
+        val ids = ordered()
+        val from = ids.indexOf(id)
+        if (from < 0) return null
+        val y = f.first + f.second / 2 + dy
+        return from to ids.count { it !== id && frames[it]!!.let { r -> r.first + r.second / 2 } < y }
+    }
+
+    /** mục khác dạt đi một chiều cao của mục đang kéo khi nằm giữa chỗ cũ và chỗ đích */
+    fun shift(id: Any): Float {
+        val d = dragging ?: return 0f
+        if (d === id) return 0f
+        val h = frames[d]?.second ?: return 0f
+        val (from, to) = move(d) ?: return 0f
+        val i = ordered().indexOf(id)
+        return when {
+            from < to && i > from && i <= to -> -h
+            to < from && i >= to && i < from -> h
+            else -> 0f
+        }
+    }
+
     fun drop(id: Any) {
-        val f = frames[id]
-        val dragged = dy
+        val m = move(id)
+        val count = frames.size
         dragging = null
         dy = 0f
-        if (f == null) return
-        val ids = frames.entries.sortedBy { it.value.first }.map { it.key }
-        val from = ids.indexOf(id)
-        val y = f.first + f.second / 2 + dragged
-        val to = ids.count { it !== id && frames[it]!!.let { r -> r.first + r.second / 2 } < y }
-        if (from < 0 || to == from) return
-        val order = ids.indices.filter { it != from }.toMutableList()
+        if (m == null || m.first == m.second) return
+        val (from, to) = m
+        val order = (0 until count).filter { it != from }.toMutableList()
         order.add(to, from)
         onReorder(SaolaValue.Arr(order.map { SaolaValue.Num(it.toDouble()) }))
     }
@@ -311,13 +333,19 @@ fun SUIReorderItem(
     val colors = LocalSUITheme.current.colors
     val id = androidx.compose.runtime.remember { Any() }
     val dragging = st != null && st.dragging === id
+    // dạt chỗ có hiệu ứng khi đang kéo; lúc thả về 0 ngay (danh sách đã xếp lại đúng chỗ đang đứng)
+    val shift by androidx.compose.animation.core.animateFloatAsState(
+        st?.shift(id) ?: 0f,
+        if (st?.dragging != null) androidx.compose.animation.core.spring() else androidx.compose.animation.core.snap(),
+        label = "reorderShift",
+    )
     androidx.compose.runtime.DisposableEffect(st) { onDispose { st?.frames?.remove(id) } }
     Row(
         modifier.suiComponentLayout(layout).fillMaxWidth()
             // modifier ngoài: vị trí chưa cộng phần dịch của graphicsLayer
-            .onGloballyPositioned { c -> if (st != null && !dragging) c.boundsInRoot().let { st.frames[id] = it.top to it.height } }
+            .onGloballyPositioned { c -> if (st != null && st.dragging == null) c.boundsInRoot().let { st.frames[id] = it.top to it.height } }
             .zIndex(if (dragging) 1f else 0f)
-            .graphicsLayer { translationY = if (dragging) st!!.dy else 0f }
+            .graphicsLayer { translationY = if (dragging) st!!.dy else shift }
             .then(if (dragging) Modifier.shadow(8.dp, RoundedCornerShape(12.dp)).background(colors.surfaceContainerHigh, RoundedCornerShape(12.dp)) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
