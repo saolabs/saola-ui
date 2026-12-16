@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 /// Lưới tự chia cột: mỗi cột rộng ít nhất `minItemWidth`, phần dư chia đều (như `repeat(auto-fill, minmax(…, 1fr))`).
 public struct SUIGrid<Content: View>: View {

@@ -53,9 +53,9 @@ fun SUITopAppBar(
         modifier = modifier.suiComponentLayout(layout).fillMaxWidth().heightIn(min = 64.dp).background(colors.surface).padding(start = 4.dp, end = 4.dp, top = if (size == "large") 8.dp else 0.dp),
     ) {
         // màn được đẩy lên trên màn khác: mũi tên quay lại như thanh trên của Material (nút back hệ thống vẫn chạy)
-        val canGoBack = dev.saola.kit.SaolaRouter.path.isNotEmpty()
+        val canGoBack = dev.saola.saolanative.SaolaRouter.path.isNotEmpty()
         if (canGoBack || leading != null) Row(verticalAlignment = Alignment.CenterVertically) {
-            if (canGoBack) SUIIconButton(icon = "arrow-left", label = "Quay lại", onClick = { dev.saola.kit.SaolaRouter.back() })
+            if (canGoBack) SUIIconButton(icon = "arrow-left", label = "Quay lại", onClick = { dev.saola.saolanative.SaolaRouter.back() })
             leading?.invoke()
         }
         Row(Modifier.weight(1f).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

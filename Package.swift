@@ -17,7 +17,7 @@ let package = Package(
         .target(
             name: "SaolaUI",
             dependencies: [
-                .product(name: "SaolaKit", package: "swift"),
+                .product(name: "SaolaNative", package: "swift"),
             ],
             path: "resources/swift/Sources/SaolaUI"
         ),

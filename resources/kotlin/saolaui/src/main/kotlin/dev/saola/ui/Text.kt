@@ -22,8 +22,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
-import dev.saola.kit.SaolaRouter
-import dev.saola.kit.SaolaValue
+import dev.saola.saolanative.SaolaRouter
+import dev.saola.saolanative.SaolaValue
 
 sealed interface SUITextSpan {
     data class Plain(val text: String) : SUITextSpan

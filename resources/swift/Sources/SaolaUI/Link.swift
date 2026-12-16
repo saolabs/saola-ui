@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUILink<Label: View>: View {
     @Environment(\.colorScheme) private var systemScheme

@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUIAccordion<Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme

@@ -56,9 +56,9 @@ pub fn render(
                 h(ctx);
             }
             if external {
-                let _ = ctx.native("openUrl", vec![saolakit::Value::String(to.clone())]);
+                let _ = ctx.native("openUrl", vec![saola_native::Value::String(to.clone())]);
             } else if !to.is_empty() {
-                ctx.navigate(&saolakit::Value::String(to.clone()));
+                ctx.navigate(&saola_native::Value::String(to.clone()));
             }
         }));
     }

@@ -13,7 +13,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":saolakit"))
+    implementation(project(":saolanative"))
     implementation(platform("androidx.compose:compose-bom:2025.09.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")

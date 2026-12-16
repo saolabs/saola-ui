@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUISwipeItem<Actions: View, Content: View>: View {
     public let layout: SUILayoutProps

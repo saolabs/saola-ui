@@ -42,7 +42,7 @@ fun SUIBreadcrumbs(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    dev.saola.kit.SaolaFlexRow(
+    dev.saola.saolanative.SaolaFlexRow(
         modifier = modifier.suiComponentLayout(layout).fillMaxWidth(),
         gap = 4.dp,
         verticalAlignment = Alignment.CenterVertically,

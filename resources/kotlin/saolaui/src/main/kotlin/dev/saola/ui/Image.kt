@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import dev.saola.kit.SaolaRoutes
+import dev.saola.saolanative.SaolaRoutes
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL

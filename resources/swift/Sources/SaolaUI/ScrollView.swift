@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUIScrollView<Content: View>: View {
     public let anchor: String

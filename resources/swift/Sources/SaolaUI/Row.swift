@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUIRow<Content: View>: View {
     public let gap: CGFloat

@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUIBreadcrumbs<Content: View>: View {
     public let layout: SUILayoutProps

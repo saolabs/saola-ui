@@ -2,7 +2,7 @@ use std::cell::RefCell;
 use std::collections::HashSet;
 use std::sync::{Mutex, OnceLock};
 
-pub use saolakit::{Ctx, Handler, Node, Style};
+pub use saola_native::{Ctx, Handler, Node, Style};
 
 #[path = "Accordion.rs"]
 pub mod accordion;
@@ -171,7 +171,7 @@ pub fn push_theme(state: ThemeState) -> ThemeGuard {
     ThemeGuard
 }
 
-/// Deduplicated `&'static str` interner for dynamic CSS strings required by `saolakit::Style`.
+/// Deduplicated `&'static str` interner for dynamic CSS strings required by `saola_native::Style`.
 pub fn intern(s: impl Into<String>) -> &'static str {
     static POOL: OnceLock<Mutex<HashSet<&'static str>>> = OnceLock::new();
     let s = s.into();

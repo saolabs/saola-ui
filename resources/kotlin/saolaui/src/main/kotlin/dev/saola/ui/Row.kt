@@ -47,7 +47,7 @@ fun SUIRow(
         // ponytail: hàng xuống dòng chưa theo justify (luôn dồn đầu hàng)
         val p = SUIEdgeInsetsPx.parsePadding(padding)
         val gapDp = SUISpace.parsePx(gap).dp
-        dev.saola.kit.SaolaFlexRow(
+        dev.saola.saolanative.SaolaFlexRow(
             modifier = own.padding(start = p.start.dp, top = p.top.dp, end = p.end.dp, bottom = p.bottom.dp),
             gap = gapDp,
             verticalAlignment = when (align) { "start" -> Alignment.Top; "end" -> Alignment.Bottom; else -> Alignment.CenterVertically },

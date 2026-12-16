@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUIEm<Content: View>: View {
     @Environment(\.suiTheme) private var theme

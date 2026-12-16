@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public enum SUITextSpan: Sendable {
     case plain(String)

@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 /// Rộng từ 900pt: rail + sidebar cố định, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar là ngăn kéo (khớp CSS `.sui-scaffold`).
 public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: View, Content: View>: View {

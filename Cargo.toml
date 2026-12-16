@@ -35,10 +35,10 @@ manifest = "resources/saola-ui.json"
 
 [features]
 default = []
-desktop = ["dep:saolakit", "dep:serde_json"]
+desktop = ["dep:saola-native", "dep:serde_json"]
 
 [dependencies]
-saolakit = { package = "saola-native", version = "0.3.1", path = "../saola-native", default-features = false, features = ["desktop"], optional = true }
+saola-native = { version = "0.4.0", path = "../saola-native", default-features = false, features = ["desktop"], optional = true }
 serde_json = { version = "1", optional = true }
 
 [dev-dependencies]

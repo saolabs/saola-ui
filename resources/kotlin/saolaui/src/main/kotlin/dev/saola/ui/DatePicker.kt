@@ -105,7 +105,7 @@ fun SUIDatePicker(
 
 @Composable
 private fun SUIAppLocale(content: @Composable () -> Unit) {
-    val tag = if (dev.saola.kit.SaolaAppState.localeRevision > 0) dev.saola.kit.SaolaApp.i18n.locale else ""
+    val tag = if (dev.saola.saolanative.SaolaAppState.localeRevision > 0) dev.saola.saolanative.SaolaApp.i18n.locale else ""
     if (tag.isEmpty()) return content()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val base = androidx.compose.ui.platform.LocalConfiguration.current

@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUISelectOption: View {
     @Environment(\.suiSelectChange) private var change

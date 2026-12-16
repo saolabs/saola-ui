@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 struct SUISwipeCloseKey: EnvironmentKey {
     static let defaultValue: () -> Void = {}

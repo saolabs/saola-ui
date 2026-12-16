@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 public struct SUIFab: View {
     @Environment(\.colorScheme) private var systemScheme

@@ -1,5 +1,5 @@
 import SwiftUI
-import SaolaKit
+import SaolaNative
 
 /// Kệ ngang: cuộn ngang, bám mép từng phần tử (`snap`), `padding` là lề hai bên.
 /// Chừa 4/12 điểm trên/dưới cho bóng của con (khớp web) rồi trả lại bằng lề âm.
