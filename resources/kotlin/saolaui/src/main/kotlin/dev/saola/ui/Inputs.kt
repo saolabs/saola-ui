@@ -33,6 +33,8 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.clickable
 
@@ -328,6 +330,7 @@ fun SUISelect(
     val colors = LocalSUITheme.current.colors
     var expanded by remember { mutableStateOf(false) }
     var current by remember { mutableStateOf<String?>(null) }
+    var fieldW by remember { mutableStateOf(0) }
     // report(nhãn mới, nhãn cũ): nhãn cũ chỉ xoá khi vẫn đang là nhãn hiện tại (mục khác đã báo trước thì giữ)
     val registry = remember { SUISelectScope(false, {}) { now, was -> if (now != null) current = now else if (current == was) current = null } }
     CompositionLocalProvider(LocalSUISelect provides registry) { content() }
@@ -336,6 +339,7 @@ fun SUISelect(
         Box {
             androidx.compose.foundation.layout.Column(
                 Modifier.fillMaxWidth()
+                    .onSizeChanged { fieldW = it.width }
                     .background(colors.surfaceContainerHighest, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
                     .clickable(enabled = !disabled) { expanded = true }
             ) {
@@ -345,7 +349,13 @@ fun SUISelect(
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(colors.onSurfaceVariant))
             }
-            androidx.compose.material3.DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = colors.surfaceContainer) {
+            androidx.compose.material3.DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                // rộng bằng ô (Material mặc định co theo chữ dài nhất)
+                modifier = Modifier.width(with(androidx.compose.ui.platform.LocalDensity.current) { fieldW.toDp() }),
+                containerColor = colors.surfaceContainer,
+            ) {
                 val scope = SUISelectScope(true, { v -> expanded = false; onChange(v) }) { _, _ -> }
                 CompositionLocalProvider(LocalSUISelect provides scope) { content() }
             }
