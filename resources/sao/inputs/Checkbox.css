@@ -1,0 +1,14 @@
+/* Checkbox / Switch / Radio: button vẽ theo prop */
+.sui-toggle { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--sui-color-on-surface); font-family: var(--sui-font-sans); font-size: 16px; text-align: start; cursor: pointer; }
+
+.sui-toggle:disabled { opacity: 0.38; cursor: default; }
+
+.sui-checkbox { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 18px; height: 18px; border: 2px solid var(--sui-color-on-surface-variant); border-radius: 3px; box-sizing: border-box; color: var(--sui-color-on-primary); }
+
+.sui-toggle--on .sui-checkbox { border-color: var(--sui-color-primary); background-color: var(--sui-color-primary); }
+
+.sui-toggle--on .sui-switch { border-color: var(--sui-color-primary); background-color: var(--sui-color-primary); }
+
+.sui-toggle--on .sui-switch__thumb { left: 22px; width: 24px; height: 24px; background-color: var(--sui-color-on-primary); }
+
+.sui-toggle--on .sui-radio { border-color: var(--sui-color-primary); background: radial-gradient(var(--sui-color-primary) 0 5px, transparent 5.5px); }

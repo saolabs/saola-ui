@@ -1,0 +1,3 @@
+.sui-rating { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; line-height: 16px; color: var(--sui-color-on-surface-variant); font-family: var(--sui-font-sans); }
+
+.sui-rating .sui-icon { color: var(--sui-color-on-surface-variant); }

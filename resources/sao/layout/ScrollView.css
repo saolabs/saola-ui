@@ -1,0 +1,7 @@
+.sui-scroll { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.sui-scroll--bottom { flex-direction: column-reverse; }
+
+.sui-scroll__inner { display: flex; flex-direction: column; flex-shrink: 0; }
+
+.sui-scroll__refresh { display: flex; justify-content: center; padding: 8px 0; }

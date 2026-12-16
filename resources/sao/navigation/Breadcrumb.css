@@ -1,0 +1,7 @@
+.sui-breadcrumb { display: inline-flex; align-items: center; gap: 4px; color: var(--sui-color-on-surface-variant); }
+
+.sui-breadcrumb:last-child .sui-icon { display: none; }
+
+.sui-breadcrumb__link { padding: 4px 0; border: 0; background: none; color: var(--sui-color-primary); font: inherit; cursor: pointer; }
+
+.sui-breadcrumb--current .sui-breadcrumb__link { color: var(--sui-color-on-surface); font-weight: 600; cursor: default; }

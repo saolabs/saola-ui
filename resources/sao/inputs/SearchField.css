@@ -1,0 +1,25 @@
+.sui-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background-color: var(--sui-color-surface-container-high);
+  color: var(--sui-color-on-surface-variant);
+}
+
+.sui-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--sui-color-on-surface);
+  font-family: var(--sui-font-sans);
+  font-size: 16px;
+}
+
+.sui-search__input::-webkit-search-cancel-button { display: none; }
+
+.sui-search:focus-within { outline: 2px solid var(--sui-color-primary); outline-offset: -2px; }

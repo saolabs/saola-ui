@@ -1,0 +1,7 @@
+.sui-progress { position: relative; height: 4px; overflow: hidden; border-radius: 2px; background-color: var(--sui-color-secondary-container); }
+
+.sui-progress__bar { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background-color: var(--sui-color-primary); transition: width 0.2s; }
+
+.sui-progress--indeterminate .sui-progress__bar { width: 40%; animation: sui-progress 1.4s ease-in-out infinite; }
+
+@keyframes sui-progress { from { left: -40%; } to { left: 100%; } }

@@ -1,0 +1,24 @@
+.sui-text {
+  margin: 0;
+  font-family: var(--sui-font-sans);
+  user-select: none;
+}
+
+.sui-text--selectable {
+  user-select: text;
+}
+
+.sui-text--tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sui-text--ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sui-text--single-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

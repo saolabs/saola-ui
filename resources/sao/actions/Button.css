@@ -1,0 +1,88 @@
+.sui-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--sui-radius-full);
+  font-family: var(--sui-font-sans);
+  font-size: var(--sui-type-label-large-size);
+  line-height: var(--sui-type-label-large-line);
+  font-weight: var(--sui-type-label-large-weight);
+  letter-spacing: var(--sui-type-label-large-tracking);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  overflow: hidden;
+  padding: 0 20px;
+  transition: background-color var(--sui-motion-short2) var(--sui-ease-standard),
+              box-shadow var(--sui-motion-short2) var(--sui-ease-standard),
+              opacity var(--sui-motion-short2) var(--sui-ease-standard);
+}
+
+.sui-btn:focus-visible {
+  outline: 2px solid var(--sui-color-primary);
+  outline-offset: 2px;
+}
+
+.sui-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sui-motion-short2) var(--sui-ease-standard);
+}
+
+@media (hover: hover) {
+  .sui-btn:not(:disabled):hover::after {
+    opacity: var(--sui-state-hovered);
+  }
+}
+
+.sui-btn:not(:disabled):active::after {
+  opacity: var(--sui-state-pressed);
+}
+
+.sui-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.sui-btn--filled {
+  background-color: var(--sui-color-primary);
+  color: var(--sui-color-on-primary);
+}
+
+.sui-btn--tonal {
+  background-color: var(--sui-color-secondary-container);
+  color: var(--sui-color-on-secondary-container);
+}
+
+.sui-btn--outlined {
+  background-color: transparent;
+  color: var(--sui-color-primary);
+  border: 1px solid var(--sui-color-outline);
+}
+
+.sui-btn--text {
+  background-color: transparent;
+  color: var(--sui-color-primary);
+  padding: 0 12px;
+}
+
+.sui-btn--elevated {
+  background-color: var(--sui-color-surface-container-low);
+  color: var(--sui-color-primary);
+  box-shadow: var(--sui-shadow-1);
+}
+
+.sui-btn--glass {
+  background-color: color-mix(in srgb, var(--sui-color-surface-container-low) 60%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  color: var(--sui-color-on-surface);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}

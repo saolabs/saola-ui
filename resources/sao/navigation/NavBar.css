@@ -1,0 +1,23 @@
+.sui-nav-bar {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  background-color: var(--sui-color-surface-container);
+}
+
+.sui-nav-bar > * { flex: 1; }
+
+/* NavBar floating: viên thuốc nổi trên nội dung (kiểu tab bar iOS) */
+.sui-nav-bar--floating {
+  height: 60px;
+  margin: 0 16px calc(8px + env(safe-area-inset-bottom));
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--sui-color-surface-container) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+}

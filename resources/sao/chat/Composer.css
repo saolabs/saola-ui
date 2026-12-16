@@ -1,0 +1,29 @@
+.sui-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--sui-radius-xl);
+  background-color: var(--sui-color-surface-container-high);
+}
+
+.sui-composer__side { display: flex; align-items: center; margin-inline-start: -12px; }
+
+.sui-composer__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+  field-sizing: content;
+  background: transparent;
+  color: var(--sui-color-on-surface);
+  font-family: var(--sui-font-sans);
+  font-size: var(--sui-type-body-large-size);
+  line-height: 24px;
+}
+
+.sui-composer__input::placeholder { color: var(--sui-color-on-surface-variant); }

@@ -1,0 +1,34 @@
+.sui-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 64px;
+  padding: 0 4px;
+  background-color: var(--sui-color-surface);
+  color: var(--sui-color-on-surface);
+}
+
+.sui-top-bar__side { display: flex; align-items: center; flex-shrink: 0; }
+
+.sui-top-bar__title { display: flex; align-items: center; flex: 1; min-width: 0; padding: 0 12px; }
+
+.sui-top-bar__text {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--sui-type-title-large-size);
+  line-height: var(--sui-type-title-large-line);
+  font-weight: var(--sui-type-title-large-weight);
+}
+
+/* TopAppBar large: tiêu đề lớn đầu trang */
+.sui-top-bar--large { height: auto; min-height: 64px; padding: 8px 4px 4px; }
+
+.sui-top-bar--large .sui-top-bar__title { padding: 0 12px; }
+
+.sui-top-bar--large .sui-top-bar__text {
+  font-size: var(--sui-type-headline-large-size, 32px);
+  line-height: var(--sui-type-headline-large-line, 40px);
+  font-weight: 700;
+}

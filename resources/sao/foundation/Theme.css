@@ -1,0 +1,29 @@
+.sui-theme,
+.sui-theme *,
+.sui-theme *::before,
+.sui-theme *::after {
+  box-sizing: border-box;
+}
+
+.sui-theme {
+  font-family: var(--sui-font-sans);
+  background-color: var(--sui-color-surface);
+  color: var(--sui-color-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sui-theme[data-density="compact"] {
+  --sui-density-delta: -8px;
+}
+
+.sui-theme[data-style="glass"] {
+  --sui-style-radius-scale: 1.5;
+}
+
+.sui-theme[data-style="cupertino"] {
+  --sui-style-radius-scale: 1.5;
+}
+
+.sui-hidden {
+  display: none !important;
+}

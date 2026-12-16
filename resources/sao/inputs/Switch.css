@@ -1,0 +1,3 @@
+.sui-switch { position: relative; flex-shrink: 0; width: 52px; height: 32px; border: 2px solid var(--sui-color-outline); border-radius: 9999px; box-sizing: border-box; background-color: var(--sui-color-surface-container-highest); transition: background-color 0.2s; }
+
+.sui-switch__thumb { position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; border-radius: 50%; background-color: var(--sui-color-outline); transform: translateY(-50%); transition: left 0.2s, width 0.2s, height 0.2s; }

@@ -1,0 +1,15 @@
+.sui-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--sui-color-on-surface);
+  transition: background-color var(--sui-motion-short3) var(--sui-ease-standard),
+              box-shadow var(--sui-motion-short3) var(--sui-ease-standard);
+}
+
+.sui-surface--glass {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background-color: color-mix(in srgb, var(--sui-color-surface-container-low) 60%, transparent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}

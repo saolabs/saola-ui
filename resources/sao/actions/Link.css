@@ -1,0 +1,22 @@
+.sui-link {
+  color: var(--sui-color-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sui-link--hover:hover {
+  text-decoration: underline;
+}
+
+.sui-link--always {
+  text-decoration: underline;
+}
+
+.sui-link--none {
+  text-decoration: none;
+}
+
+.sui-link--disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}

@@ -1,0 +1,9 @@
+.sui-skeleton { display: block; background-color: var(--sui-color-surface-container-highest); animation: sui-pulse 1.4s ease-in-out infinite; }
+
+.sui-skeleton--text { height: 1em; border-radius: 4px; }
+
+.sui-skeleton--rect { min-height: 48px; border-radius: 8px; }
+
+.sui-skeleton--circle { width: 40px; height: 40px; border-radius: 50%; }
+
+@keyframes sui-pulse { 50% { opacity: 0.5; } }

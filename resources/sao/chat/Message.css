@@ -1,0 +1,15 @@
+.sui-msg { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
+
+.sui-msg__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+.sui-msg--assistant .sui-msg__body { flex: 1; padding-top: 4px; }
+
+.sui-msg--user { justify-content: flex-end; }
+
+.sui-msg--user .sui-msg__body {
+  max-width: 80%;
+  padding: 10px 16px;
+  border-radius: var(--sui-radius-lg);
+  background-color: var(--sui-color-primary-container);
+  color: var(--sui-color-on-primary-container);
+}

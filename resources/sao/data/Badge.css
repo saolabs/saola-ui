@@ -1,0 +1,18 @@
+.sui-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  font-family: var(--sui-font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sui-badge--primary { background-color: var(--sui-color-primary); color: var(--sui-color-on-primary); }
+
+.sui-badge--neutral { background-color: var(--sui-color-surface-container-highest); color: var(--sui-color-on-surface-variant); }
+
+.sui-badge--error { background-color: var(--sui-color-error); color: var(--sui-color-on-error); }

@@ -1,0 +1,7 @@
+.sui-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; border: 1px solid var(--sui-color-outline-variant); border-radius: 8px; background: none; color: var(--sui-color-on-surface); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+
+.sui-chip:has(.sui-icon) { padding-inline-start: 8px; }
+
+.sui-chip--selected { border-color: transparent; background-color: var(--sui-color-secondary-container); color: var(--sui-color-on-secondary-container); }
+
+.sui-chip:disabled { opacity: 0.38; cursor: default; }

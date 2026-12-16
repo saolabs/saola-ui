@@ -1,0 +1,18 @@
+.sui-carousel {
+  display: flex;
+  gap: var(--sui-carousel-gap);
+  padding: 4px var(--sui-carousel-pad) 12px;
+  margin: -4px 0 -12px;
+  scroll-padding: 0 var(--sui-carousel-pad);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.sui-carousel::-webkit-scrollbar { display: none; }
+
+.sui-carousel > * { flex-shrink: 0; }
+
+.sui-carousel--snap { scroll-snap-type: x mandatory; }
+
+.sui-carousel--snap > * { scroll-snap-align: start; }

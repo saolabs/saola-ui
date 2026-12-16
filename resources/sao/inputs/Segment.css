@@ -1,0 +1,5 @@
+.sui-segment { display: flex; gap: 4px; height: 40px; padding: 4px; border-radius: 9999px; box-sizing: border-box; background-color: var(--sui-color-surface-container-high); }
+
+.sui-segment__item { display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 0 4px; border: 0; border-radius: 9999px; background: none; color: var(--sui-color-on-surface-variant); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+
+.sui-segment__item--selected { background-color: var(--sui-color-surface); color: var(--sui-color-on-surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }

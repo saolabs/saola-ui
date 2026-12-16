@@ -1,0 +1,11 @@
+.sui-accordion { display: flex; flex-direction: column; border-bottom: 1px solid var(--sui-color-outline-variant); font-family: var(--sui-font-sans); }
+
+.sui-accordion__head { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 0; background: none; color: var(--sui-color-on-surface); font: inherit; text-align: start; cursor: pointer; }
+
+.sui-accordion__title { flex: 1; font-size: 16px; font-weight: 500; }
+
+.sui-accordion__head .sui-icon { color: var(--sui-color-on-surface-variant); transition: transform 0.2s; }
+
+.sui-accordion--open .sui-accordion__head .sui-icon { transform: rotate(180deg); }
+
+.sui-accordion__body { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px; }

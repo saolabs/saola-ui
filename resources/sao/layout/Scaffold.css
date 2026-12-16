@@ -1,0 +1,66 @@
+/* Scaffold: ngưỡng 900px khớp spec Scaffold.json */
+.sui-scaffold { display: flex; height: 100dvh; overflow: hidden; background-color: var(--sui-color-surface); }
+
+.sui-scaffold__rail { display: flex; flex-shrink: 0; }
+
+.sui-scaffold__sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sui-sidebar-w, 280px);
+  overflow: hidden;
+  background-color: var(--sui-color-surface-container-low);
+  border-inline-end: 1px solid var(--sui-color-outline-variant);
+}
+
+.sui-scaffold__scrim { display: none; }
+
+.sui-scaffold__main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+
+.sui-scaffold__content { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+.sui-scaffold__top,
+.sui-scaffold__bottom { display: none; flex-shrink: 0; }
+
+@media (max-width: 899.98px) {
+  .sui-scaffold__rail { display: none; }
+}
+
+@media (max-width: 899.98px) {
+  .sui-scaffold__top,
+  .sui-scaffold__bottom { display: block; }
+}
+
+@media (max-width: 899.98px) {
+  .sui-scaffold__sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(var(--sui-sidebar-w, 280px), 85vw);
+    border-radius: 0 var(--sui-radius-lg) var(--sui-radius-lg) 0;
+    box-shadow: var(--sui-shadow-1);
+    transform: translateX(-105%);
+    transition: transform var(--sui-motion-medium2) var(--sui-ease-emphasized-decelerate);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .sui-scaffold__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    background-color: var(--sui-color-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--sui-motion-medium2) var(--sui-ease-standard);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .sui-scaffold--open .sui-scaffold__sidebar { transform: none; }
+}
+
+@media (max-width: 899.98px) {
+  .sui-scaffold--open .sui-scaffold__scrim { opacity: 0.32; pointer-events: auto; }
+}
