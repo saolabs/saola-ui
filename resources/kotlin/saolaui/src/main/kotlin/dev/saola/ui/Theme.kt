@@ -133,13 +133,32 @@ fun SUITheme(
         colors = colors,
         seed = nextSeed,
     )
-    CompositionLocalProvider(
-        LocalSUITheme provides next,
-        LocalContentColor provides colors.onSurface,
-    ) {
-        // khối như <div> của web: các con xếp dọc (Box sẽ chồng chúng lên nhau)
-        androidx.compose.foundation.layout.Column(modifier = Modifier.background(colors.surface)) {
-            content()
+    val material = remember(colors, isDark) { colors.toMaterial(isDark) }
+    // thành phần Material3 dùng thẳng (bộ chọn ngày/giờ, DropdownMenu, AlertDialog) theo màu theme
+    androidx.compose.material3.MaterialTheme(colorScheme = material) {
+        CompositionLocalProvider(
+            LocalSUITheme provides next,
+            LocalContentColor provides colors.onSurface,
+        ) {
+            // khối như <div> của web: các con xếp dọc (Box sẽ chồng chúng lên nhau)
+            androidx.compose.foundation.layout.Column(modifier = Modifier.background(colors.surface)) {
+                content()
+            }
         }
     }
 }
+
+private fun SUIColorScheme.toMaterial(dark: Boolean) = (if (dark) androidx.compose.material3.darkColorScheme() else androidx.compose.material3.lightColorScheme()).copy(
+    primary = primary, onPrimary = onPrimary, primaryContainer = primaryContainer, onPrimaryContainer = onPrimaryContainer,
+    inversePrimary = inversePrimary,
+    secondary = secondary, onSecondary = onSecondary, secondaryContainer = secondaryContainer, onSecondaryContainer = onSecondaryContainer,
+    tertiary = tertiary, onTertiary = onTertiary, tertiaryContainer = tertiaryContainer, onTertiaryContainer = onTertiaryContainer,
+    background = surface, onBackground = onSurface,
+    surface = surface, onSurface = onSurface, surfaceVariant = surfaceContainerHighest, onSurfaceVariant = onSurfaceVariant,
+    surfaceTint = primary, inverseSurface = inverseSurface, inverseOnSurface = inverseOnSurface,
+    error = error, onError = onError, errorContainer = errorContainer, onErrorContainer = onErrorContainer,
+    outline = outline, outlineVariant = outlineVariant, scrim = scrim,
+    surfaceBright = surfaceBright, surfaceDim = surfaceDim,
+    surfaceContainer = surfaceContainer, surfaceContainerHigh = surfaceContainerHigh, surfaceContainerHighest = surfaceContainerHighest,
+    surfaceContainerLow = surfaceContainerLow, surfaceContainerLowest = surfaceContainerLowest,
+)
