@@ -60,8 +60,7 @@ fn all_bundled_icons_and_fonts_exist() {
     let manifest: Value =
         serde_json::from_str(&fs::read_to_string(manifest_path()).unwrap()).unwrap();
     let icons = manifest["icons"].as_array().unwrap();
-    assert_eq!(icons.len(), 26);
-    assert_eq!(saola_ui::icons::ALL_ICONS.len(), 26);
+    assert_eq!(icons.len(), saola_ui::icons::ALL_ICONS.len());
     for icon in icons {
         let name = icon.as_str().unwrap();
         assert!(

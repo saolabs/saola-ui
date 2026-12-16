@@ -115,7 +115,7 @@
           "symbol": "SUIButton"
         },
         "rust": {
-          "file": "src/desktop/button.rs",
+          "file": "src/desktop/Button.rs",
           "symbol": "saola_ui::desktop::button"
         }
       }
@@ -138,7 +138,7 @@
           "symbol": "SUIChip"
         },
         "rust": {
-          "file": "src/desktop/chip.rs",
+          "file": "src/desktop/Chip.rs",
           "symbol": "saola_ui::desktop::chip"
         }
       }
@@ -161,7 +161,7 @@
           "symbol": "SUIFab"
         },
         "rust": {
-          "file": "src/desktop/fab.rs",
+          "file": "src/desktop/Fab.rs",
           "symbol": "saola_ui::desktop::fab"
         }
       }
@@ -184,7 +184,7 @@
           "symbol": "SUIIconButton"
         },
         "rust": {
-          "file": "src/desktop/icon_button.rs",
+          "file": "src/desktop/IconButton.rs",
           "symbol": "saola_ui::desktop::icon_button"
         }
       }
@@ -207,7 +207,7 @@
           "symbol": "SUILink"
         },
         "rust": {
-          "file": "src/desktop/link.rs",
+          "file": "src/desktop/Link.rs",
           "symbol": "saola_ui::desktop::link"
         }
       }
@@ -230,7 +230,7 @@
           "symbol": "SUIComposer"
         },
         "rust": {
-          "file": "src/desktop/composer.rs",
+          "file": "src/desktop/Composer.rs",
           "symbol": "saola_ui::desktop::composer"
         }
       }
@@ -253,7 +253,7 @@
           "symbol": "SUIMessage"
         },
         "rust": {
-          "file": "src/desktop/message.rs",
+          "file": "src/desktop/Message.rs",
           "symbol": "saola_ui::desktop::message"
         }
       }
@@ -276,7 +276,7 @@
           "symbol": "SUIBadge"
         },
         "rust": {
-          "file": "src/desktop/badge.rs",
+          "file": "src/desktop/Badge.rs",
           "symbol": "saola_ui::desktop::badge"
         }
       }
@@ -299,7 +299,7 @@
           "symbol": "SUICover"
         },
         "rust": {
-          "file": "src/desktop/cover.rs",
+          "file": "src/desktop/Cover.rs",
           "symbol": "saola_ui::desktop::cover"
         }
       }
@@ -322,7 +322,7 @@
           "symbol": "SUIListItem"
         },
         "rust": {
-          "file": "src/desktop/list_item.rs",
+          "file": "src/desktop/ListItem.rs",
           "symbol": "saola_ui::desktop::list_item"
         }
       }
@@ -345,7 +345,7 @@
           "symbol": "SUIRating"
         },
         "rust": {
-          "file": "src/desktop/rating.rs",
+          "file": "src/desktop/Rating.rs",
           "symbol": "saola_ui::desktop::rating"
         }
       }
@@ -368,7 +368,7 @@
           "symbol": "SUIReorderItem"
         },
         "rust": {
-          "file": "src/desktop/reorder_item.rs",
+          "file": "src/desktop/ReorderItem.rs",
           "symbol": "saola_ui::desktop::reorder_item"
         }
       }
@@ -391,7 +391,7 @@
           "symbol": "SUIReorderList"
         },
         "rust": {
-          "file": "src/desktop/reorder_list.rs",
+          "file": "src/desktop/ReorderList.rs",
           "symbol": "saola_ui::desktop::reorder_list"
         }
       }
@@ -414,7 +414,7 @@
           "symbol": "SUISectionHeader"
         },
         "rust": {
-          "file": "src/desktop/section_header.rs",
+          "file": "src/desktop/SectionHeader.rs",
           "symbol": "saola_ui::desktop::section_header"
         }
       }
@@ -437,7 +437,7 @@
           "symbol": "SUISwipeAction"
         },
         "rust": {
-          "file": "src/desktop/swipe_action.rs",
+          "file": "src/desktop/SwipeAction.rs",
           "symbol": "saola_ui::desktop::swipe_action"
         }
       }
@@ -460,7 +460,7 @@
           "symbol": "SUISwipeItem"
         },
         "rust": {
-          "file": "src/desktop/swipe_item.rs",
+          "file": "src/desktop/SwipeItem.rs",
           "symbol": "saola_ui::desktop::swipe_item"
         }
       }
@@ -483,7 +483,7 @@
           "symbol": "SUIProgressBar"
         },
         "rust": {
-          "file": "src/desktop/progress_bar.rs",
+          "file": "src/desktop/ProgressBar.rs",
           "symbol": "saola_ui::desktop::progress_bar"
         }
       }
@@ -506,7 +506,7 @@
           "symbol": "SUISkeleton"
         },
         "rust": {
-          "file": "src/desktop/skeleton.rs",
+          "file": "src/desktop/Skeleton.rs",
           "symbol": "saola_ui::desktop::skeleton"
         }
       }
@@ -529,7 +529,7 @@
           "symbol": "SUISpinner"
         },
         "rust": {
-          "file": "src/desktop/spinner.rs",
+          "file": "src/desktop/Spinner.rs",
           "symbol": "saola_ui::desktop::spinner"
         }
       }
@@ -552,7 +552,7 @@
           "symbol": "SUIAvatar"
         },
         "rust": {
-          "file": "src/desktop/avatar.rs",
+          "file": "src/desktop/Avatar.rs",
           "symbol": "saola_ui::desktop::avatar"
         }
       }
@@ -575,7 +575,7 @@
           "symbol": "SUIEm"
         },
         "rust": {
-          "file": "src/desktop/em.rs",
+          "file": "src/desktop/Em.rs",
           "symbol": "saola_ui::desktop::em"
         }
       }
@@ -598,7 +598,7 @@
           "symbol": "SUIIcon"
         },
         "rust": {
-          "file": "src/desktop/icon.rs",
+          "file": "src/desktop/Icon.rs",
           "symbol": "saola_ui::desktop::icon"
         }
       }
@@ -621,7 +621,7 @@
           "symbol": "SUIImage"
         },
         "rust": {
-          "file": "src/desktop/image.rs",
+          "file": "src/desktop/Image.rs",
           "symbol": "saola_ui::desktop::image"
         }
       }
@@ -644,7 +644,7 @@
           "symbol": "SUIStrong"
         },
         "rust": {
-          "file": "src/desktop/strong.rs",
+          "file": "src/desktop/Strong.rs",
           "symbol": "saola_ui::desktop::strong"
         }
       }
@@ -667,7 +667,7 @@
           "symbol": "SUISurface"
         },
         "rust": {
-          "file": "src/desktop/surface.rs",
+          "file": "src/desktop/Surface.rs",
           "symbol": "saola_ui::desktop::surface"
         }
       }
@@ -690,7 +690,7 @@
           "symbol": "SUIText"
         },
         "rust": {
-          "file": "src/desktop/text.rs",
+          "file": "src/desktop/Text.rs",
           "symbol": "saola_ui::desktop::text"
         }
       }
@@ -713,7 +713,7 @@
           "symbol": "SUITheme"
         },
         "rust": {
-          "file": "src/desktop/theme.rs",
+          "file": "src/desktop/Theme.rs",
           "symbol": "saola_ui::desktop::theme"
         }
       }
@@ -736,7 +736,7 @@
           "symbol": "SUICheckbox"
         },
         "rust": {
-          "file": "src/desktop/checkbox.rs",
+          "file": "src/desktop/Checkbox.rs",
           "symbol": "saola_ui::desktop::checkbox"
         }
       }
@@ -759,7 +759,7 @@
           "symbol": "SUIDatePicker"
         },
         "rust": {
-          "file": "src/desktop/date_picker.rs",
+          "file": "src/desktop/DatePicker.rs",
           "symbol": "saola_ui::desktop::date_picker"
         }
       }
@@ -782,7 +782,7 @@
           "symbol": "SUIRadio"
         },
         "rust": {
-          "file": "src/desktop/radio.rs",
+          "file": "src/desktop/Radio.rs",
           "symbol": "saola_ui::desktop::radio"
         }
       }
@@ -805,7 +805,7 @@
           "symbol": "SUISearchField"
         },
         "rust": {
-          "file": "src/desktop/search_field.rs",
+          "file": "src/desktop/SearchField.rs",
           "symbol": "saola_ui::desktop::search_field"
         }
       }
@@ -828,7 +828,7 @@
           "symbol": "SUISegment"
         },
         "rust": {
-          "file": "src/desktop/segment.rs",
+          "file": "src/desktop/Segment.rs",
           "symbol": "saola_ui::desktop::segment"
         }
       }
@@ -851,7 +851,7 @@
           "symbol": "SUISegmentItem"
         },
         "rust": {
-          "file": "src/desktop/segment_item.rs",
+          "file": "src/desktop/SegmentItem.rs",
           "symbol": "saola_ui::desktop::segment_item"
         }
       }
@@ -874,7 +874,7 @@
           "symbol": "SUISelect"
         },
         "rust": {
-          "file": "src/desktop/select.rs",
+          "file": "src/desktop/Select.rs",
           "symbol": "saola_ui::desktop::select"
         }
       }
@@ -897,7 +897,7 @@
           "symbol": "SUISelectOption"
         },
         "rust": {
-          "file": "src/desktop/select_option.rs",
+          "file": "src/desktop/SelectOption.rs",
           "symbol": "saola_ui::desktop::select_option"
         }
       }
@@ -920,7 +920,7 @@
           "symbol": "SUISlider"
         },
         "rust": {
-          "file": "src/desktop/slider.rs",
+          "file": "src/desktop/Slider.rs",
           "symbol": "saola_ui::desktop::slider"
         }
       }
@@ -943,7 +943,7 @@
           "symbol": "SUISwitch"
         },
         "rust": {
-          "file": "src/desktop/switch.rs",
+          "file": "src/desktop/Switch.rs",
           "symbol": "saola_ui::desktop::switch"
         }
       }
@@ -966,7 +966,7 @@
           "symbol": "SUITextField"
         },
         "rust": {
-          "file": "src/desktop/text_field.rs",
+          "file": "src/desktop/TextField.rs",
           "symbol": "saola_ui::desktop::text_field"
         }
       }
@@ -989,7 +989,7 @@
           "symbol": "SUIAccordion"
         },
         "rust": {
-          "file": "src/desktop/accordion.rs",
+          "file": "src/desktop/Accordion.rs",
           "symbol": "saola_ui::desktop::accordion"
         }
       }
@@ -1012,7 +1012,7 @@
           "symbol": "SUIBox"
         },
         "rust": {
-          "file": "src/desktop/box.rs",
+          "file": "src/desktop/Box.rs",
           "symbol": "saola_ui::desktop::box_"
         }
       }
@@ -1035,7 +1035,7 @@
           "symbol": "SUICard"
         },
         "rust": {
-          "file": "src/desktop/card.rs",
+          "file": "src/desktop/Card.rs",
           "symbol": "saola_ui::desktop::card"
         }
       }
@@ -1058,7 +1058,7 @@
           "symbol": "SUICarousel"
         },
         "rust": {
-          "file": "src/desktop/carousel.rs",
+          "file": "src/desktop/Carousel.rs",
           "symbol": "saola_ui::desktop::carousel"
         }
       }
@@ -1081,7 +1081,7 @@
           "symbol": "SUIDivider"
         },
         "rust": {
-          "file": "src/desktop/divider.rs",
+          "file": "src/desktop/Divider.rs",
           "symbol": "saola_ui::desktop::divider"
         }
       }
@@ -1104,7 +1104,7 @@
           "symbol": "SUIGrid"
         },
         "rust": {
-          "file": "src/desktop/grid.rs",
+          "file": "src/desktop/Grid.rs",
           "symbol": "saola_ui::desktop::grid"
         }
       }
@@ -1127,7 +1127,7 @@
           "symbol": "SUIRow"
         },
         "rust": {
-          "file": "src/desktop/row.rs",
+          "file": "src/desktop/Row.rs",
           "symbol": "saola_ui::desktop::row"
         }
       }
@@ -1150,7 +1150,7 @@
           "symbol": "SUIScaffold"
         },
         "rust": {
-          "file": "src/desktop/scaffold.rs",
+          "file": "src/desktop/Scaffold.rs",
           "symbol": "saola_ui::desktop::scaffold"
         }
       }
@@ -1173,7 +1173,7 @@
           "symbol": "SUIScrollView"
         },
         "rust": {
-          "file": "src/desktop/scroll_view.rs",
+          "file": "src/desktop/ScrollView.rs",
           "symbol": "saola_ui::desktop::scroll_view"
         }
       }
@@ -1196,7 +1196,7 @@
           "symbol": "SUISpacer"
         },
         "rust": {
-          "file": "src/desktop/spacer.rs",
+          "file": "src/desktop/Spacer.rs",
           "symbol": "saola_ui::desktop::spacer"
         }
       }
@@ -1219,7 +1219,7 @@
           "symbol": "SUIStack"
         },
         "rust": {
-          "file": "src/desktop/stack.rs",
+          "file": "src/desktop/Stack.rs",
           "symbol": "saola_ui::desktop::stack"
         }
       }
@@ -1242,7 +1242,7 @@
           "symbol": "SUIBreadcrumb"
         },
         "rust": {
-          "file": "src/desktop/breadcrumb.rs",
+          "file": "src/desktop/Breadcrumb.rs",
           "symbol": "saola_ui::desktop::breadcrumb"
         }
       }
@@ -1265,7 +1265,7 @@
           "symbol": "SUIBreadcrumbs"
         },
         "rust": {
-          "file": "src/desktop/breadcrumbs.rs",
+          "file": "src/desktop/Breadcrumbs.rs",
           "symbol": "saola_ui::desktop::breadcrumbs"
         }
       }
@@ -1288,7 +1288,7 @@
           "symbol": "SUINavBar"
         },
         "rust": {
-          "file": "src/desktop/nav_bar.rs",
+          "file": "src/desktop/NavBar.rs",
           "symbol": "saola_ui::desktop::nav_bar"
         }
       }
@@ -1311,7 +1311,7 @@
           "symbol": "SUINavItem"
         },
         "rust": {
-          "file": "src/desktop/nav_item.rs",
+          "file": "src/desktop/NavItem.rs",
           "symbol": "saola_ui::desktop::nav_item"
         }
       }
@@ -1334,7 +1334,7 @@
           "symbol": "SUINavRail"
         },
         "rust": {
-          "file": "src/desktop/nav_rail.rs",
+          "file": "src/desktop/NavRail.rs",
           "symbol": "saola_ui::desktop::nav_rail"
         }
       }
@@ -1357,7 +1357,7 @@
           "symbol": "SUITopAppBar"
         },
         "rust": {
-          "file": "src/desktop/top_app_bar.rs",
+          "file": "src/desktop/TopAppBar.rs",
           "symbol": "saola_ui::desktop::top_app_bar"
         }
       }
@@ -1380,7 +1380,7 @@
           "symbol": "SUIAlert"
         },
         "rust": {
-          "file": "src/desktop/alert.rs",
+          "file": "src/desktop/Alert.rs",
           "symbol": "saola_ui::desktop::alert"
         }
       }
@@ -1403,7 +1403,7 @@
           "symbol": "SUILoading"
         },
         "rust": {
-          "file": "src/desktop/loading.rs",
+          "file": "src/desktop/Loading.rs",
           "symbol": "saola_ui::desktop::loading"
         }
       }
@@ -1426,7 +1426,7 @@
           "symbol": "SUIMenu"
         },
         "rust": {
-          "file": "src/desktop/menu.rs",
+          "file": "src/desktop/Menu.rs",
           "symbol": "saola_ui::desktop::menu"
         }
       }
@@ -1449,7 +1449,7 @@
           "symbol": "SUIMenuItem"
         },
         "rust": {
-          "file": "src/desktop/menu_item.rs",
+          "file": "src/desktop/MenuItem.rs",
           "symbol": "saola_ui::desktop::menu_item"
         }
       }
@@ -1472,7 +1472,7 @@
           "symbol": "SUIModal"
         },
         "rust": {
-          "file": "src/desktop/modal.rs",
+          "file": "src/desktop/Modal.rs",
           "symbol": "saola_ui::desktop::modal"
         }
       }
@@ -1495,7 +1495,7 @@
           "symbol": "SUIToast"
         },
         "rust": {
-          "file": "src/desktop/toast.rs",
+          "file": "src/desktop/Toast.rs",
           "symbol": "saola_ui::desktop::toast"
         }
       }

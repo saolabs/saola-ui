@@ -1,0 +1,24 @@
+use super::{Handler, LayoutProps, Node, current_theme, icon_button, set_role_color, styled};
+
+#[derive(Clone, Debug, Default)]
+pub struct Props {
+    pub placeholder: String,
+    pub disabled: bool,
+    pub layout: LayoutProps,
+}
+
+/// `bind` = tên state giữ chữ đang gõ (runtime desktop ghi thẳng vào đó); `on_send` đọc state rồi xoá.
+pub fn render(props: &Props, key: impl Into<String>, bind: &'static str, on_send: Option<Handler>) -> Node {
+    let key = key.into();
+    let theme = current_theme();
+    let mut input = Node::new("textarea", format!("{key}-in"));
+    input.placeholder = props.placeholder.clone();
+    input.bind = Some(bind);
+    input.disabled = props.disabled;
+    input.style.set("flex-grow", "1");
+    let send = icon_button::render(&icon_button::Props { icon: "send".into(), label: "Gửi".into(), variant: "filled".into(), disabled: props.disabled, ..Default::default() }, format!("{key}-send"), on_send);
+    let mut node = styled("div", key, &[("display", "flex"), ("flex-direction", "row"), ("align-items", "flex-end"), ("gap", "8px"), ("padding", "8px 8px 8px 20px"), ("border-radius", "28px")], vec![input, send]);
+    set_role_color(&mut node.style, &theme, "background-color", "surfaceContainerHigh");
+    props.layout.apply(&mut node.style);
+    node
+}

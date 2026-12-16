@@ -836,7 +836,7 @@ fn gen_manifest(specs: &[(String, PathBuf, Value)], icons: &[IconDef]) -> Value 
         let sao = format!("sao/{group}/{name}.sao");
         let swift_f = swift_file(name);
         let kotlin_f = kotlin_file(name);
-        let rust_f = format!("src/desktop/{}.rs", snake(name));
+        let rust_f = format!("src/desktop/{name}.rs");
         let entry = json!({
             "name": name,
             "group": group,
@@ -955,7 +955,7 @@ fn run(write: bool) -> Result<(), String> {
                 format!("resources/sao/{group}/{name}.sao"),
                 format!("resources/{}", swift_file(name)),
                 format!("resources/{}", kotlin_file(name)),
-                format!("src/desktop/{}.rs", snake(name)),
+                format!("src/desktop/{name}.rs"),
             ];
             for rel in files {
                 if !root.join(&rel).is_file() {
