@@ -227,6 +227,8 @@ public struct SUIScrollView<Content: View>: View {
     @State private var pulling = false
     @State private var stillRefreshing = false
     @State private var endArmed = true
+    @State private var atTop = true
+    @State private var pullFromTop: Bool? = nil
 
     public init(
         anchor: String = "top",
@@ -253,6 +255,11 @@ public struct SUIScrollView<Content: View>: View {
         GeometryReader { geo in
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: gap) {
+                    if onRefresh != nil {
+                        Color.clear.frame(height: 0).onGeometryChange(for: Bool.self) { p in
+                            p.frame(in: .named("suiScroll")).minY >= -1
+                        } action: { atTop = $0 }
+                    }
                     if refreshing && !pulling {
                         ProgressView().frame(maxWidth: .infinity).padding(.vertical, 8)
                     }
@@ -283,6 +290,17 @@ public struct SUIScrollView<Content: View>: View {
                 }
                 pulling = false
             })
+            // khung lồng trong trang cuộn: ở đầu khung mà kéo xuống thì iOS chuyển cử chỉ cho trang ngoài, `.refreshable`
+            // không bao giờ chạy → tự nhận: bắt đầu ở đầu khung và kéo xuống quá 64pt thì phát refresh
+            .simultaneousGesture(DragGesture(minimumDistance: 10).onChanged { g in
+                guard onRefresh != nil else { return }
+                if pullFromTop == nil { pullFromTop = atTop && g.translation.height > 0 }
+                if pullFromTop == true && g.translation.height > 64 && !pulling && !refreshing && !stillRefreshing {
+                    pullFromTop = false
+                    stillRefreshing = true
+                    onRefresh?()
+                }
+            }.onEnded { _ in pullFromTop = nil })
             .onAppear { stillRefreshing = refreshing }
             .onChange(of: refreshing) { _, v in stillRefreshing = v }
         }
