@@ -229,6 +229,7 @@ public struct SUIScrollView<Content: View>: View {
     @State private var endArmed = true
     @State private var atTop = true
     @State private var pullFromTop: Bool? = nil
+    @State private var touching = false
 
     public init(
         anchor: String = "top",
@@ -275,6 +276,7 @@ public struct SUIScrollView<Content: View>: View {
                 }
                 .padding(padding)
                 .frame(maxWidth: .infinity, minHeight: anchor == "bottom" ? geo.size.height : nil, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
+                .background { if onRefresh != nil { SUIOuterScrollFreeze(touching: touching, frozen: pullFromTop == true) } }
             }
             .coordinateSpace(.named("suiScroll"))
             .defaultScrollAnchor(anchor == "bottom" ? .bottom : .top)
@@ -292,15 +294,16 @@ public struct SUIScrollView<Content: View>: View {
             })
             // khung lồng trong trang cuộn: ở đầu khung mà kéo xuống thì iOS chuyển cử chỉ cho trang ngoài, `.refreshable`
             // không bao giờ chạy → tự nhận: bắt đầu ở đầu khung và kéo xuống quá 64pt thì phát refresh
-            .simultaneousGesture(DragGesture(minimumDistance: 10).onChanged { g in
+            .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { g in
                 guard onRefresh != nil else { return }
-                if pullFromTop == nil { pullFromTop = atTop && g.translation.height > 0 }
+                if !touching { touching = true }
+                if pullFromTop == nil && abs(g.translation.height) >= 2 { pullFromTop = atTop && g.translation.height > 0 }
                 if pullFromTop == true && g.translation.height > 64 && !pulling && !refreshing && !stillRefreshing {
                     pullFromTop = false
                     stillRefreshing = true
                     onRefresh?()
                 }
-            }.onEnded { _ in pullFromTop = nil })
+            }.onEnded { _ in pullFromTop = nil; touching = false })
             .onAppear { stillRefreshing = refreshing }
             .onChange(of: refreshing) { _, v in stillRefreshing = v }
         }
@@ -547,4 +550,45 @@ public struct SUIAccordion<Content: View>: View {
         .animation(.easeOut(duration: 0.2), value: expanded)
         .suiLayout(layout)
     }
+}
+
+/// Đang kéo-để-tải ở khung lồng: tắt cuộn của trang bao ngoài để trang không trôi theo ngón tay.
+private struct SUIOuterScrollFreeze: View {
+    let touching: Bool
+    let frozen: Bool
+    var body: some View {
+        #if canImport(UIKit)
+        Probe(touching: touching, frozen: frozen)
+        #else
+        Color.clear
+        #endif
+    }
+    #if canImport(UIKit)
+    private struct Probe: UIViewRepresentable {
+        let touching: Bool
+        let frozen: Bool
+        final class Coordinator { weak var outer: UIScrollView?; var saved: Bool?; var startY: CGFloat? }
+        func makeCoordinator() -> Coordinator { Coordinator() }
+        func makeUIView(context: Context) -> UIView { let v = UIView(); v.isUserInteractionEnabled = false; return v }
+        func updateUIView(_ view: UIView, context: Context) {
+            let c = context.coordinator
+            if c.outer == nil {
+                // ScrollView thứ nhất trên đường lên là chính khung, thứ hai là trang bao ngoài
+                var hit = 0, v = view.superview
+                while let cur = v { if let s = cur as? UIScrollView { hit += 1; if hit == 2 { c.outer = s; break } }; v = cur.superview }
+            }
+            guard let outer = c.outer else { return }
+            if touching, c.startY == nil { c.startY = outer.contentOffset.y } else if !touching { c.startY = nil }
+            if frozen, c.saved == nil {
+                // trang ngoài có thể đã nhận vài điểm đầu của cú kéo: tắt cuộn (huỷ cú kéo của nó) rồi trả về chỗ lúc chạm
+                c.saved = outer.isScrollEnabled
+                outer.isScrollEnabled = false
+                if let y = c.startY { outer.setContentOffset(CGPoint(x: outer.contentOffset.x, y: y), animated: false) }
+            } else if !frozen, let saved = c.saved {
+                outer.isScrollEnabled = saved
+                c.saved = nil
+            }
+        }
+    }
+    #endif
 }
