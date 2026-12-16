@@ -845,14 +845,14 @@ fn gen_manifest(specs: &[(String, PathBuf, Value)], icons: &[IconDef]) -> Value 
     for (key, rel_spec, v) in specs {
         let name = v["name"].as_str().unwrap();
         let group = key.split("::").next().unwrap();
-        let sao = format!("sao/{group}/{}.sao", kebab(name));
+        let sao = format!("sao/{group}/{name}.sao");
         let swift_f = swift_file(group, name);
         let kotlin_f = kotlin_file(group, name);
         let rust_f = format!("src/desktop/{}.rs", snake(name));
         let entry = json!({
             "name": name,
             "group": group,
-            "saoView": format!("saolaui.{group}.{}", kebab(name)),
+            "saoView": format!("saolaui.{group}.{name}"),
             "spec": rel_spec.to_string_lossy().strip_prefix("resources/").unwrap_or(&rel_spec.to_string_lossy()),
             "targets": {
                 "web": { "sao": sao },
@@ -924,11 +924,11 @@ fn run(write: bool) -> Result<(), String> {
     }
     let mut color = tokens.get("color").cloned().ok_or("missing color.json")?;
     let schemes = build_schemes_from_seed(&color)?;
-    // `theme.sao` (viết tay) so seed với seed mặc định để chọn bảng sinh sẵn hay bảng theo seed: phải cùng giá trị
+    // `Theme.sao` (viết tay) so seed với seed mặc định để chọn bảng sinh sẵn hay bảng theo seed: phải cùng giá trị
     let default_seed = color["seed"].as_str().unwrap_or_default();
-    let theme_sao = fs::read_to_string(root.join("resources/sao/foundation/theme.sao")).map_err(|e| format!("theme.sao: {e}"))?;
+    let theme_sao = fs::read_to_string(root.join("resources/sao/foundation/Theme.sao")).map_err(|e| format!("Theme.sao: {e}"))?;
     if theme_sao.matches(&format!("'{default_seed}'")).count() < 3 {
-        return Err(format!("resources/sao/foundation/theme.sao phải dùng seed mặc định '{default_seed}' của color.json (mặc định prop + hai phép so)"));
+        return Err(format!("resources/sao/foundation/Theme.sao phải dùng seed mặc định '{default_seed}' của color.json (mặc định prop + hai phép so)"));
     }
     verify_contrast(&schemes)?;
     color["schemes"] = schemes;
@@ -944,7 +944,7 @@ fn run(write: bool) -> Result<(), String> {
 
     let mut diffs = Vec::new();
     write_or_check(&root.join("resources/sao/_tokens.css"), &gen_tokens_css(&tokens), write, &mut diffs)?;
-    write_or_check(&root.join("resources/sao/foundation/icon.sao"), &gen_icon_sao(&icons), write, &mut diffs)?;
+    write_or_check(&root.join("resources/sao/foundation/Icon.sao"), &gen_icon_sao(&icons), write, &mut diffs)?;
     write_or_check(&root.join("resources/icons/sprite.svg"), &gen_sprite_svg(&icons), write, &mut diffs)?;
     write_or_check(&root.join("resources/swift/Sources/SaolaUI/Tokens.swift"), &gen_tokens_swift(&tokens)?, write, &mut diffs)?;
     write_or_check(&root.join("resources/swift/Sources/SaolaUI/Icons.swift"), &gen_icons_swift(&icons), write, &mut diffs)?;
@@ -964,7 +964,7 @@ fn run(write: bool) -> Result<(), String> {
             let name = v["name"].as_str().unwrap();
             let group = key.split("::").next().unwrap();
             let files = [
-                format!("resources/sao/{group}/{}.sao", kebab(name)),
+                format!("resources/sao/{group}/{name}.sao"),
                 format!("resources/{}", swift_file(group, name)),
                 format!("resources/{}", kotlin_file(group, name)),
                 format!("src/desktop/{}.rs", snake(name)),

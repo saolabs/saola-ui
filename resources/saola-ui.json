@@ -100,11 +100,11 @@
     "actions::Button": {
       "name": "Button",
       "group": "actions",
-      "saoView": "saolaui.actions.button",
+      "saoView": "saolaui.actions.Button",
       "spec": "spec/components/actions/Button.json",
       "targets": {
         "web": {
-          "sao": "sao/actions/button.sao"
+          "sao": "sao/actions/Button.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Actions.swift",
@@ -123,11 +123,11 @@
     "actions::Chip": {
       "name": "Chip",
       "group": "actions",
-      "saoView": "saolaui.actions.chip",
+      "saoView": "saolaui.actions.Chip",
       "spec": "spec/components/actions/Chip.json",
       "targets": {
         "web": {
-          "sao": "sao/actions/chip.sao"
+          "sao": "sao/actions/Chip.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Actions.swift",
@@ -146,11 +146,11 @@
     "actions::Fab": {
       "name": "Fab",
       "group": "actions",
-      "saoView": "saolaui.actions.fab",
+      "saoView": "saolaui.actions.Fab",
       "spec": "spec/components/actions/Fab.json",
       "targets": {
         "web": {
-          "sao": "sao/actions/fab.sao"
+          "sao": "sao/actions/Fab.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Actions.swift",
@@ -169,11 +169,11 @@
     "actions::IconButton": {
       "name": "IconButton",
       "group": "actions",
-      "saoView": "saolaui.actions.icon-button",
+      "saoView": "saolaui.actions.IconButton",
       "spec": "spec/components/actions/IconButton.json",
       "targets": {
         "web": {
-          "sao": "sao/actions/icon-button.sao"
+          "sao": "sao/actions/IconButton.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Actions.swift",
@@ -192,11 +192,11 @@
     "actions::Link": {
       "name": "Link",
       "group": "actions",
-      "saoView": "saolaui.actions.link",
+      "saoView": "saolaui.actions.Link",
       "spec": "spec/components/actions/Link.json",
       "targets": {
         "web": {
-          "sao": "sao/actions/link.sao"
+          "sao": "sao/actions/Link.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Actions.swift",
@@ -215,11 +215,11 @@
     "chat::Composer": {
       "name": "Composer",
       "group": "chat",
-      "saoView": "saolaui.chat.composer",
+      "saoView": "saolaui.chat.Composer",
       "spec": "spec/components/chat/Composer.json",
       "targets": {
         "web": {
-          "sao": "sao/chat/composer.sao"
+          "sao": "sao/chat/Composer.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Chat.swift",
@@ -238,11 +238,11 @@
     "chat::Message": {
       "name": "Message",
       "group": "chat",
-      "saoView": "saolaui.chat.message",
+      "saoView": "saolaui.chat.Message",
       "spec": "spec/components/chat/Message.json",
       "targets": {
         "web": {
-          "sao": "sao/chat/message.sao"
+          "sao": "sao/chat/Message.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Chat.swift",
@@ -261,11 +261,11 @@
     "data::Badge": {
       "name": "Badge",
       "group": "data",
-      "saoView": "saolaui.data.badge",
+      "saoView": "saolaui.data.Badge",
       "spec": "spec/components/data/Badge.json",
       "targets": {
         "web": {
-          "sao": "sao/data/badge.sao"
+          "sao": "sao/data/Badge.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -284,11 +284,11 @@
     "data::Cover": {
       "name": "Cover",
       "group": "data",
-      "saoView": "saolaui.data.cover",
+      "saoView": "saolaui.data.Cover",
       "spec": "spec/components/data/Cover.json",
       "targets": {
         "web": {
-          "sao": "sao/data/cover.sao"
+          "sao": "sao/data/Cover.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -307,11 +307,11 @@
     "data::ListItem": {
       "name": "ListItem",
       "group": "data",
-      "saoView": "saolaui.data.list-item",
+      "saoView": "saolaui.data.ListItem",
       "spec": "spec/components/data/ListItem.json",
       "targets": {
         "web": {
-          "sao": "sao/data/list-item.sao"
+          "sao": "sao/data/ListItem.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -330,11 +330,11 @@
     "data::Rating": {
       "name": "Rating",
       "group": "data",
-      "saoView": "saolaui.data.rating",
+      "saoView": "saolaui.data.Rating",
       "spec": "spec/components/data/Rating.json",
       "targets": {
         "web": {
-          "sao": "sao/data/rating.sao"
+          "sao": "sao/data/Rating.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -353,11 +353,11 @@
     "data::ReorderItem": {
       "name": "ReorderItem",
       "group": "data",
-      "saoView": "saolaui.data.reorder-item",
+      "saoView": "saolaui.data.ReorderItem",
       "spec": "spec/components/data/ReorderItem.json",
       "targets": {
         "web": {
-          "sao": "sao/data/reorder-item.sao"
+          "sao": "sao/data/ReorderItem.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -376,11 +376,11 @@
     "data::ReorderList": {
       "name": "ReorderList",
       "group": "data",
-      "saoView": "saolaui.data.reorder-list",
+      "saoView": "saolaui.data.ReorderList",
       "spec": "spec/components/data/ReorderList.json",
       "targets": {
         "web": {
-          "sao": "sao/data/reorder-list.sao"
+          "sao": "sao/data/ReorderList.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -399,11 +399,11 @@
     "data::SectionHeader": {
       "name": "SectionHeader",
       "group": "data",
-      "saoView": "saolaui.data.section-header",
+      "saoView": "saolaui.data.SectionHeader",
       "spec": "spec/components/data/SectionHeader.json",
       "targets": {
         "web": {
-          "sao": "sao/data/section-header.sao"
+          "sao": "sao/data/SectionHeader.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -422,11 +422,11 @@
     "data::SwipeAction": {
       "name": "SwipeAction",
       "group": "data",
-      "saoView": "saolaui.data.swipe-action",
+      "saoView": "saolaui.data.SwipeAction",
       "spec": "spec/components/data/SwipeAction.json",
       "targets": {
         "web": {
-          "sao": "sao/data/swipe-action.sao"
+          "sao": "sao/data/SwipeAction.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -445,11 +445,11 @@
     "data::SwipeItem": {
       "name": "SwipeItem",
       "group": "data",
-      "saoView": "saolaui.data.swipe-item",
+      "saoView": "saolaui.data.SwipeItem",
       "spec": "spec/components/data/SwipeItem.json",
       "targets": {
         "web": {
-          "sao": "sao/data/swipe-item.sao"
+          "sao": "sao/data/SwipeItem.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Data.swift",
@@ -468,11 +468,11 @@
     "feedback::ProgressBar": {
       "name": "ProgressBar",
       "group": "feedback",
-      "saoView": "saolaui.feedback.progress-bar",
+      "saoView": "saolaui.feedback.ProgressBar",
       "spec": "spec/components/feedback/ProgressBar.json",
       "targets": {
         "web": {
-          "sao": "sao/feedback/progress-bar.sao"
+          "sao": "sao/feedback/ProgressBar.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Feedback.swift",
@@ -491,11 +491,11 @@
     "feedback::Skeleton": {
       "name": "Skeleton",
       "group": "feedback",
-      "saoView": "saolaui.feedback.skeleton",
+      "saoView": "saolaui.feedback.Skeleton",
       "spec": "spec/components/feedback/Skeleton.json",
       "targets": {
         "web": {
-          "sao": "sao/feedback/skeleton.sao"
+          "sao": "sao/feedback/Skeleton.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Feedback.swift",
@@ -514,11 +514,11 @@
     "feedback::Spinner": {
       "name": "Spinner",
       "group": "feedback",
-      "saoView": "saolaui.feedback.spinner",
+      "saoView": "saolaui.feedback.Spinner",
       "spec": "spec/components/feedback/Spinner.json",
       "targets": {
         "web": {
-          "sao": "sao/feedback/spinner.sao"
+          "sao": "sao/feedback/Spinner.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Feedback.swift",
@@ -537,11 +537,11 @@
     "foundation::Avatar": {
       "name": "Avatar",
       "group": "foundation",
-      "saoView": "saolaui.foundation.avatar",
+      "saoView": "saolaui.foundation.Avatar",
       "spec": "spec/components/foundation/Avatar.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/avatar.sao"
+          "sao": "sao/foundation/Avatar.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Avatar.swift",
@@ -560,11 +560,11 @@
     "foundation::Em": {
       "name": "Em",
       "group": "foundation",
-      "saoView": "saolaui.foundation.em",
+      "saoView": "saolaui.foundation.Em",
       "spec": "spec/components/foundation/Em.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/em.sao"
+          "sao": "sao/foundation/Em.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Text.swift",
@@ -583,11 +583,11 @@
     "foundation::Icon": {
       "name": "Icon",
       "group": "foundation",
-      "saoView": "saolaui.foundation.icon",
+      "saoView": "saolaui.foundation.Icon",
       "spec": "spec/components/foundation/Icon.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/icon.sao"
+          "sao": "sao/foundation/Icon.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Icon.swift",
@@ -606,11 +606,11 @@
     "foundation::Image": {
       "name": "Image",
       "group": "foundation",
-      "saoView": "saolaui.foundation.image",
+      "saoView": "saolaui.foundation.Image",
       "spec": "spec/components/foundation/Image.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/image.sao"
+          "sao": "sao/foundation/Image.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Image.swift",
@@ -629,11 +629,11 @@
     "foundation::Strong": {
       "name": "Strong",
       "group": "foundation",
-      "saoView": "saolaui.foundation.strong",
+      "saoView": "saolaui.foundation.Strong",
       "spec": "spec/components/foundation/Strong.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/strong.sao"
+          "sao": "sao/foundation/Strong.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Text.swift",
@@ -652,11 +652,11 @@
     "foundation::Surface": {
       "name": "Surface",
       "group": "foundation",
-      "saoView": "saolaui.foundation.surface",
+      "saoView": "saolaui.foundation.Surface",
       "spec": "spec/components/foundation/Surface.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/surface.sao"
+          "sao": "sao/foundation/Surface.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Surface.swift",
@@ -675,11 +675,11 @@
     "foundation::Text": {
       "name": "Text",
       "group": "foundation",
-      "saoView": "saolaui.foundation.text",
+      "saoView": "saolaui.foundation.Text",
       "spec": "spec/components/foundation/Text.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/text.sao"
+          "sao": "sao/foundation/Text.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Text.swift",
@@ -698,11 +698,11 @@
     "foundation::Theme": {
       "name": "Theme",
       "group": "foundation",
-      "saoView": "saolaui.foundation.theme",
+      "saoView": "saolaui.foundation.Theme",
       "spec": "spec/components/foundation/Theme.json",
       "targets": {
         "web": {
-          "sao": "sao/foundation/theme.sao"
+          "sao": "sao/foundation/Theme.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Theme.swift",
@@ -721,11 +721,11 @@
     "inputs::Checkbox": {
       "name": "Checkbox",
       "group": "inputs",
-      "saoView": "saolaui.inputs.checkbox",
+      "saoView": "saolaui.inputs.Checkbox",
       "spec": "spec/components/inputs/Checkbox.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/checkbox.sao"
+          "sao": "sao/inputs/Checkbox.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -744,11 +744,11 @@
     "inputs::DatePicker": {
       "name": "DatePicker",
       "group": "inputs",
-      "saoView": "saolaui.inputs.date-picker",
+      "saoView": "saolaui.inputs.DatePicker",
       "spec": "spec/components/inputs/DatePicker.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/date-picker.sao"
+          "sao": "sao/inputs/DatePicker.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -767,11 +767,11 @@
     "inputs::Radio": {
       "name": "Radio",
       "group": "inputs",
-      "saoView": "saolaui.inputs.radio",
+      "saoView": "saolaui.inputs.Radio",
       "spec": "spec/components/inputs/Radio.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/radio.sao"
+          "sao": "sao/inputs/Radio.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -790,11 +790,11 @@
     "inputs::SearchField": {
       "name": "SearchField",
       "group": "inputs",
-      "saoView": "saolaui.inputs.search-field",
+      "saoView": "saolaui.inputs.SearchField",
       "spec": "spec/components/inputs/SearchField.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/search-field.sao"
+          "sao": "sao/inputs/SearchField.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -813,11 +813,11 @@
     "inputs::Segment": {
       "name": "Segment",
       "group": "inputs",
-      "saoView": "saolaui.inputs.segment",
+      "saoView": "saolaui.inputs.Segment",
       "spec": "spec/components/inputs/Segment.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/segment.sao"
+          "sao": "sao/inputs/Segment.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -836,11 +836,11 @@
     "inputs::SegmentItem": {
       "name": "SegmentItem",
       "group": "inputs",
-      "saoView": "saolaui.inputs.segment-item",
+      "saoView": "saolaui.inputs.SegmentItem",
       "spec": "spec/components/inputs/SegmentItem.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/segment-item.sao"
+          "sao": "sao/inputs/SegmentItem.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -859,11 +859,11 @@
     "inputs::Select": {
       "name": "Select",
       "group": "inputs",
-      "saoView": "saolaui.inputs.select",
+      "saoView": "saolaui.inputs.Select",
       "spec": "spec/components/inputs/Select.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/select.sao"
+          "sao": "sao/inputs/Select.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -882,11 +882,11 @@
     "inputs::SelectOption": {
       "name": "SelectOption",
       "group": "inputs",
-      "saoView": "saolaui.inputs.select-option",
+      "saoView": "saolaui.inputs.SelectOption",
       "spec": "spec/components/inputs/SelectOption.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/select-option.sao"
+          "sao": "sao/inputs/SelectOption.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -905,11 +905,11 @@
     "inputs::Slider": {
       "name": "Slider",
       "group": "inputs",
-      "saoView": "saolaui.inputs.slider",
+      "saoView": "saolaui.inputs.Slider",
       "spec": "spec/components/inputs/Slider.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/slider.sao"
+          "sao": "sao/inputs/Slider.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -928,11 +928,11 @@
     "inputs::Switch": {
       "name": "Switch",
       "group": "inputs",
-      "saoView": "saolaui.inputs.switch",
+      "saoView": "saolaui.inputs.Switch",
       "spec": "spec/components/inputs/Switch.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/switch.sao"
+          "sao": "sao/inputs/Switch.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -951,11 +951,11 @@
     "inputs::TextField": {
       "name": "TextField",
       "group": "inputs",
-      "saoView": "saolaui.inputs.text-field",
+      "saoView": "saolaui.inputs.TextField",
       "spec": "spec/components/inputs/TextField.json",
       "targets": {
         "web": {
-          "sao": "sao/inputs/text-field.sao"
+          "sao": "sao/inputs/TextField.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Inputs.swift",
@@ -974,11 +974,11 @@
     "layout::Accordion": {
       "name": "Accordion",
       "group": "layout",
-      "saoView": "saolaui.layout.accordion",
+      "saoView": "saolaui.layout.Accordion",
       "spec": "spec/components/layout/Accordion.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/accordion.sao"
+          "sao": "sao/layout/Accordion.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -997,11 +997,11 @@
     "layout::Box": {
       "name": "Box",
       "group": "layout",
-      "saoView": "saolaui.layout.box",
+      "saoView": "saolaui.layout.Box",
       "spec": "spec/components/layout/Box.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/box.sao"
+          "sao": "sao/layout/Box.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1020,11 +1020,11 @@
     "layout::Card": {
       "name": "Card",
       "group": "layout",
-      "saoView": "saolaui.layout.card",
+      "saoView": "saolaui.layout.Card",
       "spec": "spec/components/layout/Card.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/card.sao"
+          "sao": "sao/layout/Card.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1043,11 +1043,11 @@
     "layout::Carousel": {
       "name": "Carousel",
       "group": "layout",
-      "saoView": "saolaui.layout.carousel",
+      "saoView": "saolaui.layout.Carousel",
       "spec": "spec/components/layout/Carousel.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/carousel.sao"
+          "sao": "sao/layout/Carousel.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1066,11 +1066,11 @@
     "layout::Divider": {
       "name": "Divider",
       "group": "layout",
-      "saoView": "saolaui.layout.divider",
+      "saoView": "saolaui.layout.Divider",
       "spec": "spec/components/layout/Divider.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/divider.sao"
+          "sao": "sao/layout/Divider.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1089,11 +1089,11 @@
     "layout::Grid": {
       "name": "Grid",
       "group": "layout",
-      "saoView": "saolaui.layout.grid",
+      "saoView": "saolaui.layout.Grid",
       "spec": "spec/components/layout/Grid.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/grid.sao"
+          "sao": "sao/layout/Grid.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1112,11 +1112,11 @@
     "layout::Row": {
       "name": "Row",
       "group": "layout",
-      "saoView": "saolaui.layout.row",
+      "saoView": "saolaui.layout.Row",
       "spec": "spec/components/layout/Row.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/row.sao"
+          "sao": "sao/layout/Row.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1135,11 +1135,11 @@
     "layout::Scaffold": {
       "name": "Scaffold",
       "group": "layout",
-      "saoView": "saolaui.layout.scaffold",
+      "saoView": "saolaui.layout.Scaffold",
       "spec": "spec/components/layout/Scaffold.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/scaffold.sao"
+          "sao": "sao/layout/Scaffold.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1158,11 +1158,11 @@
     "layout::ScrollView": {
       "name": "ScrollView",
       "group": "layout",
-      "saoView": "saolaui.layout.scroll-view",
+      "saoView": "saolaui.layout.ScrollView",
       "spec": "spec/components/layout/ScrollView.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/scroll-view.sao"
+          "sao": "sao/layout/ScrollView.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1181,11 +1181,11 @@
     "layout::Spacer": {
       "name": "Spacer",
       "group": "layout",
-      "saoView": "saolaui.layout.spacer",
+      "saoView": "saolaui.layout.Spacer",
       "spec": "spec/components/layout/Spacer.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/spacer.sao"
+          "sao": "sao/layout/Spacer.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1204,11 +1204,11 @@
     "layout::Stack": {
       "name": "Stack",
       "group": "layout",
-      "saoView": "saolaui.layout.stack",
+      "saoView": "saolaui.layout.Stack",
       "spec": "spec/components/layout/Stack.json",
       "targets": {
         "web": {
-          "sao": "sao/layout/stack.sao"
+          "sao": "sao/layout/Stack.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Layout.swift",
@@ -1227,11 +1227,11 @@
     "navigation::Breadcrumb": {
       "name": "Breadcrumb",
       "group": "navigation",
-      "saoView": "saolaui.navigation.breadcrumb",
+      "saoView": "saolaui.navigation.Breadcrumb",
       "spec": "spec/components/navigation/Breadcrumb.json",
       "targets": {
         "web": {
-          "sao": "sao/navigation/breadcrumb.sao"
+          "sao": "sao/navigation/Breadcrumb.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Navigation.swift",
@@ -1250,11 +1250,11 @@
     "navigation::Breadcrumbs": {
       "name": "Breadcrumbs",
       "group": "navigation",
-      "saoView": "saolaui.navigation.breadcrumbs",
+      "saoView": "saolaui.navigation.Breadcrumbs",
       "spec": "spec/components/navigation/Breadcrumbs.json",
       "targets": {
         "web": {
-          "sao": "sao/navigation/breadcrumbs.sao"
+          "sao": "sao/navigation/Breadcrumbs.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Navigation.swift",
@@ -1273,11 +1273,11 @@
     "navigation::NavBar": {
       "name": "NavBar",
       "group": "navigation",
-      "saoView": "saolaui.navigation.nav-bar",
+      "saoView": "saolaui.navigation.NavBar",
       "spec": "spec/components/navigation/NavBar.json",
       "targets": {
         "web": {
-          "sao": "sao/navigation/nav-bar.sao"
+          "sao": "sao/navigation/NavBar.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Navigation.swift",
@@ -1296,11 +1296,11 @@
     "navigation::NavItem": {
       "name": "NavItem",
       "group": "navigation",
-      "saoView": "saolaui.navigation.nav-item",
+      "saoView": "saolaui.navigation.NavItem",
       "spec": "spec/components/navigation/NavItem.json",
       "targets": {
         "web": {
-          "sao": "sao/navigation/nav-item.sao"
+          "sao": "sao/navigation/NavItem.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Navigation.swift",
@@ -1319,11 +1319,11 @@
     "navigation::NavRail": {
       "name": "NavRail",
       "group": "navigation",
-      "saoView": "saolaui.navigation.nav-rail",
+      "saoView": "saolaui.navigation.NavRail",
       "spec": "spec/components/navigation/NavRail.json",
       "targets": {
         "web": {
-          "sao": "sao/navigation/nav-rail.sao"
+          "sao": "sao/navigation/NavRail.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Navigation.swift",
@@ -1342,11 +1342,11 @@
     "navigation::TopAppBar": {
       "name": "TopAppBar",
       "group": "navigation",
-      "saoView": "saolaui.navigation.top-app-bar",
+      "saoView": "saolaui.navigation.TopAppBar",
       "spec": "spec/components/navigation/TopAppBar.json",
       "targets": {
         "web": {
-          "sao": "sao/navigation/top-app-bar.sao"
+          "sao": "sao/navigation/TopAppBar.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Navigation.swift",
@@ -1365,11 +1365,11 @@
     "overlays::Alert": {
       "name": "Alert",
       "group": "overlays",
-      "saoView": "saolaui.overlays.alert",
+      "saoView": "saolaui.overlays.Alert",
       "spec": "spec/components/overlays/Alert.json",
       "targets": {
         "web": {
-          "sao": "sao/overlays/alert.sao"
+          "sao": "sao/overlays/Alert.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Overlays.swift",
@@ -1388,11 +1388,11 @@
     "overlays::Loading": {
       "name": "Loading",
       "group": "overlays",
-      "saoView": "saolaui.overlays.loading",
+      "saoView": "saolaui.overlays.Loading",
       "spec": "spec/components/overlays/Loading.json",
       "targets": {
         "web": {
-          "sao": "sao/overlays/loading.sao"
+          "sao": "sao/overlays/Loading.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Overlays.swift",
@@ -1411,11 +1411,11 @@
     "overlays::Menu": {
       "name": "Menu",
       "group": "overlays",
-      "saoView": "saolaui.overlays.menu",
+      "saoView": "saolaui.overlays.Menu",
       "spec": "spec/components/overlays/Menu.json",
       "targets": {
         "web": {
-          "sao": "sao/overlays/menu.sao"
+          "sao": "sao/overlays/Menu.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Overlays.swift",
@@ -1434,11 +1434,11 @@
     "overlays::MenuItem": {
       "name": "MenuItem",
       "group": "overlays",
-      "saoView": "saolaui.overlays.menu-item",
+      "saoView": "saolaui.overlays.MenuItem",
       "spec": "spec/components/overlays/MenuItem.json",
       "targets": {
         "web": {
-          "sao": "sao/overlays/menu-item.sao"
+          "sao": "sao/overlays/MenuItem.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Overlays.swift",
@@ -1457,11 +1457,11 @@
     "overlays::Modal": {
       "name": "Modal",
       "group": "overlays",
-      "saoView": "saolaui.overlays.modal",
+      "saoView": "saolaui.overlays.Modal",
       "spec": "spec/components/overlays/Modal.json",
       "targets": {
         "web": {
-          "sao": "sao/overlays/modal.sao"
+          "sao": "sao/overlays/Modal.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Overlays.swift",
@@ -1480,11 +1480,11 @@
     "overlays::Toast": {
       "name": "Toast",
       "group": "overlays",
-      "saoView": "saolaui.overlays.toast",
+      "saoView": "saolaui.overlays.Toast",
       "spec": "spec/components/overlays/Toast.json",
       "targets": {
         "web": {
-          "sao": "sao/overlays/toast.sao"
+          "sao": "sao/overlays/Toast.sao"
         },
         "swift": {
           "file": "swift/Sources/SaolaUI/Overlays.swift",
