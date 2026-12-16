@@ -113,7 +113,8 @@ fun SUISurface(
                 }
                 HorizontalDivider(color = colors.outlineVariant)
             }
-            Box(
+            // như web (.sui-surface__body xếp dọc) và Swift (VStack): nhiều con không chồng lên nhau
+            Column(
                 modifier = Modifier.padding(
                     start = pad.start.dp,
                     top = pad.top.dp,
@@ -121,7 +122,8 @@ fun SUISurface(
                     bottom = pad.bottom.dp,
                 )
             ) {
-                content()
+                // dấu «trong flex» chỉ dành cho con trực tiếp của Stack/Row, không lọt qua khung
+                CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
             }
             if (footer != null) {
                 HorizontalDivider(color = colors.outlineVariant)

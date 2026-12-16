@@ -1,0 +1,21 @@
+@viewtype('component')
+@props(
+    value: string = '',
+    mode: string = 'date',
+    label: string = '',
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- date: YYYY-MM-DD, time: HH:mm — đúng định dạng value của input gốc. --}}
+<template>
+    <label class="sui-field {{ suiClass }}" @class({ 'sui-field--disabled': disabled, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(label)
+            <span class="sui-field__label">{{ label }}</span>
+        @endif
+        <input class="sui-field__input" :type="mode" :value="value" :aria-label="label" @disabled(disabled) @change($view.emit('change', $event.target.value))>
+    </label>
+</template>

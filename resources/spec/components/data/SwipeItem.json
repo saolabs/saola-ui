@@ -1,0 +1,31 @@
+{
+  "name": "SwipeItem",
+  "path": "saolaui::data::SwipeItem",
+  "exportRoot": true,
+  "phase": "U9",
+  "role": "group",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": false
+    },
+    "actions": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "actionWidth": 72
+  },
+  "a11y": {
+    "minTarget": 0
+  }
+}

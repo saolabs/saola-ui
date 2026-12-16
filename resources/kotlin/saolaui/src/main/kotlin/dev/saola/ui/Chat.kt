@@ -51,7 +51,7 @@ fun SUIMessage(
             }
         } else {
             if (name.isNotEmpty()) SUIAvatar(name = name, size = 32.0)
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f).padding(top = 4.dp)) { content() }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f).padding(top = 4.dp)) { CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() } }
         }
     }
 }

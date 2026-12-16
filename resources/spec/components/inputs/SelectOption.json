@@ -1,0 +1,30 @@
+{
+  "name": "SelectOption",
+  "path": "saolaui::inputs::SelectOption",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "option",
+  "layoutProps": true,
+  "props": {
+    "value": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.label"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Menu",
+  "path": "saolaui::overlays::Menu",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "menu",
+  "layoutProps": true,
+  "props": {
+    "icon": {
+      "type": "icon",
+      "default": "more-vertical"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainer",
+    "shape": "shape.radius.xs",
+    "trigger": "IconButton theo icon; có label thì nút chữ"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

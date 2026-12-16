@@ -179,7 +179,10 @@ private struct SUILayoutViewModifier: ViewModifier {
     @Environment(\.suiInFlexLayout) private var inFlex
     let props: SUILayoutProps
 
-    func body(content: Content) -> some View {
+    func body(content outer: Content) -> some View {
+        // Dấu «đang trong flex» chỉ dành cho con trực tiếp của SUIFlexLayout: tắt cho phần bên trong component này,
+        // nếu không view con trong Surface/Card (xếp bằng VStack) bỏ qua width/height/margin của chính nó.
+        let content = outer.environment(\.suiInFlexLayout, false)
         if props.hidden {
             content.frame(width: 0, height: 0).hidden().accessibilityHidden(true)
         } else if inFlex {
@@ -220,6 +223,13 @@ private struct SUILayoutViewModifier: ViewModifier {
                 sized
             }
         }
+    }
+}
+
+extension View {
+    /// Điểm neo 0×0 của lớp phủ: bộ giải flex bỏ qua như mục hidden (không chiếm gap), nhưng view vẫn hiện để trình bày được.
+    func suiFlexSkip() -> some View {
+        layoutValue(key: SUILayoutPropsKey.self, value: SUILayoutProps(hidden: true))
     }
 }
 

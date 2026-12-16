@@ -1,0 +1,15 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+)
+
+<template>
+    <div role="listitem" class="sui-reorder__item {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <div class="sui-reorder__body">@children</div>
+        <span class="sui-reorder__handle" aria-label="Kéo để sắp xếp"><Icon name="grip" :size="20" /></span>
+    </div>
+</template>

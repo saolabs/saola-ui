@@ -1,0 +1,26 @@
+{
+  "name": "ReorderItem",
+  "path": "saolaui::data::ReorderItem",
+  "exportRoot": true,
+  "phase": "U9",
+  "role": "listitem",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": false
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "handle": "icon grip, 48×48"
+  },
+  "a11y": {
+    "minTarget": 48
+  }
+}

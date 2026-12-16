@@ -1,0 +1,40 @@
+{
+  "name": "Loading",
+  "path": "saolaui::overlays::Loading",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "progressbar",
+  "layoutProps": true,
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "message": {
+      "type": "string",
+      "default": ""
+    },
+    "duration": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "events": {
+    "close": {
+      "payload": null,
+      "when": "hết duration (ms); 0 = hiện đến khi view đặt open = false"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerHigh",
+    "scrim": "đen 32%, chặn chạm"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.message"
+  }
+}

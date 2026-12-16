@@ -1,0 +1,57 @@
+{
+  "name": "Alert",
+  "path": "saolaui::overlays::Alert",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "alertdialog",
+  "layoutProps": true,
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "message": {
+      "type": "string",
+      "default": ""
+    },
+    "confirm": {
+      "type": "string",
+      "default": "OK"
+    },
+    "cancel": {
+      "type": "string",
+      "default": ""
+    },
+    "destructive": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "confirm": {
+      "payload": null,
+      "when": "bấm nút xác nhận"
+    },
+    "cancel": {
+      "payload": null,
+      "when": "bấm nút huỷ, nền mờ hoặc Esc"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerHigh",
+    "shape": "shape.radius.xl",
+    "destructive": "nút xác nhận màu color.error"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.title"
+  }
+}

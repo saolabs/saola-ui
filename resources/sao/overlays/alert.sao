@@ -1,0 +1,35 @@
+@viewtype('component')
+@props(
+    open: boolean = false,
+    title: string = '',
+    message: string = '',
+    confirm: string = 'OK',
+    cancel: string = '',
+    destructive: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    @if(open)
+        <div class="sui-overlay sui-overlay--dialog {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiStyle">
+            <div class="sui-overlay__scrim" @click($view.emit('cancel'))></div>
+            <div role="alertdialog" aria-modal="true" :aria-label="title" class="sui-modal sui-alert" :style="suiLayoutStyle">
+                @if(title)
+                    <span class="sui-alert__title">{{ title }}</span>
+                @endif
+                @if(message)
+                    <p class="sui-alert__message">{{ message }}</p>
+                @endif
+                <div class="sui-alert__actions">
+                    @if(cancel)
+                        <button type="button" class="sui-alert__btn" @click($view.emit('cancel'))>{{ cancel }}</button>
+                    @endif
+                    <button type="button" class="sui-alert__btn" @class({ 'sui-alert__btn--danger': destructive }) @click($view.emit('confirm'))>{{ confirm }}</button>
+                </div>
+            </div>
+        </div>
+    @endif
+</template>

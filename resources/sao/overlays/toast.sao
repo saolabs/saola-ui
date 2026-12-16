@@ -1,0 +1,25 @@
+@viewtype('component')
+@props(
+    open: boolean = false,
+    message: string = '',
+    action: string = '',
+    duration: number = 3000,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Tự đóng bằng animation dài đúng duration: hết animation thì phát close (không cần hẹn giờ trong script). --}}
+<template>
+    @if(open)
+        <div role="status" class="sui-toast {{ suiClass }}" @class({ 'sui-toast--timed': duration > 0, 'sui-hidden': suiHidden })
+            :style="suiLayoutStyle + '--sui-toast-life: ' + duration + 'ms;' + suiStyle"
+            @animationend($event.animationName == 'sui-toast-life' && $view.emit('close'))>
+            <span class="sui-toast__message">{{ message }}</span>
+            @if(action)
+                <button type="button" class="sui-toast__action" @click($view.emit('action'))>{{ action }}</button>
+            @endif
+        </div>
+    @endif
+</template>

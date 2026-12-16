@@ -1,0 +1,51 @@
+{
+  "name": "Modal",
+  "path": "saolaui::overlays::Modal",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "dialog",
+  "layoutProps": true,
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "sheet",
+        "dialog"
+      ],
+      "default": "sheet"
+    }
+  },
+  "events": {
+    "close": {
+      "payload": null,
+      "when": "bấm nền mờ, nút đóng, vuốt xuống (sheet), nút Back (Android)"
+    }
+  },
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerLow",
+    "shape": "shape.radius.xl (sheet: hai góc trên)",
+    "scrim": "đen 32%"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.title"
+  }
+}

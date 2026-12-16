@@ -1,0 +1,60 @@
+@viewtype('component')
+<script setup lang="ts">
+    @props(
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+    )
+
+    // Kéo tay nắm của một mục (pointer, chạy cả chuột lẫn cảm ứng); thả thì tính chỗ mới theo tâm mục.
+    function items(list: HTMLElement): HTMLElement[] {
+        return Array.from(list.querySelectorAll('.sui-reorder__item')).filter((el) => el.closest('.sui-reorder') === list) as HTMLElement[];
+    }
+
+    function down(e: PointerEvent) {
+        const handle = (e.target as HTMLElement).closest('.sui-reorder__handle');
+        const list = e.currentTarget as HTMLElement;
+        if (!handle || handle.closest('.sui-reorder') !== list) {
+            return;
+        }
+        e.preventDefault();
+        list.setPointerCapture(e.pointerId);
+        list.dataset.startY = String(e.clientY);
+        (handle.closest('.sui-reorder__item') as HTMLElement).dataset.dragging = '1';
+    }
+
+    function move(e: PointerEvent) {
+        const list = e.currentTarget as HTMLElement;
+        const item = items(list).find((el) => el.dataset.dragging);
+        if (item) {
+            item.style.transform = 'translateY(' + (e.clientY - Number(list.dataset.startY)) + 'px)';
+        }
+    }
+
+    function up(e: PointerEvent) {
+        const list = e.currentTarget as HTMLElement;
+        const all = items(list);
+        const item = all.find((el) => el.dataset.dragging);
+        if (!item) {
+            return;
+        }
+        const mid = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+        const y = mid(item);
+        const from = all.indexOf(item);
+        const to = all.filter((el) => el !== item && mid(el) < y).length;
+        item.style.transform = '';
+        delete item.dataset.dragging;
+        if (to !== from) {
+            const order = all.map((_, i) => i).filter((i) => i !== from);
+            order.splice(to, 0, from);
+            emit('reorder', order);
+        }
+    }
+</script>
+
+<template>
+    <div role="list" class="sui-reorder {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" @pointerdown(down($event)) @pointermove(move($event)) @pointerup(up($event)) @pointercancel(up($event))>
+        @children
+    </div>
+</template>

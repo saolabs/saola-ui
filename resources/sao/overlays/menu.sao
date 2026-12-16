@@ -1,0 +1,28 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+<script setup lang="ts">
+    @props(
+        icon: string = 'more-vertical',
+        label: string = '',
+        suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+    )
+    @state(open: boolean = false)
+</script>
+
+{{-- Bấm một mục: sự kiện click của mục nổi lên khung danh sách, khung đóng menu. --}}
+<template>
+    <div class="sui-menu {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(label)
+            <button type="button" class="sui-menu__trigger sui-menu__trigger--text" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))>{{ label }}</button>
+        @else
+            <button type="button" class="sui-menu__trigger" aria-haspopup="menu" aria-label="Thêm" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon :name="icon" :size="24" /></button>
+        @endif
+        @if(open)
+            <div class="sui-menu__scrim" @click(setOpen(false))></div>
+            <div role="menu" class="sui-menu__list" @click(setOpen(false))>@children</div>
+        @endif
+    </div>
+</template>

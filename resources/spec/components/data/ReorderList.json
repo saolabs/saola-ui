@@ -1,0 +1,29 @@
+{
+  "name": "ReorderList",
+  "path": "saolaui::data::ReorderList",
+  "exportRoot": true,
+  "phase": "U9",
+  "role": "list",
+  "layoutProps": true,
+  "props": {},
+  "events": {
+    "reorder": {
+      "payload": "array",
+      "when": "thả một mục ở chỗ mới; payload = chỉ số cũ theo thứ tự mới, vd [0, 2, 1]"
+    }
+  },
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 0
+  }
+}

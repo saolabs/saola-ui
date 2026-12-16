@@ -62,16 +62,19 @@ fun SUINavItem(
     val colors = LocalSUITheme.current.colors
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier
             .suiComponentLayout(layout)
             .defaultMinSize(minWidth = 56.dp)
+            // nền active và hiệu ứng chạm phủ cả icon lẫn chữ
+            .clip(CircleShape)
+            .background(if (active) colors.secondaryContainer else Color.Transparent)
             .clickable(role = Role.Tab, onClick = onClick)
-            .padding(vertical = 4.dp),
+            .padding(vertical = 4.dp, horizontal = 4.dp),
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(56.dp, 32.dp).clip(CircleShape).background(if (active) colors.secondaryContainer else Color.Transparent),
+            modifier = Modifier.size(56.dp, 24.dp),
         ) {
             CompositionLocalProvider(LocalContentColor provides if (active) colors.onSecondaryContainer else colors.onSurfaceVariant) {
                 SUIIcon(name = icon, size = 24.0, color = "inherit")
@@ -84,7 +87,7 @@ fun SUINavItem(
                 )
             }
         }
-        Text(label, style = suiTextStyle(12f, 16f, if (active) 700 else 500, if (active) colors.onSurface else colors.onSurfaceVariant), maxLines = 1)
+        Text(label, style = suiTextStyle(12f, 16f, if (active) 700 else 500, if (active) colors.onSecondaryContainer else colors.onSurfaceVariant), maxLines = 1)
     }
 }
 
@@ -163,7 +166,7 @@ fun SUITopAppBar(
         }
         Row(Modifier.weight(1f).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (title.isNotEmpty()) Text(title, style = if (size == "large") suiTextStyle(32f, 40f, 700, colors.onSurface) else suiTextStyle(22f, 28f, 500, colors.onSurface), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            content()
+            CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
         }
         if (trailing != null) Row(verticalAlignment = Alignment.CenterVertically) { trailing() }
     }

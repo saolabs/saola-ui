@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.ParentDataModifier
 import androidx.compose.ui.unit.Constraints
@@ -221,7 +222,9 @@ fun Modifier.suiLayout(props: SUILayoutProps): Modifier =
 @Composable
 fun Modifier.suiComponentLayout(props: SUILayoutProps): Modifier {
     if (props == SUILayoutProps.Default) return this
-    if (props.hidden) return this.size(0.dp)
+    // hidden: bộ giải flex bỏ qua (không tính gap) nhờ parent data
+    // vẫn được đặt (0×0, cắt nội dung) để Popup/Dialog neo bên trong có vị trí
+    if (props.hidden) return this.size(0.dp).clipToBounds().suiLayout(props)
     if (LocalSUIInFlexLayout.current) {
         return this.suiLayout(props)
     }
@@ -603,7 +606,8 @@ fun SUIFlexLayout(
         layout(totalW, totalH) {
             for (i in placeables.indices) {
                 val p = propsList[i]
-                if (!p.hidden) {
+                if (p.hidden) placeables[i].placeRelative(0, 0)
+                else {
                     val r = sol.frames[i]
                     placeables[i].placeRelative(
                         (r.x + p.offsetX).roundToInt(),

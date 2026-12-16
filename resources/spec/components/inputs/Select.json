@@ -1,0 +1,46 @@
+{
+  "name": "Select",
+  "path": "saolaui::inputs::Select",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "combobox",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "placeholder": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "change": {
+      "payload": "string",
+      "when": "chọn một SelectOption; payload = value của nó"
+    }
+  },
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerHighest",
+    "shape": "shape.radius.xs (trên)"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

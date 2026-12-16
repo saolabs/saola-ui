@@ -1,0 +1,45 @@
+{
+  "name": "SwipeAction",
+  "path": "saolaui::data::SwipeAction",
+  "exportRoot": true,
+  "phase": "U9",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "icon",
+      "optional": true
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "primary",
+        "danger",
+        "neutral"
+      ],
+      "default": "primary"
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm nút; hàng tự đóng lại"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "primary": "color.primary",
+    "danger": "color.error",
+    "neutral": "color.secondary"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

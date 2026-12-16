@@ -326,3 +326,141 @@ public struct SUISegmentItem: View {
         .suiLayout(layout)
     }
 }
+
+// Select: Menu của hệ thống, các SelectOption là nút trong menu. Nhãn đang chọn lấy qua preference từ một bản ẩn của nội dung
+// (nội dung menu chỉ dựng khi mở).
+private struct SUISelectLabelKey: PreferenceKey {
+    static let defaultValue: String? = nil
+    static func reduce(value: inout String?, nextValue: () -> String?) { value = value ?? nextValue() }
+}
+
+private struct SUISelectChangeKey: EnvironmentKey {
+    static let defaultValue: (String) -> Void = { _ in }
+}
+
+extension EnvironmentValues {
+    fileprivate var suiSelectChange: (String) -> Void {
+        get { self[SUISelectChangeKey.self] }
+        set { self[SUISelectChangeKey.self] = newValue }
+    }
+}
+
+public struct SUISelect<Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    @State private var current: String?
+    public let label: String
+    public let placeholder: String
+    public let disabled: Bool
+    public let layout: SUILayoutProps
+    public let onChange: (String) -> Void
+    private let content: () -> Content
+
+    public init(label: String = "", placeholder: String = "", disabled: Bool = false, layout: SUILayoutProps = .default, onChange: @escaping (String) -> Void = { _ in }, @ViewBuilder content: @escaping () -> Content) {
+        self.label = label
+        self.placeholder = placeholder
+        self.disabled = disabled
+        self.layout = layout
+        self.onChange = onChange
+        self.content = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        VStack(alignment: .leading, spacing: 4) {
+            if !label.isEmpty {
+                Text(label).font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale)).foregroundStyle(colors.onSurfaceVariant)
+            }
+            Menu {
+                content().environment(\.suiSelectChange, onChange)
+            } label: {
+                HStack(spacing: 8) {
+                    Text(current ?? placeholder).font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
+                        .foregroundStyle(current == nil ? colors.onSurfaceVariant : colors.onSurface)
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    SUIIcon(name: "chevron-down", size: 20, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 48)
+                .background(colors.surfaceContainerHighest, in: UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4))
+                .overlay(alignment: .bottom) { Rectangle().fill(colors.onSurfaceVariant).frame(height: 1) }
+                .contentShape(Rectangle())
+            }
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .disabled(disabled)
+            .background { VStack { content() }.hidden().frame(width: 0, height: 0).clipped() }
+            .onPreferenceChange(SUISelectLabelKey.self) { current = $0 }
+        }
+        .opacity(disabled ? 0.38 : 1)
+        .accessibilityLabel(label.isEmpty ? placeholder : label)
+        .suiLayout(layout)
+    }
+}
+
+public struct SUISelectOption: View {
+    @Environment(\.suiSelectChange) private var change
+    public let value: String
+    public let label: String
+    public let selected: Bool
+    public let layout: SUILayoutProps
+
+    public init(value: String, label: String, selected: Bool = false, layout: SUILayoutProps = .default) {
+        self.value = value
+        self.label = label
+        self.selected = selected
+        self.layout = layout
+    }
+
+    public var body: some View {
+        Button { change(value) } label: {
+            if selected { Label(label, systemImage: "checkmark") } else { Text(label) }
+        }
+        .preference(key: SUISelectLabelKey.self, value: selected ? label : nil)
+    }
+}
+
+/// value: date = `yyyy-MM-dd`, time = `HH:mm` (như input gốc của web). Rỗng thì hiện hôm nay/bây giờ, chưa phát gì.
+public struct SUIDatePicker: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    public let value: String
+    public let mode: String
+    public let label: String
+    public let disabled: Bool
+    public let layout: SUILayoutProps
+    public let onChange: (String) -> Void
+
+    public init(value: String = "", mode: String = "date", label: String = "", disabled: Bool = false, layout: SUILayoutProps = .default, onChange: @escaping (String) -> Void = { _ in }) {
+        self.value = value
+        self.mode = mode
+        self.label = label
+        self.disabled = disabled
+        self.layout = layout
+        self.onChange = onChange
+    }
+
+    private var formatter: DateFormatter {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = mode == "time" ? "HH:mm" : "yyyy-MM-dd"
+        return f
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let f = formatter
+        VStack(alignment: .leading, spacing: 4) {
+            if !label.isEmpty {
+                Text(label).font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale)).foregroundStyle(colors.onSurfaceVariant)
+            }
+            DatePicker(label, selection: Binding(get: { f.date(from: value) ?? Date() }, set: { onChange(f.string(from: $0)) }), displayedComponents: mode == "time" ? .hourAndMinute : .date)
+                .labelsHidden()
+                .tint(colors.primary)
+                .disabled(disabled)
+        }
+        .opacity(disabled ? 0.38 : 1)
+        .suiLayout(layout)
+    }
+}

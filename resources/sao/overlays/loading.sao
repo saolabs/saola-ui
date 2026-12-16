@@ -1,0 +1,25 @@
+@viewtype('component')
+@props(
+    open: boolean = false,
+    message: string = '',
+    duration: number = 0,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    @if(open)
+        <div class="sui-overlay sui-overlay--dialog {{ suiClass }}" @class({ 'sui-toast--timed': duration > 0, 'sui-hidden': suiHidden }) :style="'--sui-toast-life: ' + duration + 'ms;' + suiStyle"
+            @animationend($event.animationName == 'sui-toast-life' && $view.emit('close'))>
+            <div class="sui-overlay__scrim"></div>
+            <div role="progressbar" :aria-label="message ? message : 'Đang tải'" class="sui-modal sui-loading" :style="suiLayoutStyle">
+                <span class="sui-spinner" style="width: 32px; height: 32px;"></span>
+                @if(message)
+                    <span>{{ message }}</span>
+                @endif
+            </div>
+        </div>
+    @endif
+</template>

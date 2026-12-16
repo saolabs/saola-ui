@@ -24,11 +24,9 @@ public struct SUINavItem: View {
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         Button(action: onClick) {
-            VStack(spacing: 4) {
+            VStack(spacing: 2) {
                 SUIIcon(name: icon, size: 24, color: "inherit")
-                    .foregroundStyle(active ? colors.onSecondaryContainer : colors.onSurfaceVariant)
-                    .frame(width: 56, height: 32)
-                    .background(Capsule().fill(active ? colors.secondaryContainer : Color.clear))
+                    .frame(width: 56, height: 24)
                     .overlay(alignment: .topTrailing) {
                         if !badge.isEmpty {
                             Text(badge)
@@ -42,12 +40,15 @@ public struct SUINavItem: View {
                     }
                 Text(label)
                     .font(SUIFont.font(size: 12, weight: active ? 700 : 500, scale: theme.fontScale))
-                    .foregroundStyle(active ? colors.onSurface : colors.onSurfaceVariant)
                     .lineLimit(1)
             }
+            .foregroundStyle(active ? colors.onSecondaryContainer : colors.onSurfaceVariant)
             .padding(.vertical, 4)
-            .frame(minWidth: 56, maxWidth: .infinity)
-            .contentShape(Rectangle())
+            .padding(.horizontal, 8)
+            .frame(minWidth: 64, maxWidth: .infinity)
+            // nền active phủ cả icon lẫn chữ
+            .background(Capsule().fill(active ? colors.secondaryContainer : Color.clear))
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)

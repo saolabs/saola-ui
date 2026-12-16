@@ -4,11 +4,12 @@ use std::sync::{Mutex, OnceLock};
 
 pub use saolakit::{Ctx, Handler, Node, Style};
 
-#[path = "box.rs"]
-pub mod box_;
 pub mod accordion;
+pub mod alert;
 pub mod avatar;
 pub mod badge;
+#[path = "box.rs"]
+pub mod box_;
 pub mod breadcrumb;
 pub mod breadcrumbs;
 pub mod button;
@@ -18,6 +19,7 @@ pub mod checkbox;
 pub mod chip;
 pub mod composer;
 pub mod cover;
+pub mod date_picker;
 pub mod divider;
 pub mod em;
 pub mod fab;
@@ -27,13 +29,19 @@ pub mod icon_button;
 pub mod image;
 pub mod link;
 pub mod list_item;
+pub mod loading;
+pub mod menu;
+pub mod menu_item;
 pub mod message;
+pub mod modal;
 pub mod nav_bar;
 pub mod nav_item;
 pub mod nav_rail;
 pub mod progress_bar;
 pub mod radio;
 pub mod rating;
+pub mod reorder_item;
+pub mod reorder_list;
 pub mod row;
 pub mod scaffold;
 pub mod scroll_view;
@@ -41,6 +49,8 @@ pub mod search_field;
 pub mod section_header;
 pub mod segment;
 pub mod segment_item;
+pub mod select;
+pub mod select_option;
 pub mod skeleton;
 pub mod slider;
 pub mod spacer;
@@ -48,10 +58,13 @@ pub mod spinner;
 pub mod stack;
 pub mod strong;
 pub mod surface;
+pub mod swipe_action;
+pub mod swipe_item;
 pub mod switch;
 pub mod text;
 pub mod text_field;
 pub mod theme;
+pub mod toast;
 pub mod top_app_bar;
 
 #[derive(Clone, Debug, PartialEq)]

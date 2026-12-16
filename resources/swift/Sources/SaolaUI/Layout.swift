@@ -219,20 +219,32 @@ public struct SUIScrollView<Content: View>: View {
     public let anchor: String
     public let padding: CGFloat
     public let gap: CGFloat
+    public let refreshing: Bool
     public let layout: SUILayoutProps
+    public let onRefresh: (() -> Void)?
+    public let onEnd: (() -> Void)?
     private let content: () -> Content
+    @State private var pulling = false
+    @State private var stillRefreshing = false
+    @State private var endArmed = true
 
     public init(
         anchor: String = "top",
         padding: String = "0",
         gap: String = "0",
+        refreshing: Bool = false,
         layout: SUILayoutProps = .default,
+        onRefresh: (() -> Void)? = nil,
+        onEnd: (() -> Void)? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.anchor = anchor
         self.padding = SUISpace.parse(padding)
         self.gap = SUISpace.parse(gap)
+        self.refreshing = refreshing
         self.layout = layout
+        self.onRefresh = onRefresh
+        self.onEnd = onEnd
         self.content = content
     }
 
@@ -240,14 +252,51 @@ public struct SUIScrollView<Content: View>: View {
         // anchor="bottom": nội dung ngắn nằm sát đáy (như column-reverse của web), dài thì cuộn sẵn ở đáy
         GeometryReader { geo in
             ScrollView(.vertical) {
-                VStack(alignment: .leading, spacing: gap) { content() }
-                    .padding(padding)
-                    .frame(maxWidth: .infinity, minHeight: anchor == "bottom" ? geo.size.height : nil, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
+                VStack(alignment: .leading, spacing: gap) {
+                    if refreshing && !pulling {
+                        ProgressView().frame(maxWidth: .infinity).padding(.vertical, 8)
+                    }
+                    content()
+                    if onEnd != nil {
+                        // cuộn vô tận: mốc cuối nội dung vào gần khung (200pt) thì phát end, ra xa (nội dung dài thêm) thì mở lại
+                        Color.clear.frame(height: 1).onGeometryChange(for: Bool.self) { p in
+                            p.frame(in: .named("suiScroll")).minY < geo.size.height + 200
+                        } action: { near in
+                            if near && endArmed { endArmed = false; onEnd?() } else if !near { endArmed = true }
+                        }
+                    }
+                }
+                .padding(padding)
+                .frame(maxWidth: .infinity, minHeight: anchor == "bottom" ? geo.size.height : nil, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
             }
+            .coordinateSpace(.named("suiScroll"))
             .defaultScrollAnchor(anchor == "bottom" ? .bottom : .top)
+            .suiRefreshable(onRefresh == nil ? nil : {
+                // giữ vòng xoay của hệ thống đến khi view đặt refreshing = false (tối đa 30 giây)
+                pulling = true
+                onRefresh?()
+                try? await Task.sleep(for: .milliseconds(150))
+                var waited = 0
+                while stillRefreshing && waited < 300 {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    waited += 1
+                }
+                pulling = false
+            })
+            .onAppear { stillRefreshing = refreshing }
+            .onChange(of: refreshing) { _, v in stillRefreshing = v }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .suiLayout(layout)
+    }
+}
+
+extension View {
+    @ViewBuilder
+    fileprivate func suiRefreshable(_ action: (@Sendable () async -> Void)?) -> some View {
+        // vỏ app đặt scrollBounceBehavior(.basedOnSize) (lan xuống mọi ScrollView con): nội dung ngắn thì không nảy,
+        // không kéo được → có @refresh thì luôn cho nảy
+        if let action { refreshable(action: action).scrollBounceBehavior(.always) } else { self }
     }
 }
 

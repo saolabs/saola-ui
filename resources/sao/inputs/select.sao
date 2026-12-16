@@ -1,0 +1,25 @@
+@viewtype('component')
+@props(
+    label: string = '',
+    placeholder: string = '',
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- <select> gốc của trình duyệt (bàn phím, trình đọc màn hình, picker trên điện thoại). Mục đang chọn do SelectOption selected. --}}
+<template>
+    <label class="sui-field {{ suiClass }}" @class({ 'sui-field--disabled': disabled, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(label)
+            <span class="sui-field__label">{{ label }}</span>
+        @endif
+        <select class="sui-field__input sui-select" :aria-label="label ? label : placeholder" @disabled(disabled) @change($view.emit('change', $event.target.value))>
+            @if(placeholder)
+                <option value="" hidden>{{ placeholder }}</option>
+            @endif
+            @children
+        </select>
+    </label>
+</template>

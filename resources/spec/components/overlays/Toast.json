@@ -1,0 +1,49 @@
+{
+  "name": "Toast",
+  "path": "saolaui::overlays::Toast",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "status",
+  "layoutProps": true,
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "message": {
+      "type": "string",
+      "default": ""
+    },
+    "action": {
+      "type": "string",
+      "default": ""
+    },
+    "duration": {
+      "type": "number",
+      "default": 3000
+    }
+  },
+  "events": {
+    "close": {
+      "payload": null,
+      "when": "hết duration (ms; 0 = không tự đóng)"
+    },
+    "action": {
+      "payload": null,
+      "when": "bấm nút action (view tự đặt open = false nếu muốn đóng)"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.inverseSurface",
+    "text": "color.inverseOnSurface",
+    "action": "color.inversePrimary"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.message"
+  }
+}

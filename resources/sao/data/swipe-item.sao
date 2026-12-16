@@ -1,0 +1,24 @@
+@viewtype('component')
+<script setup lang="ts">
+    @props(
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+    )
+
+    // Chạm một nút hành động thì hàng trượt về chỗ cũ.
+    function tapped(e: Event) {
+        if ((e.target as HTMLElement).closest('.sui-swipe__action')) {
+            (e.currentTarget as HTMLElement).scrollTo({ left: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+
+{{-- Vuốt ngang bằng cuộn ngang + scroll-snap của trình duyệt: hàng chiếm trọn khung, nút hành động nằm sau. --}}
+<template>
+    <div class="sui-swipe {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" @click(tapped($event))>
+        <div class="sui-swipe__content">@children</div>
+        <div class="sui-swipe__actions">@slot('actions')</div>
+    </div>
+</template>

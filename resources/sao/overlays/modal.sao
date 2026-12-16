@@ -1,0 +1,32 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    open: boolean = false,
+    title: string = '',
+    variant: string = 'sheet',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Controlled: view giữ open, nghe @close. Phủ cả màn bằng position: fixed. --}}
+<template>
+    @if(open)
+        <div class="sui-overlay sui-overlay--{{ variant }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiStyle">
+            <div class="sui-overlay__scrim" @click($view.emit('close'))></div>
+            <div role="dialog" aria-modal="true" :aria-label="title" class="sui-modal" :style="suiLayoutStyle">
+                @if(variant == 'sheet')
+                    <span class="sui-modal__handle"></span>
+                @endif
+                @if(title)
+                    <div class="sui-modal__head">
+                        <span class="sui-modal__title">{{ title }}</span>
+                        <button type="button" class="sui-modal__close" aria-label="Đóng" @click($view.emit('close'))><Icon name="close" :size="24" /></button>
+                    </div>
+                @endif
+                <div class="sui-modal__body">@children</div>
+            </div>
+        </div>
+    @endif
+</template>

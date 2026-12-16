@@ -33,6 +33,7 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.clickable
 
 @Composable
 fun SUISearchField(
@@ -305,5 +306,128 @@ fun SUISegmentItem(
     ) {
         if (icon.isNotEmpty()) CompositionLocalProvider(LocalContentColor provides fg) { SUIIcon(name = icon, size = 18.0, color = "inherit") }
         Text(label, style = suiTextStyle(14f, 20f, 500, fg), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
+}
+
+/** Select: các SelectOption được dựng hai lần — một lần ẩn để báo nhãn đang chọn, một lần thành mục trong DropdownMenu. */
+internal class SUISelectScope(val menu: Boolean, val pick: (String) -> Unit, val report: (String?, String) -> Unit)
+
+internal val LocalSUISelect = androidx.compose.runtime.compositionLocalOf<SUISelectScope?> { null }
+
+@Composable
+fun SUISelect(
+    label: String = "",
+    placeholder: String = "",
+    disabled: Boolean = false,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onChange: (String) -> Unit = {},
+    content: @Composable () -> Unit,
+) {
+    val colors = LocalSUITheme.current.colors
+    var expanded by remember { mutableStateOf(false) }
+    var current by remember { mutableStateOf<String?>(null) }
+    // report(nhãn mới, nhãn cũ): nhãn cũ chỉ xoá khi vẫn đang là nhãn hiện tại (mục khác đã báo trước thì giữ)
+    val registry = remember { SUISelectScope(false, {}) { now, was -> if (now != null) current = now else if (current == was) current = null } }
+    CompositionLocalProvider(LocalSUISelect provides registry) { content() }
+    androidx.compose.foundation.layout.Column(modifier.suiComponentLayout(layout).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (label.isNotEmpty()) Text(label, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant))
+        Box {
+            androidx.compose.foundation.layout.Column(
+                Modifier.fillMaxWidth()
+                    .background(colors.surfaceContainerHighest, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                    .clickable(enabled = !disabled) { expanded = true }
+            ) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(current ?: placeholder, style = suiTextStyle(16f, 24f, 400, if (current == null) colors.onSurfaceVariant else colors.onSurface), maxLines = 1, modifier = Modifier.weight(1f))
+                    CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 20.0, color = "inherit") }
+                }
+                Box(Modifier.fillMaxWidth().height(1.dp).background(colors.onSurfaceVariant))
+            }
+            androidx.compose.material3.DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = colors.surfaceContainer) {
+                val scope = SUISelectScope(true, { v -> expanded = false; onChange(v) }) { _, _ -> }
+                CompositionLocalProvider(LocalSUISelect provides scope) { content() }
+            }
+        }
+    }
+}
+
+@Composable
+fun SUISelectOption(
+    value: String,
+    label: String,
+    selected: Boolean = false,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+) {
+    val scope = LocalSUISelect.current ?: return
+    if (!scope.menu) {
+        androidx.compose.runtime.DisposableEffect(selected, label) {
+            if (selected) scope.report(label, label)
+            onDispose { if (selected) scope.report(null, label) }
+        }
+        return
+    }
+    val colors = LocalSUITheme.current.colors
+    androidx.compose.material3.DropdownMenuItem(
+        text = { Text(label, style = suiTextStyle(14f, 20f, if (selected) 500 else 400, if (selected) colors.primary else colors.onSurface)) },
+        onClick = { scope.pick(value) },
+        modifier = modifier.suiComponentLayout(layout),
+        trailingIcon = if (!selected) null else ({
+            CompositionLocalProvider(LocalContentColor provides colors.primary) { SUIIcon(name = "check", size = 20.0, color = "inherit") }
+        }),
+    )
+}
+
+/** value: date = `yyyy-MM-dd`, time = `HH:mm` (như input gốc của web). Ô hiện giá trị, chạm mở hộp chọn của Material 3. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+fun SUIDatePicker(
+    value: String = "",
+    mode: String = "date",
+    label: String = "",
+    disabled: Boolean = false,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onChange: (String) -> Unit = {},
+) {
+    val colors = LocalSUITheme.current.colors
+    var open by remember { mutableStateOf(false) }
+    val time = mode == "time"
+    val shown = if (time) value else runCatching { java.time.LocalDate.parse(value).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) }.getOrDefault(value)
+    androidx.compose.foundation.layout.Column(modifier.suiComponentLayout(layout).fillMaxWidth().alpha(if (disabled) 0.38f else 1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (label.isNotEmpty()) Text(label, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant))
+        androidx.compose.foundation.layout.Column(
+            Modifier.fillMaxWidth()
+                .background(colors.surfaceContainerHighest, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                .clickable(enabled = !disabled) { open = true }
+        ) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(shown, style = suiTextStyle(16f, 24f, 400, colors.onSurface), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Clip, modifier = Modifier.weight(1f))
+                CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = if (time) "clock" else "calendar", size = 20.0, color = "inherit") }
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.onSurfaceVariant))
+        }
+    }
+    if (!open) return
+    val ok: @Composable (() -> Unit) -> Unit = { act -> androidx.compose.material3.TextButton(onClick = act) { Text("OK", style = suiTextStyle(14f, 20f, 500, colors.primary)) } }
+    val dismiss: @Composable () -> Unit = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text("Huỷ", style = suiTextStyle(14f, 20f, 500, colors.primary)) } }
+    if (time) {
+        val t = runCatching { java.time.LocalTime.parse(value) }.getOrElse { java.time.LocalTime.now() }
+        val st = androidx.compose.material3.rememberTimePickerState(t.hour, t.minute, true)
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { open = false },
+            confirmButton = { ok { open = false; onChange("%02d:%02d".format(st.hour, st.minute)) } },
+            dismissButton = dismiss,
+            text = { androidx.compose.material3.TimePicker(st) },
+        )
+    } else {
+        val d = runCatching { java.time.LocalDate.parse(value) }.getOrElse { java.time.LocalDate.now() }
+        val st = androidx.compose.material3.rememberDatePickerState(initialSelectedDateMillis = d.toEpochDay() * 86_400_000L)
+        androidx.compose.material3.DatePickerDialog(
+            onDismissRequest = { open = false },
+            confirmButton = { ok { open = false; st.selectedDateMillis?.let { onChange(java.time.LocalDate.ofEpochDay(it / 86_400_000L).toString()) } } },
+            dismissButton = dismiss,
+        ) { androidx.compose.material3.DatePicker(st) }
     }
 }

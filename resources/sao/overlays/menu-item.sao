@@ -1,0 +1,21 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    label: string,
+    icon: string = '',
+    destructive: boolean = false,
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button type="button" role="menuitem" class="sui-menu__item {{ suiClass }}" @class({ 'sui-menu__item--danger': destructive, 'sui-hidden': suiHidden }) @disabled(disabled) :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        @if(icon)
+            <Icon :name="icon" :size="20" />
+        @endif
+        <span>{{ label }}</span>
+    </button>
+</template>

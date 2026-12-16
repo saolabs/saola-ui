@@ -1,0 +1,43 @@
+{
+  "name": "MenuItem",
+  "path": "saolaui::overlays::MenuItem",
+  "exportRoot": true,
+  "phase": "U8",
+  "role": "menuitem",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "icon",
+      "optional": true
+    },
+    "destructive": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chọn mục; menu tự đóng"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "height": 48,
+    "destructive": "color.error"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

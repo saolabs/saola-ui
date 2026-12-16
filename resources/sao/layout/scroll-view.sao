@@ -1,13 +1,41 @@
 @viewtype('component')
-@props(
-    anchor: string = 'top',
-    padding: string = '0',
-    gap: string = '0',
-    suiLayoutStyle: string = '',
-    suiHidden: boolean = false,
-    suiClass: string = '',
-    suiStyle: string = ''
-)
+<script setup lang="ts">
+    @props(
+        anchor: string = 'top',
+        padding: string = '0',
+        gap: string = '0',
+        refreshing: boolean = false,
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+    )
+
+    // Kéo xuống khi đang ở đầu (cảm ứng): quá 72px thì phát refresh. Vị trí bắt đầu giữ trên dataset của khung.
+    function touchStart(e: TouchEvent) {
+        const el = e.currentTarget as HTMLElement;
+        el.dataset.pullY = el.scrollTop <= 0 ? String(e.touches[0].clientY) : '';
+    }
+
+    function touchEnd(e: TouchEvent) {
+        const el = e.currentTarget as HTMLElement;
+        const y = el.dataset.pullY;
+        el.dataset.pullY = '';
+        if (y && !refreshing && e.changedTouches[0].clientY - Number(y) > 72) {
+            emit('refresh');
+        }
+    }
+
+    // Gần cuối (200px): phát end một lần cho mỗi chiều cao nội dung.
+    function scrolled(e: Event) {
+        const el = e.currentTarget as HTMLElement;
+        if (anchor === 'bottom' || el.scrollHeight - el.scrollTop - el.clientHeight > 200 || el.dataset.endAt === String(el.scrollHeight)) {
+            return;
+        }
+        el.dataset.endAt = String(el.scrollHeight);
+        emit('end');
+    }
+</script>
 
 {{-- anchor="bottom": khung column-reverse nên trình duyệt tự cuộn tới đáy và bám đáy khi thêm nội dung --}}
 <template>
@@ -15,7 +43,13 @@
         class="sui-scroll sui-scroll--{{ anchor }} {{ suiClass }}"
         @class({ 'sui-hidden': suiHidden })
         :style="suiLayoutStyle + suiStyle"
+        @touchstart(touchStart($event)) @touchend(touchEnd($event)) @scroll(scrolled($event))
     >
-        <div class="sui-scroll__inner" :style="'gap: var(--sui-space-' + gap + ', ' + gap + 'px); padding: var(--sui-space-' + padding + ', ' + padding + 'px);'">@children</div>
+        <div class="sui-scroll__inner" :style="'gap: var(--sui-space-' + gap + ', ' + gap + 'px); padding: var(--sui-space-' + padding + ', ' + padding + 'px);'">
+            @if(refreshing)
+                <div class="sui-scroll__refresh"><span class="sui-spinner" style="width: 24px; height: 24px;"></span></div>
+            @endif
+            @children
+        </div>
     </div>
 </template>

@@ -1,5 +1,27 @@
 package dev.saola.ui
 
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.zIndex
+import dev.saola.kit.SaolaValue
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -170,4 +192,149 @@ fun SUIBadge(
         maxLines = 1,
         modifier = modifier.suiComponentLayout(layout).height(18.dp).background(bg, CircleShape).padding(horizontal = 7.dp, vertical = 1.dp),
     )
+}
+
+// MARK: - SwipeItem / SwipeAction (U9): vuốt hàng sang trái để lộ nút hành động
+
+val LocalSUISwipeClose = androidx.compose.runtime.compositionLocalOf<() -> Unit> { {} }
+
+@Composable
+fun SUISwipeItem(
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    actions: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val offset = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    var actionsW by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    var rowH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val settle: (Boolean) -> Unit = { open -> scope.launch { offset.animateTo(if (open) -actionsW.toFloat() else 0f) } }
+    androidx.compose.foundation.layout.Box(
+        modifier.suiComponentLayout(layout).fillMaxWidth().clipToBounds()
+            .draggable(
+                rememberDraggableState { d -> scope.launch { offset.snapTo((offset.value + d).coerceIn(-actionsW.toFloat(), 0f)) } },
+                Orientation.Horizontal,
+                onDragStopped = { v -> offset.animateTo(if (offset.value + v * 0.1f < -actionsW / 2f) -actionsW.toFloat() else 0f) },
+            )
+    ) {
+        // không dùng IntrinsicSize (cấm với SubcomposeLayout): đo chiều cao hàng rồi cho cột nút cao bằng
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().onSizeChanged { rowH = it.height }.offset { IntOffset(offset.value.roundToInt(), 0) }) {
+            CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
+        }
+        Row(
+            Modifier.align(Alignment.CenterEnd).height(with(density) { rowH.toDp() })
+                .onSizeChanged { actionsW = it.width }
+                .offset { IntOffset(actionsW + offset.value.roundToInt(), 0) }
+        ) {
+            CompositionLocalProvider(LocalSUISwipeClose provides { settle(false) }) { actions() }
+        }
+    }
+}
+
+@Composable
+fun SUISwipeAction(
+    label: String,
+    icon: String = "",
+    tone: String = "primary",
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
+) {
+    val colors = LocalSUITheme.current.colors
+    val close = LocalSUISwipeClose.current
+    val (bg, fg) = when (tone) {
+        "danger" -> colors.error to colors.onError
+        "neutral" -> colors.secondary to colors.onSecondary
+        else -> colors.primary to colors.onPrimary
+    }
+    Column(
+        modifier.suiComponentLayout(layout).fillMaxHeight().widthIn(min = 72.dp).background(bg)
+            .clickable { onClick(); close() }.padding(horizontal = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+        if (icon.isNotEmpty()) CompositionLocalProvider(LocalContentColor provides fg) { SUIIcon(name = icon, size = 20.0, color = "inherit") }
+        Text(label, style = suiTextStyle(12f, 16f, 500, fg), maxLines = 1)
+    }
+}
+
+// MARK: - ReorderList / ReorderItem (U9): kéo tay nắm để đổi chỗ, thả thì báo thứ tự mới
+
+class SUIReorderState {
+    val frames = androidx.compose.runtime.mutableStateMapOf<Any, Pair<Float, Float>>()
+    var dragging by androidx.compose.runtime.mutableStateOf<Any?>(null)
+    var dy by androidx.compose.runtime.mutableFloatStateOf(0f)
+    var onReorder: (SaolaValue) -> Unit = {}
+
+    fun drop(id: Any) {
+        val f = frames[id]
+        val dragged = dy
+        dragging = null
+        dy = 0f
+        if (f == null) return
+        val ids = frames.entries.sortedBy { it.value.first }.map { it.key }
+        val from = ids.indexOf(id)
+        val y = f.first + f.second / 2 + dragged
+        val to = ids.count { it !== id && frames[it]!!.let { r -> r.first + r.second / 2 } < y }
+        if (from < 0 || to == from) return
+        val order = ids.indices.filter { it != from }.toMutableList()
+        order.add(to, from)
+        onReorder(SaolaValue.Arr(order.map { SaolaValue.Num(it.toDouble()) }))
+    }
+}
+
+val LocalSUIReorder = androidx.compose.runtime.compositionLocalOf<SUIReorderState?> { null }
+
+@Composable
+fun SUIReorderList(
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onReorder: (SaolaValue) -> Unit = {},
+    content: @Composable () -> Unit,
+) {
+    val st = androidx.compose.runtime.remember { SUIReorderState() }
+    st.onReorder = onReorder
+    Column(modifier.suiComponentLayout(layout).fillMaxWidth()) {
+        CompositionLocalProvider(LocalSUIReorder provides st, LocalSUIInFlexLayout provides false) { content() }
+    }
+}
+
+@Composable
+fun SUIReorderItem(
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val st = LocalSUIReorder.current
+    val colors = LocalSUITheme.current.colors
+    val id = androidx.compose.runtime.remember { Any() }
+    val dragging = st != null && st.dragging === id
+    androidx.compose.runtime.DisposableEffect(st) { onDispose { st?.frames?.remove(id) } }
+    Row(
+        modifier.suiComponentLayout(layout).fillMaxWidth()
+            // modifier ngoài: vị trí chưa cộng phần dịch của graphicsLayer
+            .onGloballyPositioned { c -> if (st != null && !dragging) c.boundsInRoot().let { st.frames[id] = it.top to it.height } }
+            .zIndex(if (dragging) 1f else 0f)
+            .graphicsLayer { translationY = if (dragging) st!!.dy else 0f }
+            .then(if (dragging) Modifier.shadow(8.dp, RoundedCornerShape(12.dp)).background(colors.surfaceContainerHigh, RoundedCornerShape(12.dp)) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
+        }
+        androidx.compose.foundation.layout.Box(
+            Modifier.size(48.dp).semantics { contentDescription = "Kéo để sắp xếp" }.pointerInput(st) {
+                detectDragGestures(
+                    onDragStart = { st?.dragging = id; st?.dy = 0f },
+                    onDragEnd = { st?.drop(id) },
+                    onDragCancel = { st?.drop(id) },
+                ) { change, drag -> change.consume(); st?.let { it.dy += drag.y } }
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "grip", size = 20.0, color = "inherit") }
+        }
+    }
 }

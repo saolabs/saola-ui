@@ -1,4 +1,5 @@
 import SwiftUI
+import SaolaKit
 
 public struct SUIListItem<Leading: View, Trailing: View>: View {
     @Environment(\.colorScheme) private var systemScheme
@@ -225,5 +226,189 @@ public struct SUIBadge: View {
             .foregroundStyle(fg)
             .fixedSize()
             .suiLayout(layout)
+    }
+}
+
+// MARK: - SwipeItem / SwipeAction (U9): vuốt hàng sang trái để lộ nút hành động
+
+private struct SUISwipeCloseKey: EnvironmentKey {
+    static let defaultValue: () -> Void = {}
+}
+
+extension EnvironmentValues {
+    fileprivate var suiSwipeClose: () -> Void {
+        get { self[SUISwipeCloseKey.self] }
+        set { self[SUISwipeCloseKey.self] = newValue }
+    }
+}
+
+public struct SUISwipeItem<Actions: View, Content: View>: View {
+    public let layout: SUILayoutProps
+    private let actions: () -> Actions
+    private let content: () -> Content
+    @State private var offset: CGFloat = 0
+    @State private var base: CGFloat = 0
+    @State private var actionsWidth: CGFloat = 0
+
+    public init(layout: SUILayoutProps = .default, @ViewBuilder actions: @escaping () -> Actions, @ViewBuilder content: @escaping () -> Content) {
+        self.layout = layout
+        self.actions = actions
+        self.content = content
+    }
+
+    private func settle(open: Bool) {
+        withAnimation(.snappy) { offset = open ? -actionsWidth : 0 }
+        base = offset
+    }
+
+    public var body: some View {
+        // swipeActions của hệ thống chỉ chạy trong List: tự kéo, nút nằm ngay sau mép phải của hàng
+        content()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .offset(x: offset)
+            .overlay(alignment: .trailing) {
+                HStack(spacing: 0) { actions() }
+                    .fixedSize(horizontal: true, vertical: false)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { actionsWidth = $0 }
+                    .offset(x: actionsWidth + offset)
+                    .environment(\.suiSwipeClose, { settle(open: false) })
+            }
+            .clipped()
+            .contentShape(Rectangle())
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 12)
+                    .onChanged { v in
+                        guard abs(v.translation.width) > abs(v.translation.height) else { return }
+                        offset = min(0, max(-actionsWidth, base + v.translation.width))
+                    }
+                    .onEnded { v in settle(open: base + v.predictedEndTranslation.width < -actionsWidth / 2) }
+            )
+            .suiLayout(layout)
+    }
+}
+
+public struct SUISwipeAction: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    @Environment(\.suiSwipeClose) private var close
+
+    public let label: String
+    public let icon: String
+    public let tone: String
+    public let layout: SUILayoutProps
+    public let onClick: () -> Void
+
+    public init(label: String, icon: String = "", tone: String = "primary", layout: SUILayoutProps = .default, onClick: @escaping () -> Void = {}) {
+        self.label = label
+        self.icon = icon
+        self.tone = tone
+        self.layout = layout
+        self.onClick = onClick
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let (bg, fg) = tone == "danger" ? (colors.error, colors.onError) : tone == "neutral" ? (colors.secondary, colors.onSecondary) : (colors.primary, colors.onPrimary)
+        Button(action: { onClick(); close() }) {
+            VStack(spacing: 4) {
+                if !icon.isEmpty { SUIIcon(name: icon, size: 20, color: "inherit") }
+                Text(label).font(SUIFont.font(size: 12, weight: 500, scale: theme.fontScale)).lineLimit(1)
+            }
+            .foregroundStyle(fg)
+            .padding(.horizontal, 12)
+            .frame(minWidth: 72, maxHeight: .infinity)
+            .background(bg)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .suiLayout(layout)
+    }
+}
+
+// MARK: - ReorderList / ReorderItem (U9): kéo tay nắm để đổi chỗ, thả thì báo thứ tự mới
+
+@MainActor @Observable
+final class SUIReorderModel {
+    var frames: [UUID: CGRect] = [:]
+    var dragging: UUID?
+    var dy: CGFloat = 0
+    @ObservationIgnored var onReorder: (SaolaValue) -> Void = { _ in }
+
+    func drop(_ id: UUID) {
+        defer { dragging = nil; dy = 0 }
+        guard let f = frames[id] else { return }
+        let ids = frames.sorted { $0.value.minY < $1.value.minY }.map(\.key)
+        guard let from = ids.firstIndex(of: id) else { return }
+        let y = f.midY + dy
+        let to = ids.filter { $0 != id && (frames[$0]?.midY ?? 0) < y }.count
+        guard to != from else { return }
+        var order = Array(ids.indices)
+        order.remove(at: from)
+        order.insert(from, at: to)
+        onReorder(.array(order.map { .number(Double($0)) }))
+    }
+}
+
+public struct SUIReorderList<Content: View>: View {
+    public let layout: SUILayoutProps
+    public let onReorder: (SaolaValue) -> Void
+    private let content: () -> Content
+    @State private var model = SUIReorderModel()
+
+    public init(layout: SUILayoutProps = .default, onReorder: @escaping (SaolaValue) -> Void = { _ in }, @ViewBuilder content: @escaping () -> Content) {
+        self.layout = layout
+        self.onReorder = onReorder
+        self.content = content
+    }
+
+    public var body: some View {
+        let _ = (model.onReorder = onReorder)
+        VStack(spacing: 0) { content() }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .coordinateSpace(.named("suiReorder"))
+            .environment(model)
+            .suiLayout(layout)
+    }
+}
+
+public struct SUIReorderItem<Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    @Environment(SUIReorderModel.self) private var model: SUIReorderModel?
+
+    public let layout: SUILayoutProps
+    private let content: () -> Content
+    @State private var id = UUID()
+
+    public init(layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+        self.layout = layout
+        self.content = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let dragging = model?.dragging == id
+        HStack(spacing: 0) {
+            content().frame(maxWidth: .infinity, alignment: .leading)
+            SUIIcon(name: "grip", size: 20, color: "inherit")
+                .foregroundStyle(colors.onSurfaceVariant)
+                .frame(width: 48, height: 48)
+                .contentShape(Rectangle())
+                .gesture(
+                    DragGesture(minimumDistance: 0, coordinateSpace: .named("suiReorder"))
+                        .onChanged { v in model?.dragging = id; model?.dy = v.translation.height }
+                        .onEnded { _ in withAnimation(.snappy) { model?.drop(id) } }
+                )
+                .accessibilityLabel("Kéo để sắp xếp")
+        }
+        // khung chỉ ghi khi không kéo: lúc kéo vị trí đã cộng dy
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("suiReorder")) } action: { f in
+            if model?.dragging != id { model?.frames[id] = f }
+        }
+        .onDisappear { model?.frames[id] = nil }
+        .background(RoundedRectangle(cornerRadius: 12).fill(dragging ? colors.surfaceContainerHigh : .clear).shadow(color: .black.opacity(dragging ? 0.2 : 0), radius: 8, y: 4))
+        .offset(y: dragging ? (model?.dy ?? 0) : 0)
+        .zIndex(dragging ? 1 : 0)
+        .suiLayout(layout)
     }
 }

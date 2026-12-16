@@ -21,9 +21,22 @@
     "gap": {
       "type": "space",
       "default": "0"
+    },
+    "refreshing": {
+      "type": "boolean",
+      "default": false
     }
   },
-  "events": {},
+  "events": {
+    "refresh": {
+      "payload": null,
+      "when": "kéo xuống ở đầu danh sách (có nghe @refresh mới bật); view đặt refreshing = true đến khi tải xong"
+    },
+    "end": {
+      "payload": null,
+      "when": "cuộn gần cuối nội dung (cuộn vô tận); phát lại khi nội dung dài thêm"
+    }
+  },
   "slots": {
     "default": {
       "content": "block",

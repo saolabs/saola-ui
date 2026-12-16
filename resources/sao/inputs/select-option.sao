@@ -1,0 +1,14 @@
+@viewtype('component')
+@props(
+    value: string,
+    label: string,
+    selected: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <option :value="value" @selected(selected)>{{ label }}</option>
+</template>
