@@ -428,8 +428,9 @@ fun SUIDatePicker(
         }
     }
     if (!open) return
-    val ok: @Composable (() -> Unit) -> Unit = { act -> androidx.compose.material3.TextButton(onClick = act) { Text("OK", style = suiTextStyle(14f, 20f, 500, colors.primary)) } }
-    val dismiss: @Composable () -> Unit = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text("Huỷ", style = suiTextStyle(14f, 20f, 500, colors.primary)) } }
+    // hộp thoại là cửa sổ riêng, tự đặt lại LocalContext/LocalConfiguration: ghi đè ngôn ngữ phải nằm trong từng ô của nó
+    val ok: @Composable (() -> Unit) -> Unit = { act -> SUIAppLocale { androidx.compose.material3.TextButton(onClick = act) { Text(androidx.compose.ui.res.stringResource(android.R.string.ok), style = suiTextStyle(14f, 20f, 500, colors.primary)) } } }
+    val dismiss: @Composable () -> Unit = { SUIAppLocale { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(androidx.compose.ui.res.stringResource(android.R.string.cancel), style = suiTextStyle(14f, 20f, 500, colors.primary)) } } }
     if (time) {
         val t = runCatching { java.time.LocalTime.parse(value) }.getOrElse { java.time.LocalTime.now() }
         val st = androidx.compose.material3.rememberTimePickerState(t.hour, t.minute, true)
@@ -437,7 +438,7 @@ fun SUIDatePicker(
             onDismissRequest = { open = false },
             confirmButton = { ok { open = false; onChange("%02d:%02d".format(st.hour, st.minute)) } },
             dismissButton = dismiss,
-            text = { androidx.compose.material3.TimePicker(st) },
+            text = { SUIAppLocale { androidx.compose.material3.TimePicker(st) } },
         )
     } else {
         val d = runCatching { java.time.LocalDate.parse(value) }.getOrElse { java.time.LocalDate.now() }
@@ -446,6 +447,25 @@ fun SUIDatePicker(
             onDismissRequest = { open = false },
             confirmButton = { ok { open = false; st.selectedDateMillis?.let { onChange(java.time.LocalDate.ofEpochDay(it / 86_400_000L).toString()) } } },
             dismissButton = dismiss,
-        ) { androidx.compose.material3.DatePicker(st) }
+        ) { SUIAppLocale { androidx.compose.material3.DatePicker(st) } }
     }
+}
+
+/**
+ * Chữ của bộ chọn hệ thống (tháng, thứ, «Select date», OK/Huỷ) theo ngôn ngữ app (`SaolaApp.i18n`) thay vì ngôn ngữ máy.
+ * App chưa nạp cấu hình ngôn ngữ nào (localeRevision = 0) thì giữ ngôn ngữ máy.
+ */
+@Composable
+private fun SUIAppLocale(content: @Composable () -> Unit) {
+    val tag = if (dev.saola.kit.SaolaAppState.localeRevision > 0) dev.saola.kit.SaolaApp.i18n.locale else ""
+    if (tag.isEmpty()) return content()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val base = androidx.compose.ui.platform.LocalConfiguration.current
+    val cfg = remember(tag, base) { android.content.res.Configuration(base).apply { setLocale(java.util.Locale.forLanguageTag(tag)) } }
+    val local = remember(cfg, ctx) { ctx.createConfigurationContext(cfg) }
+    CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalConfiguration provides cfg,
+        androidx.compose.ui.platform.LocalContext provides local,
+        content = content,
+    )
 }

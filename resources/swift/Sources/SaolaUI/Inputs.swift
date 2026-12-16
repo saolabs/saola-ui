@@ -1,4 +1,5 @@
 import SwiftUI
+import SaolaKit
 
 public struct SUISearchField: View {
     @Environment(\.colorScheme) private var systemScheme
@@ -441,6 +442,14 @@ public struct SUIDatePicker: View {
         self.onChange = onChange
     }
 
+    @ObservedObject private var app = SaolaAppState.shared
+
+    /// Chữ của bộ chọn theo ngôn ngữ app (`SaolaApp.i18n`); app chưa nạp cấu hình ngôn ngữ thì theo máy.
+    private var appLocale: Locale {
+        let tag = app.localeRevision > 0 ? SaolaApp.i18n.locale : ""
+        return tag.isEmpty ? .current : Locale(identifier: tag)
+    }
+
     private var formatter: DateFormatter {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
@@ -458,6 +467,7 @@ public struct SUIDatePicker: View {
             DatePicker(label, selection: Binding(get: { f.date(from: value) ?? Date() }, set: { onChange(f.string(from: $0)) }), displayedComponents: mode == "time" ? .hourAndMinute : .date)
                 .labelsHidden()
                 .tint(colors.primary)
+                .environment(\.locale, appLocale)
                 .disabled(disabled)
         }
         .opacity(disabled ? 0.38 : 1)
