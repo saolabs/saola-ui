@@ -1,0 +1,35 @@
+@viewtype('component')
+@props(
+    title: string,
+    subtitle: string = '',
+    color: string = '#334155',
+    src: string = '',
+    ratio: number = 0.68,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Bìa có chữ (sách, album, khóa học): tỉ lệ cố định, chữ trắng trên nền màu; có src thì ảnh phủ lên. --}}
+<template>
+    <button
+        type="button"
+        class="sui-cover {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :aria-label="title"
+        :style="suiLayoutStyle + 'aspect-ratio: ' + ratio + '; background-color: ' + color + ';' + suiStyle"
+        @click($view.emit('click'))
+    >
+        @if(src)
+            <img class="sui-cover__img" :src="src" alt="" loading="lazy">
+        @else
+            <span class="sui-cover__body">
+                <span class="sui-cover__title">{{ title }}</span>
+                @if(subtitle)
+                    <span class="sui-cover__subtitle">{{ subtitle }}</span>
+                @endif
+            </span>
+        @endif
+    </button>
+</template>

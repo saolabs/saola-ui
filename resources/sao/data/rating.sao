@@ -1,0 +1,20 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    value: string,
+    count: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <span class="sui-rating {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <Icon name="star" :size="14" />
+        <span>{{ value }}</span>
+        @if(count)
+            <span class="sui-rating__count">({{ count }})</span>
+        @endif
+    </span>
+</template>

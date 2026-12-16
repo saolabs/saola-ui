@@ -1,0 +1,12 @@
+@viewtype('component')
+@props(
+    shape: string = 'text',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <span aria-hidden="true" class="sui-skeleton sui-skeleton--{{ shape }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle"></span>
+</template>

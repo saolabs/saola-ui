@@ -1,0 +1,18 @@
+@viewtype('component')
+@props(
+    value: number = 0,
+    min: number = 0,
+    max: number = 100,
+    step: number = 1,
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <input type="range" class="sui-slider {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :min="min" :max="max" :step="step" :value="value" @disabled(disabled)
+        :style="suiLayoutStyle + '--sui-slider-fill: ' + ((value - min) / (max - min) * 100) + '%;' + suiStyle"
+        @input($view.emit('change', Number($event.target.value)))>
+</template>

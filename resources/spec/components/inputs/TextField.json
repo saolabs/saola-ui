@@ -1,0 +1,76 @@
+{
+  "name": "TextField",
+  "path": "saolaui::inputs::TextField",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "textbox",
+  "layoutProps": true,
+  "props": {
+    "value": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "placeholder": {
+      "type": "string",
+      "default": ""
+    },
+    "type": {
+      "type": "enum",
+      "values": [
+        "text",
+        "password",
+        "email",
+        "number",
+        "tel",
+        "url"
+      ],
+      "default": "text"
+    },
+    "multiline": {
+      "type": "boolean",
+      "default": false
+    },
+    "rows": {
+      "type": "number",
+      "default": 3
+    },
+    "error": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "input": {
+      "payload": "string",
+      "when": "mỗi lần chữ thay đổi"
+    },
+    "submit": {
+      "payload": "string",
+      "when": "Enter (không multiline) / nút xong trên bàn phím"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled",
+    "disabled",
+    "error"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerHighest",
+    "shape": "shape.radius.xs (trên)",
+    "label": "typography.roles.bodySmall",
+    "error": "color.error"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label || prop.placeholder"
+  }
+}

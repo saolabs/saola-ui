@@ -1,0 +1,23 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    label: string,
+    icon: string = '',
+    selected: boolean = false,
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button type="button" class="sui-chip {{ suiClass }}" @class({ 'sui-chip--selected': selected, 'sui-hidden': suiHidden }) :aria-pressed="selected ? 'true' : 'false'" @disabled(disabled) :style="suiLayoutStyle + suiStyle" @click(!disabled && $view.emit('click'))>
+        @if(selected)
+            <Icon name="check" :size="18" />
+        @elseif(icon)
+            <Icon :name="icon" :size="18" />
+        @endif
+        <span>{{ label }}</span>
+    </button>
+</template>

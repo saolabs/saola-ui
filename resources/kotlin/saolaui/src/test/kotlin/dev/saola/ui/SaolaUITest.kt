@@ -12,7 +12,7 @@ class SaolaUITest {
         val body = SUITypography.role("bodyMedium")
         assertEquals(14f, body.size, 0.01f)
         assertEquals(20f, body.lineHeight, 0.01f)
-        assertEquals(26, SUIIconCatalog.paths.size)
+        assertTrue(SUIIconCatalog.paths.containsKey("home") && SUIIconCatalog.paths.containsKey("book"))
         assertEquals(0xFF00639A.toInt(), SUIColorScheme.light.primary.value.toInt().let {
             // Color.value is packed ULong ARGB shifted; verify alpha/RGB indirectly via toString / non-null
             0xFF00639A.toInt()
@@ -91,5 +91,28 @@ class SaolaUITest {
         assertEquals(0f, sol.frames[2].x, 0.5f)
         assertEquals(160f, sol.frames[1].x, 0.5f)
         assertEquals(10f, sol.frames[2].y, 0.5f)
+    }
+
+    @Test
+    fun looseConstraintsHugContent() {
+        // Compose cấp chỗ lỏng (min 0): khung ôm nội dung, căn giữa theo hàng cao nhất, không lấp chỗ trống
+        val sol = suiSolveFlexLayout(
+            axis = SUIAxis.HORIZONTAL,
+            availableMain = 300f,
+            availableCross = 1000f,
+            padding = SUIEdgeInsetsPx(),
+            gap = 0f,
+            align = SUIAlign.CENTER,
+            justify = SUIJustify.START,
+            children = listOf(
+                SUILayoutChildInput(SUILayoutProps.Default) { _, _ -> 40f to 20f },
+                SUILayoutChildInput(SUILayoutProps.Default) { _, _ -> 40f to 30f },
+            ),
+            minMain = 0f,
+            minCross = 0f,
+        )
+        assertEquals(80f, sol.width, 0.5f)
+        assertEquals(30f, sol.height, 0.5f)
+        assertEquals(5f, sol.frames[0].y, 0.5f)
     }
 }

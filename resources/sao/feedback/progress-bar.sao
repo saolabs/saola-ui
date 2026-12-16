@@ -1,0 +1,15 @@
+@viewtype('component')
+@props(
+    value: number = 0,
+    indeterminate: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="progressbar" class="sui-progress {{ suiClass }}" @class({ 'sui-progress--indeterminate': indeterminate, 'sui-hidden': suiHidden }) :aria-valuenow="indeterminate ? '' : value * 100" aria-valuemin="0" aria-valuemax="100" :style="suiLayoutStyle + suiStyle">
+        <span class="sui-progress__bar" :style="indeterminate ? '' : 'width: ' + (value * 100) + '%'"></span>
+    </div>
+</template>

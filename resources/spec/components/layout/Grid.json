@@ -1,0 +1,36 @@
+{
+  "name": "Grid",
+  "path": "saolaui::layout::Grid",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "grid",
+  "layoutProps": true,
+  "props": {
+    "minItemWidth": {
+      "type": "number",
+      "default": 140
+    },
+    "gap": {
+      "type": "space",
+      "default": "md"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "columns": "floor((bề ngang + gap) / (minItemWidth + gap)), tối thiểu 1"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

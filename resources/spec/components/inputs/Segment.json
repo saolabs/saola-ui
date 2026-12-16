@@ -1,0 +1,29 @@
+{
+  "name": "Segment",
+  "path": "saolaui::inputs::Segment",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "tablist",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerHigh",
+    "shape": "shape.radius.full",
+    "height": 40
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

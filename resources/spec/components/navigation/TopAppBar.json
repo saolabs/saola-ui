@@ -9,6 +9,14 @@
     "title": {
       "type": "string",
       "default": ""
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "small",
+        "large"
+      ],
+      "default": "small"
     }
   },
   "events": {},

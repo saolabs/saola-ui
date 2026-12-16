@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -45,7 +46,7 @@ fun SUIText(
     color: String = "onSurface",
     weight: String = "",
     align: String = "start",
-    maxLines: Int = 0,
+    maxLines: Double = 0.0,
     ellipsis: Boolean = false,
     selectable: Boolean = false,
     tabularNums: Boolean = false,
@@ -78,9 +79,11 @@ fun SUIText(
         "end" -> TextAlign.End
         else -> TextAlign.Start
     }
-    val resolvedMaxLines = if (maxLines > 0) maxLines else Int.MAX_VALUE
+    val resolvedMaxLines = if (maxLines > 0) maxLines.toInt() else Int.MAX_VALUE
     val resolvedOverflow = if (ellipsis || maxLines > 0) TextOverflow.Ellipsis else TextOverflow.Clip
-    val mod = modifier.suiComponentLayout(layout)
+    val inFlex = LocalSUIInFlexLayout.current
+    // như Swift (frame maxWidth .infinity): căn giữa/cuối cần cả bề ngang; trong khung flex thì bộ giải đã kéo giãn
+    val mod = modifier.suiComponentLayout(layout).let { if (!inFlex && align != "start") it.fillMaxWidth() else it }
 
     val draw: @Composable () -> Unit = {
         if (spans != null) {

@@ -1,0 +1,41 @@
+{
+  "name": "Checkbox",
+  "path": "saolaui::inputs::Checkbox",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "checkbox",
+  "layoutProps": true,
+  "props": {
+    "checked": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "change": {
+      "payload": "boolean",
+      "when": "bấm ô hoặc nhãn; payload = giá trị mới"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled",
+    "disabled"
+  ],
+  "tokens": {
+    "box": 18,
+    "checked": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

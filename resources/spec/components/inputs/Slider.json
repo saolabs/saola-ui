@@ -1,0 +1,49 @@
+{
+  "name": "Slider",
+  "path": "saolaui::inputs::Slider",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "slider",
+  "layoutProps": true,
+  "props": {
+    "value": {
+      "type": "number",
+      "default": 0
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "default": 1
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "change": {
+      "payload": "number",
+      "when": "kéo hoặc phím mũi tên; payload = giá trị mới"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled",
+    "disabled"
+  ],
+  "tokens": {
+    "track": "color.primary / color.secondaryContainer",
+    "thumb": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "none"
+  }
+}

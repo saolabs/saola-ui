@@ -1,0 +1,38 @@
+{
+  "name": "SegmentItem",
+  "path": "saolaui::inputs::SegmentItem",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "tab",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "icon",
+      "optional": true
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "selected": "color.surface + bóng nhẹ"
+  },
+  "a11y": {
+    "minTarget": 40,
+    "label": "prop.label"
+  }
+}

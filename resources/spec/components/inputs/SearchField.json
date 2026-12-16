@@ -1,0 +1,42 @@
+{
+  "name": "SearchField",
+  "path": "saolaui::inputs::SearchField",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "searchbox",
+  "layoutProps": true,
+  "props": {
+    "placeholder": {
+      "type": "string",
+      "default": "Tìm kiếm"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "input": {
+      "payload": "string",
+      "when": "mỗi lần chữ thay đổi"
+    },
+    "submit": {
+      "payload": "string",
+      "when": "Enter / nút tìm trên bàn phím"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled",
+    "disabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerHigh",
+    "shape": "shape.radius.md",
+    "height": 44
+  },
+  "a11y": {
+    "minTarget": 44,
+    "label": "prop.placeholder"
+  }
+}

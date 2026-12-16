@@ -1,0 +1,19 @@
+@viewtype('component')
+@props(
+    gap: string = 'md',
+    padding: string = 'md',
+    snap: boolean = true,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Kệ ngang: cuộn ngang, ẩn thanh cuộn, bám mép trái từng phần tử (snap). padding là lề hai bên. --}}
+<template>
+    <div
+        class="sui-carousel {{ suiClass }}"
+        @class({ 'sui-carousel--snap': snap, 'sui-hidden': suiHidden })
+        :style="suiLayoutStyle + '--sui-carousel-gap: var(--sui-space-' + gap + ', ' + gap + 'px); --sui-carousel-pad: var(--sui-space-' + padding + ', ' + padding + 'px);' + suiStyle"
+    >@children</div>
+</template>

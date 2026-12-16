@@ -31,6 +31,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
@@ -270,5 +273,63 @@ fun SUIIconButton(
         CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides fg) {
             SUIIcon(name = icon, size = if (size == "sm") 18.0 else 24.0, color = "inherit")
         }
+    }
+}
+
+@Composable
+fun SUIChip(
+    label: String,
+    icon: String = "",
+    selected: Boolean = false,
+    disabled: Boolean = false,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
+) {
+    val colors = LocalSUITheme.current.colors
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+    val lead = if (selected) "check" else icon
+    val fg = if (selected) colors.onSecondaryContainer else colors.onSurface
+    var mod = modifier.suiComponentLayout(layout).height(32.dp).clip(shape)
+        .background(if (selected) colors.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent, shape)
+    if (!selected) mod = mod.border(1.dp, colors.outlineVariant, shape)
+    androidx.compose.foundation.layout.Row(
+        mod.clickable(enabled = !disabled, onClick = onClick)
+            .padding(start = if (lead.isEmpty()) 16.dp else 8.dp, end = 16.dp)
+            .alpha(if (disabled) 0.38f else 1f),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (lead.isNotEmpty()) CompositionLocalProvider(LocalContentColor provides fg) { SUIIcon(name = lead, size = 18.0, color = "inherit") }
+        Text(label, style = suiTextStyle(14f, 20f, 500, fg), maxLines = 1)
+    }
+}
+
+@Composable
+fun SUIFab(
+    icon: String,
+    label: String = "",
+    size: String = "md",
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
+) {
+    val colors = LocalSUITheme.current.colors
+    val side = when (size) { "sm" -> 40.dp; "lg" -> 96.dp; else -> 56.dp }
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(when (size) { "sm" -> 12.dp; "lg" -> 28.dp; else -> 16.dp })
+    androidx.compose.foundation.layout.Row(
+        modifier.suiComponentLayout(layout)
+            .defaultMinSize(minWidth = side, minHeight = side)
+            .shadow(6.dp, shape)
+            .background(colors.primaryContainer, shape)
+            .clip(shape)
+            .clickable(onClick = onClick)
+            .padding(start = if (label.isEmpty()) 0.dp else 16.dp, end = if (label.isEmpty()) 0.dp else 20.dp)
+            .semantics { contentDescription = label.ifEmpty { icon } },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+    ) {
+        CompositionLocalProvider(LocalContentColor provides colors.onPrimaryContainer) { SUIIcon(name = icon, size = 24.0, color = "inherit") }
+        if (label.isNotEmpty()) Text(label, style = suiTextStyle(16f, 24f, 500, colors.onPrimaryContainer))
     }
 }

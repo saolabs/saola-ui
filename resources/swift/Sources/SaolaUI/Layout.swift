@@ -1,4 +1,5 @@
 import SwiftUI
+import SaolaKit
 
 public struct SUIBox<Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
@@ -125,11 +126,20 @@ public struct SUIRow<Content: View>: View {
     }
 
     public var body: some View {
-        SUIFlexLayout(axis: .horizontal, gap: gap, padding: padding, align: align, justify: justify) {
-            contentBuilder()
-                .environment(\.suiInFlexLayout, true)
+        if wrap {
+            // ponytail: hàng xuống dòng chưa theo justify (luôn dồn đầu hàng)
+            SaolaWrapRow(spacing: gap, rowSpacing: gap, alignment: align == .start ? .top : align == .end ? .bottom : .center) {
+                contentBuilder()
+            }
+            .padding(EdgeInsets(top: padding.top, leading: padding.start, bottom: padding.bottom, trailing: padding.end))
+            .suiLayout(layout)
+        } else {
+            SUIFlexLayout(axis: .horizontal, gap: gap, padding: padding, align: align, justify: justify) {
+                contentBuilder()
+                    .environment(\.suiInFlexLayout, true)
+            }
+            .suiLayout(layout)
         }
-        .suiLayout(layout)
     }
 }
 
@@ -323,6 +333,151 @@ public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: Vi
         // cả màn hình (100dvh của web): compiler cho vỏ trang `scrollable: false`, nên giãn hết chỗ và co lại khi bàn phím mở
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(colors.surface)
+        .suiLayout(layout)
+    }
+}
+
+/// Kệ ngang: cuộn ngang, bám mép từng phần tử (`snap`), `padding` là lề hai bên.
+/// Chừa 4/12 điểm trên/dưới cho bóng của con (khớp web) rồi trả lại bằng lề âm.
+public struct SUICarousel<Content: View>: View {
+    public let gap: CGFloat
+    public let padding: CGFloat
+    public let snap: Bool
+    public let layout: SUILayoutProps
+    private let content: () -> Content
+
+    public init(gap: String = "md", padding: String = "md", snap: Bool = true, layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+        self.gap = SUISpace.parse(gap)
+        self.padding = SUISpace.parse(padding)
+        self.snap = snap
+        self.layout = layout
+        self.content = content
+    }
+
+    public var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(alignment: .top, spacing: gap) { content() }
+                .scrollTargetLayout()
+                .padding(.top, 4)
+                .padding(.bottom, 12)
+        }
+        .padding(.top, -4)
+        .padding(.bottom, -12)
+        .contentMargins(.horizontal, padding, for: .scrollContent)
+        .scrollTargetBehavior(.viewAligned(limitBehavior: snap ? .automatic : .never))
+        .suiLayout(layout)
+    }
+}
+
+/// Lưới tự chia cột: mỗi cột rộng ít nhất `minItemWidth`, phần dư chia đều (như `repeat(auto-fill, minmax(…, 1fr))`).
+public struct SUIGrid<Content: View>: View {
+    public let minItemWidth: CGFloat
+    public let gap: CGFloat
+    public let layout: SUILayoutProps
+    private let content: () -> Content
+
+    public init(minItemWidth: Double = 140, gap: String = "md", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+        self.minItemWidth = CGFloat(minItemWidth)
+        self.gap = SUISpace.parse(gap)
+        self.layout = layout
+        self.content = content
+    }
+
+    public var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: minItemWidth), spacing: gap, alignment: .top)], alignment: .leading, spacing: gap) {
+            content()
+        }
+        .suiLayout(layout)
+    }
+}
+
+public struct SUICard<Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+
+    public let title: String
+    public let subtitle: String
+    public let variant: String
+    public let layout: SUILayoutProps
+    private let content: () -> Content
+
+    public init(title: String = "", subtitle: String = "", variant: String = "elevated", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content = { EmptyView() }) {
+        self.title = title
+        self.subtitle = subtitle
+        self.variant = variant
+        self.layout = layout
+        self.content = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        let shape = RoundedRectangle(cornerRadius: 12)
+        VStack(alignment: .leading, spacing: 12) {
+            if !title.isEmpty {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(SUIFont.font(size: 18, weight: 600, scale: theme.fontScale)).foregroundStyle(colors.onSurface)
+                    if !subtitle.isEmpty {
+                        Text(subtitle).font(SUIFont.font(size: 14, weight: 400, scale: theme.fontScale)).foregroundStyle(colors.onSurfaceVariant)
+                    }
+                }
+            }
+            content()
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // bóng trên hình nền, không trên nội dung (shadow sau background làm chữ nhòe)
+        .background(shape.fill(variant == "filled" ? colors.surfaceContainerHighest : variant == "outlined" ? colors.surface : colors.surfaceContainerLow)
+            .shadow(color: variant == "elevated" ? .black.opacity(0.12) : .clear, radius: 2, y: 1))
+        .overlay { if variant == "outlined" { shape.stroke(colors.outlineVariant, lineWidth: 1) } }
+        .suiLayout(layout)
+    }
+}
+
+public struct SUIAccordion<Content: View>: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    @State private var expanded: Bool
+
+    public let title: String
+    public let layout: SUILayoutProps
+    public let onToggle: (Bool) -> Void
+    private let content: () -> Content
+
+    public init(title: String, open: Bool = false, layout: SUILayoutProps = .default, onToggle: @escaping (Bool) -> Void = { _ in }, @ViewBuilder content: @escaping () -> Content) {
+        self.title = title
+        self._expanded = State(initialValue: open)
+        self.layout = layout
+        self.onToggle = onToggle
+        self.content = content
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                expanded.toggle()
+                onToggle(expanded)
+            } label: {
+                HStack(spacing: 12) {
+                    Text(title).font(SUIFont.font(size: 16, weight: 500, scale: theme.fontScale)).foregroundStyle(colors.onSurface)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    SUIIcon(name: "chevron-down", size: 20, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
+                        .rotationEffect(.degrees(expanded ? 180 : 0))
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 56)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(expanded ? "Đang mở" : "Đang đóng")
+            if expanded {
+                VStack(alignment: .leading, spacing: 8) { content() }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 16)
+            }
+            Rectangle().fill(colors.outlineVariant).frame(height: 1)
+        }
+        .animation(.easeOut(duration: 0.2), value: expanded)
         .suiLayout(layout)
     }
 }

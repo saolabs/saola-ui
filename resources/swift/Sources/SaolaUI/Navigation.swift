@@ -97,21 +97,37 @@ public struct SUINavBar<Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
 
+    public let variant: String
     public let layout: SUILayoutProps
     private let content: () -> Content
 
-    public init(layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+    public init(variant: String = "standard", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+        self.variant = variant
         self.layout = layout
         self.content = content
     }
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        HStack(spacing: 0) { content() }
-            .frame(maxWidth: .infinity)
-            .frame(height: 64)
-            .background(colors.surfaceContainer.ignoresSafeArea(edges: .bottom))
-            .suiLayout(layout)
+        if variant == "floating" {
+            // viên thuốc nổi trên nội dung, nền mờ như tab bar của iOS
+            HStack(spacing: 0) { content() }
+                .padding(4)
+                .frame(maxWidth: .infinity)
+                .frame(height: 60)
+                .background(.regularMaterial, in: Capsule())
+                .background(colors.surfaceContainer.opacity(0.6), in: Capsule())
+                .shadow(color: colors.shadow.opacity(0.12), radius: 8, y: 4)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
+                .suiLayout(layout)
+        } else {
+            HStack(spacing: 0) { content() }
+                .frame(maxWidth: .infinity)
+                .frame(height: 64)
+                .background(colors.surfaceContainer.ignoresSafeArea(edges: .bottom))
+                .suiLayout(layout)
+        }
     }
 }
 
@@ -121,6 +137,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
     @Environment(\.saolaCanGoBack) private var canGoBack
 
     public let title: String
+    public let size: String
     public let layout: SUILayoutProps
     private let leading: () -> Leading
     private let trailing: () -> Trailing
@@ -128,12 +145,14 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
 
     public init(
         title: String = "",
+        size: String = "small",
         layout: SUILayoutProps = .default,
         @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
         @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() },
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.title = title
+        self.size = size
         self.layout = layout
         self.leading = leading
         self.trailing = trailing
@@ -155,7 +174,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
             HStack(spacing: 8) {
                 if !title.isEmpty {
                     Text(title)
-                        .font(SUIFont.font(size: 22, weight: 500, scale: theme.fontScale))
+                        .font(SUIFont.font(size: size == "large" ? 32 : 22, weight: size == "large" ? 700 : 500, scale: theme.fontScale))
                         .lineLimit(1)
                 }
                 content()
@@ -165,12 +184,59 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
             HStack(spacing: 0) { trailing() }
         }
         .padding(.horizontal, 4)
-        .frame(height: 64)
+        .padding(.top, size == "large" ? 8 : 0)
+        .frame(minHeight: 64)
         .foregroundStyle(colors.onSurface)
         .background(colors.surface.ignoresSafeArea(edges: .top))
         .suiLayout(layout)
         #if os(iOS)
         .saolaOwnsTopBar()
         #endif
+    }
+}
+
+public struct SUIBreadcrumbs<Content: View>: View {
+    public let layout: SUILayoutProps
+    private let content: () -> Content
+
+    public init(layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+        self.layout = layout
+        self.content = content
+    }
+
+    public var body: some View {
+        // ponytail: dấu › nằm trong từng Breadcrumb nên mục cuối vẫn có; web ẩn bằng :last-child
+        SaolaWrapRow(spacing: 4, rowSpacing: 4, alignment: .center) { content() }
+            .accessibilityElement(children: .contain)
+            .suiLayout(layout)
+    }
+}
+
+public struct SUIBreadcrumb: View {
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.suiTheme) private var theme
+    public let label: String
+    public let current: Bool
+    public let layout: SUILayoutProps
+    public let onClick: () -> Void
+
+    public init(label: String, current: Bool = false, layout: SUILayoutProps = .default, onClick: @escaping () -> Void = {}) {
+        self.label = label
+        self.current = current
+        self.layout = layout
+        self.onClick = onClick
+    }
+
+    public var body: some View {
+        let colors = theme.colors(systemScheme: systemScheme)
+        HStack(spacing: 4) {
+            Button(action: { if !current { onClick() } }) {
+                Text(label).font(SUIFont.font(size: 14, weight: current ? 600 : 400, scale: theme.fontScale))
+                    .foregroundStyle(current ? colors.onSurface : colors.primary)
+            }
+            .buttonStyle(.plain)
+            if !current { SUIIcon(name: "chevron-right", size: 16, color: "inherit").foregroundStyle(colors.onSurfaceVariant) }
+        }
+        .suiLayout(layout)
     }
 }

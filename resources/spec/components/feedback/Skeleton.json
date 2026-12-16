@@ -1,0 +1,32 @@
+{
+  "name": "Skeleton",
+  "path": "saolaui::feedback::Skeleton",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "none",
+  "layoutProps": true,
+  "props": {
+    "shape": {
+      "type": "enum",
+      "values": [
+        "text",
+        "rect",
+        "circle"
+      ],
+      "default": "text"
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "color": "color.surfaceContainerHighest",
+    "text": "cao 1em, bo 4"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

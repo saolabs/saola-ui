@@ -1,0 +1,26 @@
+{
+  "name": "Spinner",
+  "path": "saolaui::feedback::Spinner",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "progressbar",
+  "layoutProps": true,
+  "props": {
+    "size": {
+      "type": "number",
+      "default": 24
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "color": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

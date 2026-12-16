@@ -5,7 +5,16 @@
   "phase": "U4",
   "role": "navigation",
   "layoutProps": true,
-  "props": {},
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "standard",
+        "floating"
+      ],
+      "default": "standard"
+    }
+  },
   "events": {},
   "slots": {
     "default": {

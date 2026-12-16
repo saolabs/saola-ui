@@ -1,0 +1,41 @@
+{
+  "name": "Radio",
+  "path": "saolaui::inputs::Radio",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "radio",
+  "layoutProps": true,
+  "props": {
+    "checked": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "select": {
+      "payload": null,
+      "when": "bấm khi chưa chọn"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled",
+    "disabled"
+  ],
+  "tokens": {
+    "size": 20,
+    "checked": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

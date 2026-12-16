@@ -1,0 +1,20 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    label: string,
+    icon: string = '',
+    selected: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button type="button" role="tab" class="sui-segment__item {{ suiClass }}" @class({ 'sui-segment__item--selected': selected, 'sui-hidden': suiHidden }) :aria-selected="selected ? 'true' : 'false'" :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        @if(icon)
+            <Icon :name="icon" :size="18" />
+        @endif
+        <span>{{ label }}</span>
+    </button>
+</template>

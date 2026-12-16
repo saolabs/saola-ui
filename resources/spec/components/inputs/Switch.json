@@ -1,0 +1,41 @@
+{
+  "name": "Switch",
+  "path": "saolaui::inputs::Switch",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "switch",
+  "layoutProps": true,
+  "props": {
+    "checked": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "change": {
+      "payload": "boolean",
+      "when": "bấm công tắc hoặc nhãn; payload = giá trị mới"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled",
+    "disabled"
+  ],
+  "tokens": {
+    "track": "52x32",
+    "checked": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

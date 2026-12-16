@@ -1,0 +1,32 @@
+{
+  "name": "ProgressBar",
+  "path": "saolaui::feedback::ProgressBar",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "progressbar",
+  "layoutProps": true,
+  "props": {
+    "value": {
+      "type": "number",
+      "default": 0
+    },
+    "indeterminate": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "height": 4,
+    "track": "color.secondaryContainer",
+    "indicator": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

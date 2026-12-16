@@ -1,0 +1,49 @@
+{
+  "name": "Card",
+  "path": "saolaui::layout::Card",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "elevated",
+        "filled",
+        "outlined"
+      ],
+      "default": "elevated"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "shape": "shape.radius.md",
+    "padding": 16,
+    "elevated": "color.surfaceContainerLow + elevation 1",
+    "filled": "color.surfaceContainerHighest",
+    "outlined": "color.outlineVariant"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.title"
+  }
+}

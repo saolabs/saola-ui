@@ -1,0 +1,48 @@
+{
+  "name": "Cover",
+  "path": "saolaui::data::Cover",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "img",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string",
+      "optional": true
+    },
+    "color": {
+      "type": "string",
+      "default": "#334155"
+    },
+    "src": {
+      "type": "string",
+      "optional": true
+    },
+    "ratio": {
+      "type": "number",
+      "default": 0.68
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "shape": "shape.radius.xs",
+    "elevation": "bóng nhẹ",
+    "text": "chữ trắng trên nền color"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.title"
+  }
+}

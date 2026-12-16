@@ -1,0 +1,46 @@
+{
+  "name": "Fab",
+  "path": "saolaui::actions::Fab",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "icon": {
+      "type": "icon"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.primaryContainer",
+    "content": "color.onPrimaryContainer",
+    "shape": "shape.radius.lg",
+    "md": 56
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label || prop.icon"
+  }
+}

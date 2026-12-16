@@ -1,0 +1,20 @@
+@viewtype('component')
+@props(
+    checked: boolean = false,
+    label: string = '',
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Nhóm do view giữ: :checked="x == 'a'" @select(() => setX('a')). --}}
+<template>
+    <button type="button" role="radio" class="sui-toggle sui-toggle--radio {{ suiClass }}" @class({ 'sui-toggle--on': checked, 'sui-hidden': suiHidden }) :aria-checked="checked ? 'true' : 'false'" @disabled(disabled) :style="suiLayoutStyle + suiStyle" @click(!disabled && !checked && $view.emit('select'))>
+        <span class="sui-radio"></span>
+        @if(label)
+            <span class="sui-toggle__label">{{ label }}</span>
+        @endif
+    </button>
+</template>

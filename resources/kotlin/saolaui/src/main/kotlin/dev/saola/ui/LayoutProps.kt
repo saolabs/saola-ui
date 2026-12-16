@@ -273,6 +273,10 @@ fun suiSolveFlexLayout(
     align: SUIAlign,
     justify: SUIJustify,
     children: List<SUILayoutChildInput>,
+    // cỡ tối thiểu của khung (gồm padding). Mặc định = chỗ được cấp: khung lấp đầy như cỡ xác định.
+    // SUIFlexLayout truyền minWidth/minHeight của Compose: khung ôm nội dung như CSS, chỉ nở khi cha ép.
+    minMain: Float? = availableMain,
+    minCross: Float? = availableCross,
 ): SUILayoutSolution {
     val padMain = if (axis == SUIAxis.HORIZONTAL) padding.start + padding.end else padding.top + padding.bottom
     val padCross = if (axis == SUIAxis.HORIZONTAL) padding.top + padding.bottom else padding.start + padding.end
@@ -478,10 +482,13 @@ fun suiSolveFlexLayout(
         maxMeasuredCross = max(maxMeasuredCross, fc + item.cStart + item.cEnd)
     }
 
-    val resolvedInnerCross = innerCross ?: maxMeasuredCross
-    val finalInnerMain = innerMain ?: (totalGap + items.sumOf { (it.finalMain + it.mStart + it.mEnd).toDouble() }.toFloat())
+    val minInnerCross = max(0f, (minCross ?: 0f) - padCross)
+    val resolvedInnerCross = innerCross?.let { max(minInnerCross, min(maxMeasuredCross, it)) } ?: maxMeasuredCross
+    val contentMain = totalGap + items.sumOf { (it.finalMain + it.mStart + it.mEnd).toDouble() }.toFloat()
+    val minInnerMain = max(0f, (minMain ?: 0f) - padMain)
+    val finalInnerMain = innerMain?.let { max(min(minInnerMain, it), min(contentMain, it)) } ?: contentMain
 
-    val free = if (innerMain != null) max(0f, remaining) else 0f
+    val free = max(0f, finalInnerMain - contentMain)
     val lead: Float
     val stepGap: Float
     when (justify) {
@@ -570,6 +577,8 @@ fun SUIFlexLayout(
             align = align,
             justify = justify,
             children = inputs,
+            minMain = (if (axis == SUIAxis.HORIZONTAL) constraints.minWidth else constraints.minHeight).toFloat(),
+            minCross = (if (axis == SUIAxis.HORIZONTAL) constraints.minHeight else constraints.minWidth).toFloat(),
         )
 
         val placeables = measurables.indices.map { i ->
@@ -580,7 +589,11 @@ fun SUIFlexLayout(
             } else {
                 val pw = max(0, r.w.roundToInt())
                 val ph = max(0, r.h.roundToInt())
-                measurables[i].measure(Constraints.fixed(pw, ph))
+                // Không đo cố định chiều dọc: con trả Constraints.fixed thì đổi nội dung (Accordion mở/đóng) vẫn ra cỡ cũ
+                // và Compose không đo lại cha. Chỉ ép khi bộ giải đã kéo giãn/co con so với chiều cao tự nhiên.
+                val maxH = if (constraints.hasBoundedHeight) constraints.maxHeight else Constraints.Infinity
+                val natH = measurables[i].measure(Constraints(pw, pw, 0, maxH)).height
+                measurables[i].measure(Constraints(pw, pw, if (ph > natH) ph else 0, if (ph < natH) ph else maxH))
             }
         }
 

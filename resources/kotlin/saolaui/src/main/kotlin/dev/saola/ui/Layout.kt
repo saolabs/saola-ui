@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -83,6 +87,8 @@ fun SUIStack(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    // modifier của chính khung tính theo cha (cha có thể không phải flex, vd. Carousel), trước khi đánh dấu cho con
+    val own = modifier.suiComponentLayout(layout)
     CompositionLocalProvider(LocalSUIInFlexLayout provides true) {
         SUIFlexLayout(
             axis = SUIAxis.VERTICAL,
@@ -90,7 +96,7 @@ fun SUIStack(
             paddingDp = SUIEdgeInsetsPx.parsePadding(padding),
             align = parseAlign(align, SUIAlign.STRETCH),
             justify = parseJustify(justify, SUIJustify.START),
-            modifier = modifier.suiComponentLayout(layout),
+            modifier = own,
             content = content,
         )
     }
@@ -107,6 +113,21 @@ fun SUIRow(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    // modifier của chính khung tính theo cha (cha có thể không phải flex, vd. Carousel), trước khi đánh dấu cho con
+    val own = modifier.suiComponentLayout(layout)
+    if (wrap) {
+        // ponytail: hàng xuống dòng chưa theo justify (luôn dồn đầu hàng)
+        val p = SUIEdgeInsetsPx.parsePadding(padding)
+        val gapDp = SUISpace.parsePx(gap).dp
+        dev.saola.kit.SaolaFlexRow(
+            modifier = own.padding(start = p.start.dp, top = p.top.dp, end = p.end.dp, bottom = p.bottom.dp),
+            gap = gapDp,
+            verticalAlignment = when (align) { "start" -> Alignment.Top; "end" -> Alignment.Bottom; else -> Alignment.CenterVertically },
+            wrap = true,
+            rowGap = gapDp,
+        ) { CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() } }
+        return
+    }
     CompositionLocalProvider(LocalSUIInFlexLayout provides true) {
         SUIFlexLayout(
             axis = SUIAxis.HORIZONTAL,
@@ -114,7 +135,7 @@ fun SUIRow(
             paddingDp = SUIEdgeInsetsPx.parsePadding(padding),
             align = parseAlign(align, SUIAlign.CENTER),
             justify = parseJustify(justify, SUIJustify.START),
-            modifier = modifier.suiComponentLayout(layout),
+            modifier = own,
             content = content,
         )
     }
@@ -181,7 +202,7 @@ fun SUIScrollView(
                 .heightIn(min = if (bottom && viewport != androidx.compose.ui.unit.Dp.Infinity) viewport else 0.dp)
                 .padding(start = pad.start.dp, top = pad.top.dp, end = pad.end.dp, bottom = pad.bottom.dp),
             verticalArrangement = Arrangement.spacedBy(SUISpace.parsePx(gap).dp, if (bottom) Alignment.Bottom else Alignment.Top),
-        ) { content() }
+        ) { CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() } }
     }
 }
 
@@ -235,5 +256,121 @@ fun SUIScaffold(
                     .background(colors.surfaceContainerLow),
             ) { sidebar() }
         }
+    }
+}
+
+/** Kệ ngang: cuộn ngang, `padding` là lề hai bên, `snap` bám mép từng phần tử. */
+@Composable
+fun SUICarousel(
+    gap: String = "md",
+    padding: String = "md",
+    snap: Boolean = true,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val pad = SUISpace.parsePx(padding).dp
+    // ponytail: cuộn tự do (snap chưa làm trên Compose), thêm SnapFlingBehavior nếu cần bám mép
+    androidx.compose.foundation.layout.Row(
+        modifier = modifier.suiComponentLayout(layout).fillMaxWidth()
+            .horizontalScroll(androidx.compose.foundation.rememberScrollState())
+            // chừa chỗ cho bóng của con (khớp web)
+            .padding(start = pad, end = pad, top = 4.dp, bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(SUISpace.parsePx(gap).dp),
+        verticalAlignment = Alignment.Top,
+    ) { CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() } }
+}
+
+/** Lưới tự chia cột: mỗi cột rộng ít nhất `minItemWidth`, phần dư chia đều (như `repeat(auto-fill, minmax(…, 1fr))`). */
+@Composable
+fun SUIGrid(
+    minItemWidth: Double = 140.0,
+    gap: String = "md",
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val gapDp = SUISpace.parsePx(gap).dp
+    androidx.compose.ui.layout.Layout(content = { CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() } }, modifier = modifier.suiComponentLayout(layout).fillMaxWidth()) { measurables, constraints ->
+        val g = gapDp.roundToPx()
+        val minW = minItemWidth.dp.roundToPx()
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else minW
+        val cols = maxOf(1, (width + g) / (minW + g))
+        val cell = (width - g * (cols - 1)) / cols
+        val placeables = measurables.map { it.measure(androidx.compose.ui.unit.Constraints(minWidth = cell, maxWidth = cell)) }
+        val rows = placeables.chunked(cols)
+        val heights = rows.map { r -> r.maxOf { it.height } }
+        val height = heights.sum() + g * maxOf(0, rows.size - 1)
+        layout(width, height) {
+            var y = 0
+            rows.forEachIndexed { ri, r ->
+                r.forEachIndexed { ci, p -> p.placeRelative(ci * (cell + g), y) }
+                y += heights[ri] + g
+            }
+        }
+    }
+}
+
+@Composable
+fun SUICard(
+    title: String = "",
+    subtitle: String = "",
+    variant: String = "elevated",
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit = {},
+) {
+    val colors = LocalSUITheme.current.colors
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+    val bg = when (variant) {
+        "filled" -> colors.surfaceContainerHighest
+        "outlined" -> colors.surface
+        else -> colors.surfaceContainerLow
+    }
+    var mod = modifier.suiComponentLayout(layout).fillMaxWidth()
+    if (variant == "elevated") mod = mod.shadow(1.dp, shape)
+    mod = mod.background(bg, shape)
+    if (variant == "outlined") mod = mod.border(1.dp, colors.outlineVariant, shape)
+    androidx.compose.foundation.layout.Column(mod.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (title.isNotEmpty()) {
+            androidx.compose.foundation.layout.Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                androidx.compose.material3.Text(title, style = suiTextStyle(18f, 24f, 600, colors.onSurface))
+                if (subtitle.isNotEmpty()) androidx.compose.material3.Text(subtitle, style = suiTextStyle(14f, 20f, 400, colors.onSurfaceVariant))
+            }
+        }
+        CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
+    }
+}
+
+@Composable
+fun SUIAccordion(
+    title: String,
+    open: Boolean = false,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onToggle: (Boolean) -> Unit = {},
+    content: @Composable () -> Unit,
+) {
+    val colors = LocalSUITheme.current.colors
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(open) }
+    androidx.compose.foundation.layout.Column(modifier.suiComponentLayout(layout).fillMaxWidth()) {
+        androidx.compose.foundation.layout.Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                .clickable { expanded = !expanded; onToggle(expanded) }
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            androidx.compose.material3.Text(title, style = suiTextStyle(16f, 24f, 500, colors.onSurface), modifier = Modifier.weight(1f))
+            androidx.compose.foundation.layout.Box(Modifier.rotate(if (expanded) 180f else 0f)) {
+                CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 20.0, color = "inherit") }
+            }
+        }
+        if (expanded) {
+            androidx.compose.foundation.layout.Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
+            }
+        }
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outlineVariant))
     }
 }

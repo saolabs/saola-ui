@@ -1,0 +1,45 @@
+{
+  "name": "Chip",
+  "path": "saolaui::actions::Chip",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "icon",
+      "optional": true
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "height": 32,
+    "shape": "shape.radius.sm",
+    "selected": "color.secondaryContainer",
+    "outline": "color.outlineVariant"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

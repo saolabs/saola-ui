@@ -1,0 +1,29 @@
+{
+  "name": "Rating",
+  "path": "saolaui::data::Rating",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "img",
+  "layoutProps": true,
+  "props": {
+    "value": {
+      "type": "string"
+    },
+    "count": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "text": "typography.roles.bodySmall + color.onSurfaceVariant"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "value + count"
+  }
+}

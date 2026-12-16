@@ -21,6 +21,8 @@
     "archive",
     "arrow-left",
     "arrow-right",
+    "bag",
+    "book",
     "bot",
     "check-circle",
     "check",
@@ -37,6 +39,7 @@
     "home",
     "image",
     "info",
+    "library",
     "logout",
     "menu",
     "message",
@@ -110,6 +113,52 @@
         "rust": {
           "file": "src/desktop/button.rs",
           "symbol": "saola_ui::desktop::button"
+        }
+      }
+    },
+    "actions::Chip": {
+      "name": "Chip",
+      "group": "actions",
+      "saoView": "saolaui.actions.chip",
+      "spec": "spec/components/actions/Chip.json",
+      "targets": {
+        "web": {
+          "sao": "sao/actions/chip.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "symbol": "SUIChip"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "symbol": "SUIChip"
+        },
+        "rust": {
+          "file": "src/desktop/chip.rs",
+          "symbol": "saola_ui::desktop::chip"
+        }
+      }
+    },
+    "actions::Fab": {
+      "name": "Fab",
+      "group": "actions",
+      "saoView": "saolaui.actions.fab",
+      "spec": "spec/components/actions/Fab.json",
+      "targets": {
+        "web": {
+          "sao": "sao/actions/fab.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Actions.swift",
+          "symbol": "SUIFab"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Actions.kt",
+          "symbol": "SUIFab"
+        },
+        "rust": {
+          "file": "src/desktop/fab.rs",
+          "symbol": "saola_ui::desktop::fab"
         }
       }
     },
@@ -205,6 +254,52 @@
         }
       }
     },
+    "data::Badge": {
+      "name": "Badge",
+      "group": "data",
+      "saoView": "saolaui.data.badge",
+      "spec": "spec/components/data/Badge.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/badge.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Data.swift",
+          "symbol": "SUIBadge"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "symbol": "SUIBadge"
+        },
+        "rust": {
+          "file": "src/desktop/badge.rs",
+          "symbol": "saola_ui::desktop::badge"
+        }
+      }
+    },
+    "data::Cover": {
+      "name": "Cover",
+      "group": "data",
+      "saoView": "saolaui.data.cover",
+      "spec": "spec/components/data/Cover.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/cover.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Data.swift",
+          "symbol": "SUICover"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "symbol": "SUICover"
+        },
+        "rust": {
+          "file": "src/desktop/cover.rs",
+          "symbol": "saola_ui::desktop::cover"
+        }
+      }
+    },
     "data::ListItem": {
       "name": "ListItem",
       "group": "data",
@@ -225,6 +320,121 @@
         "rust": {
           "file": "src/desktop/list_item.rs",
           "symbol": "saola_ui::desktop::list_item"
+        }
+      }
+    },
+    "data::Rating": {
+      "name": "Rating",
+      "group": "data",
+      "saoView": "saolaui.data.rating",
+      "spec": "spec/components/data/Rating.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/rating.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Data.swift",
+          "symbol": "SUIRating"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "symbol": "SUIRating"
+        },
+        "rust": {
+          "file": "src/desktop/rating.rs",
+          "symbol": "saola_ui::desktop::rating"
+        }
+      }
+    },
+    "data::SectionHeader": {
+      "name": "SectionHeader",
+      "group": "data",
+      "saoView": "saolaui.data.section-header",
+      "spec": "spec/components/data/SectionHeader.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/section-header.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Data.swift",
+          "symbol": "SUISectionHeader"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Data.kt",
+          "symbol": "SUISectionHeader"
+        },
+        "rust": {
+          "file": "src/desktop/section_header.rs",
+          "symbol": "saola_ui::desktop::section_header"
+        }
+      }
+    },
+    "feedback::ProgressBar": {
+      "name": "ProgressBar",
+      "group": "feedback",
+      "saoView": "saolaui.feedback.progress-bar",
+      "spec": "spec/components/feedback/ProgressBar.json",
+      "targets": {
+        "web": {
+          "sao": "sao/feedback/progress-bar.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Feedback.swift",
+          "symbol": "SUIProgressBar"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Feedback.kt",
+          "symbol": "SUIProgressBar"
+        },
+        "rust": {
+          "file": "src/desktop/progress_bar.rs",
+          "symbol": "saola_ui::desktop::progress_bar"
+        }
+      }
+    },
+    "feedback::Skeleton": {
+      "name": "Skeleton",
+      "group": "feedback",
+      "saoView": "saolaui.feedback.skeleton",
+      "spec": "spec/components/feedback/Skeleton.json",
+      "targets": {
+        "web": {
+          "sao": "sao/feedback/skeleton.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Feedback.swift",
+          "symbol": "SUISkeleton"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Feedback.kt",
+          "symbol": "SUISkeleton"
+        },
+        "rust": {
+          "file": "src/desktop/skeleton.rs",
+          "symbol": "saola_ui::desktop::skeleton"
+        }
+      }
+    },
+    "feedback::Spinner": {
+      "name": "Spinner",
+      "group": "feedback",
+      "saoView": "saolaui.feedback.spinner",
+      "spec": "spec/components/feedback/Spinner.json",
+      "targets": {
+        "web": {
+          "sao": "sao/feedback/spinner.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Feedback.swift",
+          "symbol": "SUISpinner"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Feedback.kt",
+          "symbol": "SUISpinner"
+        },
+        "rust": {
+          "file": "src/desktop/spinner.rs",
+          "symbol": "saola_ui::desktop::spinner"
         }
       }
     },
@@ -412,6 +622,213 @@
         }
       }
     },
+    "inputs::Checkbox": {
+      "name": "Checkbox",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.checkbox",
+      "spec": "spec/components/inputs/Checkbox.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/checkbox.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUICheckbox"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUICheckbox"
+        },
+        "rust": {
+          "file": "src/desktop/checkbox.rs",
+          "symbol": "saola_ui::desktop::checkbox"
+        }
+      }
+    },
+    "inputs::Radio": {
+      "name": "Radio",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.radio",
+      "spec": "spec/components/inputs/Radio.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/radio.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUIRadio"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUIRadio"
+        },
+        "rust": {
+          "file": "src/desktop/radio.rs",
+          "symbol": "saola_ui::desktop::radio"
+        }
+      }
+    },
+    "inputs::SearchField": {
+      "name": "SearchField",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.search-field",
+      "spec": "spec/components/inputs/SearchField.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/search-field.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUISearchField"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUISearchField"
+        },
+        "rust": {
+          "file": "src/desktop/search_field.rs",
+          "symbol": "saola_ui::desktop::search_field"
+        }
+      }
+    },
+    "inputs::Segment": {
+      "name": "Segment",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.segment",
+      "spec": "spec/components/inputs/Segment.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/segment.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUISegment"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUISegment"
+        },
+        "rust": {
+          "file": "src/desktop/segment.rs",
+          "symbol": "saola_ui::desktop::segment"
+        }
+      }
+    },
+    "inputs::SegmentItem": {
+      "name": "SegmentItem",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.segment-item",
+      "spec": "spec/components/inputs/SegmentItem.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/segment-item.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUISegmentItem"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUISegmentItem"
+        },
+        "rust": {
+          "file": "src/desktop/segment_item.rs",
+          "symbol": "saola_ui::desktop::segment_item"
+        }
+      }
+    },
+    "inputs::Slider": {
+      "name": "Slider",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.slider",
+      "spec": "spec/components/inputs/Slider.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/slider.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUISlider"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUISlider"
+        },
+        "rust": {
+          "file": "src/desktop/slider.rs",
+          "symbol": "saola_ui::desktop::slider"
+        }
+      }
+    },
+    "inputs::Switch": {
+      "name": "Switch",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.switch",
+      "spec": "spec/components/inputs/Switch.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/switch.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUISwitch"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUISwitch"
+        },
+        "rust": {
+          "file": "src/desktop/switch.rs",
+          "symbol": "saola_ui::desktop::switch"
+        }
+      }
+    },
+    "inputs::TextField": {
+      "name": "TextField",
+      "group": "inputs",
+      "saoView": "saolaui.inputs.text-field",
+      "spec": "spec/components/inputs/TextField.json",
+      "targets": {
+        "web": {
+          "sao": "sao/inputs/text-field.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Inputs.swift",
+          "symbol": "SUITextField"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Inputs.kt",
+          "symbol": "SUITextField"
+        },
+        "rust": {
+          "file": "src/desktop/text_field.rs",
+          "symbol": "saola_ui::desktop::text_field"
+        }
+      }
+    },
+    "layout::Accordion": {
+      "name": "Accordion",
+      "group": "layout",
+      "saoView": "saolaui.layout.accordion",
+      "spec": "spec/components/layout/Accordion.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/accordion.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "symbol": "SUIAccordion"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "symbol": "SUIAccordion"
+        },
+        "rust": {
+          "file": "src/desktop/accordion.rs",
+          "symbol": "saola_ui::desktop::accordion"
+        }
+      }
+    },
     "layout::Box": {
       "name": "Box",
       "group": "layout",
@@ -435,6 +852,52 @@
         }
       }
     },
+    "layout::Card": {
+      "name": "Card",
+      "group": "layout",
+      "saoView": "saolaui.layout.card",
+      "spec": "spec/components/layout/Card.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/card.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "symbol": "SUICard"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "symbol": "SUICard"
+        },
+        "rust": {
+          "file": "src/desktop/card.rs",
+          "symbol": "saola_ui::desktop::card"
+        }
+      }
+    },
+    "layout::Carousel": {
+      "name": "Carousel",
+      "group": "layout",
+      "saoView": "saolaui.layout.carousel",
+      "spec": "spec/components/layout/Carousel.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/carousel.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "symbol": "SUICarousel"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "symbol": "SUICarousel"
+        },
+        "rust": {
+          "file": "src/desktop/carousel.rs",
+          "symbol": "saola_ui::desktop::carousel"
+        }
+      }
+    },
     "layout::Divider": {
       "name": "Divider",
       "group": "layout",
@@ -455,6 +918,29 @@
         "rust": {
           "file": "src/desktop/divider.rs",
           "symbol": "saola_ui::desktop::divider"
+        }
+      }
+    },
+    "layout::Grid": {
+      "name": "Grid",
+      "group": "layout",
+      "saoView": "saolaui.layout.grid",
+      "spec": "spec/components/layout/Grid.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/grid.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Layout.swift",
+          "symbol": "SUIGrid"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Layout.kt",
+          "symbol": "SUIGrid"
+        },
+        "rust": {
+          "file": "src/desktop/grid.rs",
+          "symbol": "saola_ui::desktop::grid"
         }
       }
     },
@@ -573,6 +1059,52 @@
         }
       }
     },
+    "navigation::Breadcrumb": {
+      "name": "Breadcrumb",
+      "group": "navigation",
+      "saoView": "saolaui.navigation.breadcrumb",
+      "spec": "spec/components/navigation/Breadcrumb.json",
+      "targets": {
+        "web": {
+          "sao": "sao/navigation/breadcrumb.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "symbol": "SUIBreadcrumb"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "symbol": "SUIBreadcrumb"
+        },
+        "rust": {
+          "file": "src/desktop/breadcrumb.rs",
+          "symbol": "saola_ui::desktop::breadcrumb"
+        }
+      }
+    },
+    "navigation::Breadcrumbs": {
+      "name": "Breadcrumbs",
+      "group": "navigation",
+      "saoView": "saolaui.navigation.breadcrumbs",
+      "spec": "spec/components/navigation/Breadcrumbs.json",
+      "targets": {
+        "web": {
+          "sao": "sao/navigation/breadcrumbs.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Navigation.swift",
+          "symbol": "SUIBreadcrumbs"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Navigation.kt",
+          "symbol": "SUIBreadcrumbs"
+        },
+        "rust": {
+          "file": "src/desktop/breadcrumbs.rs",
+          "symbol": "saola_ui::desktop::breadcrumbs"
+        }
+      }
+    },
     "navigation::NavBar": {
       "name": "NavBar",
       "group": "navigation",
@@ -668,11 +1200,20 @@
   },
   "exports": {
     "Button": "actions::Button",
+    "Chip": "actions::Chip",
+    "Fab": "actions::Fab",
     "IconButton": "actions::IconButton",
     "Link": "actions::Link",
     "Composer": "chat::Composer",
     "Message": "chat::Message",
+    "Badge": "data::Badge",
+    "Cover": "data::Cover",
     "ListItem": "data::ListItem",
+    "Rating": "data::Rating",
+    "SectionHeader": "data::SectionHeader",
+    "ProgressBar": "feedback::ProgressBar",
+    "Skeleton": "feedback::Skeleton",
+    "Spinner": "feedback::Spinner",
     "Avatar": "foundation::Avatar",
     "Em": "foundation::Em",
     "Icon": "foundation::Icon",
@@ -681,13 +1222,27 @@
     "Surface": "foundation::Surface",
     "Text": "foundation::Text",
     "Theme": "foundation::Theme",
+    "Checkbox": "inputs::Checkbox",
+    "Radio": "inputs::Radio",
+    "SearchField": "inputs::SearchField",
+    "Segment": "inputs::Segment",
+    "SegmentItem": "inputs::SegmentItem",
+    "Slider": "inputs::Slider",
+    "Switch": "inputs::Switch",
+    "TextField": "inputs::TextField",
+    "Accordion": "layout::Accordion",
     "Box": "layout::Box",
+    "Card": "layout::Card",
+    "Carousel": "layout::Carousel",
     "Divider": "layout::Divider",
+    "Grid": "layout::Grid",
     "Row": "layout::Row",
     "Scaffold": "layout::Scaffold",
     "ScrollView": "layout::ScrollView",
     "Spacer": "layout::Spacer",
     "Stack": "layout::Stack",
+    "Breadcrumb": "navigation::Breadcrumb",
+    "Breadcrumbs": "navigation::Breadcrumbs",
     "NavBar": "navigation::NavBar",
     "NavItem": "navigation::NavItem",
     "NavRail": "navigation::NavRail",

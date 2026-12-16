@@ -1,0 +1,20 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    icon: string,
+    label: string = '',
+    size: string = 'md',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button type="button" class="sui-fab sui-fab--{{ size }} {{ suiClass }}" @class({ 'sui-fab--extended': label, 'sui-hidden': suiHidden }) :aria-label="label ? label : icon" :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        <Icon :name="icon" :size="24" />
+        @if(label)
+            <span>{{ label }}</span>
+        @endif
+    </button>
+</template>

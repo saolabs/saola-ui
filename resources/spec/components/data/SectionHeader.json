@@ -1,0 +1,39 @@
+{
+  "name": "SectionHeader",
+  "path": "saolaui::data::SectionHeader",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "heading",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string",
+      "optional": true
+    },
+    "chevron": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "title": "typography.roles.titleLarge, đậm",
+    "subtitle": "typography.roles.bodyMedium + color.onSurfaceVariant"
+  },
+  "a11y": {
+    "minTarget": 44,
+    "label": "prop.title"
+  }
+}

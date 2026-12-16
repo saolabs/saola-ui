@@ -26,6 +26,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -110,11 +112,27 @@ fun SUINavRail(
 /** Mục con chia đều bề ngang: NavItem đặt trong `weight(1f)` nhờ [LocalSUINavBarRow]. */
 @Composable
 fun SUINavBar(
+    variant: String = "standard",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     val colors = LocalSUITheme.current.colors
+    if (variant == "floating") {
+        // viên thuốc nổi trên nội dung (như web/iOS)
+        Box(modifier.suiComponentLayout(layout).fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
+            Row(
+                // NavItem Compose cao ~60dp (chỉ báo 32 + nhãn): viên thuốc 64dp, chỉ chừa lề ngang
+                Modifier.fillMaxWidth().height(64.dp)
+                    .shadow(8.dp, androidx.compose.foundation.shape.CircleShape)
+                    .background(colors.surfaceContainer, androidx.compose.foundation.shape.CircleShape)
+                    .padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) { content() }
+        }
+        return
+    }
     Box(modifier.suiComponentLayout(layout).fillMaxWidth().background(colors.surfaceContainer).windowInsetsPadding(WindowInsets.navigationBars)) {
         // ponytail: Arrangement.SpaceEvenly thay cho flex: 1 của web; dùng Layout riêng nếu cần ô bấm phủ kín bề ngang
         Row(Modifier.fillMaxWidth().height(64.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) { content() }
@@ -124,6 +142,7 @@ fun SUINavBar(
 @Composable
 fun SUITopAppBar(
     title: String = "",
+    size: String = "small",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
@@ -134,7 +153,7 @@ fun SUITopAppBar(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = modifier.suiComponentLayout(layout).fillMaxWidth().height(64.dp).background(colors.surface).padding(horizontal = 4.dp),
+        modifier = modifier.suiComponentLayout(layout).fillMaxWidth().heightIn(min = 64.dp).background(colors.surface).padding(start = 4.dp, end = 4.dp, top = if (size == "large") 8.dp else 0.dp),
     ) {
         // màn được đẩy lên trên màn khác: mũi tên quay lại như thanh trên của Material (nút back hệ thống vẫn chạy)
         val canGoBack = dev.saola.kit.SaolaRouter.path.isNotEmpty()
@@ -143,9 +162,43 @@ fun SUITopAppBar(
             leading?.invoke()
         }
         Row(Modifier.weight(1f).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (title.isNotEmpty()) Text(title, style = suiTextStyle(22f, 28f, 500, colors.onSurface), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (title.isNotEmpty()) Text(title, style = if (size == "large") suiTextStyle(32f, 40f, 700, colors.onSurface) else suiTextStyle(22f, 28f, 500, colors.onSurface), maxLines = 1, overflow = TextOverflow.Ellipsis)
             content()
         }
         if (trailing != null) Row(verticalAlignment = Alignment.CenterVertically) { trailing() }
+    }
+}
+
+@Composable
+fun SUIBreadcrumbs(
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    dev.saola.kit.SaolaFlexRow(
+        modifier = modifier.suiComponentLayout(layout).fillMaxWidth(),
+        gap = 4.dp,
+        verticalAlignment = Alignment.CenterVertically,
+        wrap = true,
+        rowGap = 4.dp,
+    ) { CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() } }
+}
+
+@Composable
+fun SUIBreadcrumb(
+    label: String,
+    current: Boolean = false,
+    layout: SUILayoutProps = SUILayoutProps.Default,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
+) {
+    val colors = LocalSUITheme.current.colors
+    Row(modifier.suiComponentLayout(layout), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            label,
+            style = suiTextStyle(14f, 20f, if (current) 600 else 400, if (current) colors.onSurface else colors.primary),
+            modifier = Modifier.clickable(enabled = !current, onClick = onClick).padding(vertical = 4.dp),
+        )
+        if (!current) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-right", size = 16.0, color = "inherit") }
     }
 }

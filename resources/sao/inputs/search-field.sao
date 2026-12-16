@@ -1,0 +1,41 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+<script setup lang="ts">
+    @props(
+        placeholder: string = 'Tìm kiếm',
+        disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+    )
+    @state(text: string = '')
+
+    function changed(v: string) {
+        setText(v);
+        emit('input', v);
+    }
+
+    function onKey(e: KeyboardEvent) {
+        if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            emit('submit', text.trim());
+        }
+    }
+</script>
+
+<template>
+    <label class="sui-search {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <Icon name="search" :size="20" />
+        <input
+            type="search"
+            class="sui-search__input"
+            :placeholder="placeholder"
+            :aria-label="placeholder"
+            :value="text"
+            @disabled(disabled)
+            @input(changed($event.target.value))
+            @keydown(onKey($event))
+        >
+    </label>
+</template>

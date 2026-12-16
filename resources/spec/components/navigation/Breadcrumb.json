@@ -1,0 +1,35 @@
+{
+  "name": "Breadcrumb",
+  "path": "saolaui::navigation::Breadcrumb",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "link",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "current": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "current": "color.onSurface đậm",
+    "link": "color.primary"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.label"
+  }
+}

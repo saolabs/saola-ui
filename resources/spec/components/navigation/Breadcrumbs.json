@@ -1,0 +1,27 @@
+{
+  "name": "Breadcrumbs",
+  "path": "saolaui::navigation::Breadcrumbs",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "navigation",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "separator": "chevron-right 16"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

@@ -1,0 +1,17 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    label: string,
+    current: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <span class="sui-breadcrumb {{ suiClass }}" @class({ 'sui-breadcrumb--current': current, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <button type="button" class="sui-breadcrumb__link" :aria-current="current ? 'page' : 'false'" @click(!current && $view.emit('click'))>{{ label }}</button>
+        <Icon name="chevron-right" :size="16" />
+    </span>
+</template>

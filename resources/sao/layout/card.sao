@@ -1,0 +1,24 @@
+@viewtype('component')
+@props(
+    title: string = '',
+    subtitle: string = '',
+    variant: string = 'elevated',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <section class="sui-card sui-card--{{ variant }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(title)
+            <header class="sui-card__head">
+                <h3 class="sui-card__title">{{ title }}</h3>
+                @if(subtitle)
+                    <p class="sui-card__subtitle">{{ subtitle }}</p>
+                @endif
+            </header>
+        @endif
+        @children
+    </section>
+</template>

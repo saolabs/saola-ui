@@ -1,0 +1,41 @@
+@viewtype('component')
+<script setup lang="ts">
+    @props(
+        value: string = '',
+        label: string = '',
+        placeholder: string = '',
+        type: string = 'text',
+        multiline: boolean = false,
+        rows: number = 3,
+        error: string = '',
+        disabled: boolean = false,
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+    )
+
+    function onKey(e: KeyboardEvent) {
+        if (!multiline && e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            emit('submit', (e.target as HTMLInputElement).value);
+        }
+    }
+</script>
+
+{{-- ponytail: value chỉ là giá trị đầu trên web (ô giữ chữ đang gõ); đổi value từ ngoài sau khi gõ chưa ghi đè ô. --}}
+<template>
+    <label class="sui-field {{ suiClass }}" @class({ 'sui-field--error': error, 'sui-field--disabled': disabled, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(label)
+            <span class="sui-field__label">{{ label }}</span>
+        @endif
+        @if(multiline)
+            <textarea class="sui-field__input" :rows="rows" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value))>{{ value }}</textarea>
+        @else
+            <input class="sui-field__input" :type="type" :value="value" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value)) @keydown(onKey($event))>
+        @endif
+        @if(error)
+            <span class="sui-field__error">{{ error }}</span>
+        @endif
+    </label>
+</template>

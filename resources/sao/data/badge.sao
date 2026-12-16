@@ -1,0 +1,13 @@
+@viewtype('component')
+@props(
+    label: string,
+    tone: string = 'primary',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <span class="sui-badge sui-badge--{{ tone }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">{{ label }}</span>
+</template>

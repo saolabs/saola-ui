@@ -1,0 +1,21 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    checked: boolean = false,
+    label: string = '',
+    disabled: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Vẽ theo prop checked (controlled): view giữ giá trị, nghe @change(giá_trị_mới). --}}
+<template>
+    <button type="button" role="checkbox" class="sui-toggle sui-toggle--checkbox {{ suiClass }}" @class({ 'sui-toggle--on': checked, 'sui-hidden': suiHidden }) :aria-checked="checked ? 'true' : 'false'" @disabled(disabled) :style="suiLayoutStyle + suiStyle" @click(!disabled && $view.emit('change', !checked))>
+        <span class="sui-checkbox">@if(checked)<Icon name="check" :size="14" :weight="3" />@endif</span>
+        @if(label)
+            <span class="sui-toggle__label">{{ label }}</span>
+        @endif
+    </button>
+</template>

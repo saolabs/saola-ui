@@ -1,0 +1,41 @@
+{
+  "name": "Carousel",
+  "path": "saolaui::layout::Carousel",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "gap": {
+      "type": "space",
+      "default": "md"
+    },
+    "padding": {
+      "type": "space",
+      "default": "md"
+    },
+    "snap": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "scrollbar": "ẩn",
+    "snap": "mép trái phần tử"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

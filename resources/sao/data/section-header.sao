@@ -1,0 +1,31 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+@props(
+    title: string,
+    subtitle: string = '',
+    chevron: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button
+        type="button"
+        class="sui-section-header {{ suiClass }}"
+        @class({ 'sui-section-header--link': chevron, 'sui-hidden': suiHidden })
+        :style="suiLayoutStyle + suiStyle"
+        @click($view.emit('click'))
+    >
+        <span class="sui-section-header__title">
+            <span class="sui-section-header__text">{{ title }}</span>
+            @if(chevron)
+                <Icon name="chevron-right" :size="20" />
+            @endif
+        </span>
+        @if(subtitle)
+            <span class="sui-section-header__subtitle">{{ subtitle }}</span>
+        @endif
+    </button>
+</template>

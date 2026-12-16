@@ -1,0 +1,12 @@
+@viewtype('component')
+@props(
+    size: number = 24,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <span role="progressbar" aria-label="Đang tải" class="sui-spinner {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + 'width: ' + size + 'px; height: ' + size + 'px;' + suiStyle"></span>
+</template>

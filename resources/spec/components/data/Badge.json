@@ -1,0 +1,35 @@
+{
+  "name": "Badge",
+  "path": "saolaui::data::Badge",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "status",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "primary",
+        "neutral",
+        "error"
+      ],
+      "default": "primary"
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "shape": "shape.radius.full",
+    "text": "typography.roles.labelSmall"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.label"
+  }
+}

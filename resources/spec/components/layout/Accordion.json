@@ -1,0 +1,41 @@
+{
+  "name": "Accordion",
+  "path": "saolaui::layout::Accordion",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "toggle": {
+      "payload": "boolean",
+      "when": "bấm tiêu đề; payload = trạng thái mở mới"
+    }
+  },
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "header": "typography.roles.titleMedium, cao 56",
+    "chevron": "xoay 180° khi mở"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.title"
+  }
+}

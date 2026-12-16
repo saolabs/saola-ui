@@ -1,6 +1,7 @@
 @viewtype('component')
 @props(
     title: string = '',
+    size: string = 'small',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -8,7 +9,7 @@
 )
 
 <template>
-    <header class="sui-top-bar {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+    <header class="sui-top-bar sui-top-bar--{{ size }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
         @if(@hasSlot('leading'))
             <div class="sui-top-bar__side">@slot('leading')</div>
         @endif

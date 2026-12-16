@@ -1,0 +1,30 @@
+@viewtype('component')
+@use saolaui::foundation::Icon
+<script setup lang="ts">
+    @props(
+        title: string,
+        open: boolean = false,
+        suiLayoutStyle: string = '',
+        suiHidden: boolean = false,
+        suiClass: string = '',
+        suiStyle: string = ''
+    )
+    @state(expanded: boolean = open)
+
+    function flip() {
+        setExpanded(!expanded);
+        emit('toggle', !expanded);
+    }
+</script>
+
+<template>
+    <div class="sui-accordion {{ suiClass }}" @class({ 'sui-accordion--open': expanded, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <button type="button" class="sui-accordion__head" :aria-expanded="expanded ? 'true' : 'false'" @click(flip())>
+            <span class="sui-accordion__title">{{ title }}</span>
+            <Icon name="chevron-down" :size="20" />
+        </button>
+        @if(expanded)
+            <div class="sui-accordion__body">@children</div>
+        @endif
+    </div>
+</template>

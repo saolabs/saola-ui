@@ -1,5 +1,6 @@
 @viewtype('component')
 @props(
+    variant: string = 'standard',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -7,5 +8,5 @@
 )
 
 <template>
-    <nav class="sui-nav-bar {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">@children</nav>
+    <nav class="sui-nav-bar sui-nav-bar--{{ variant }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">@children</nav>
 </template>

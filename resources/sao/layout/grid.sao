@@ -1,0 +1,18 @@
+@viewtype('component')
+@props(
+    minItemWidth: number = 140,
+    gap: string = 'md',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Lưới tự chia cột: mỗi cột rộng ít nhất minItemWidth, phần dư chia đều. --}}
+<template>
+    <div
+        class="sui-grid {{ suiClass }}"
+        @class({ 'sui-hidden': suiHidden })
+        :style="suiLayoutStyle + 'grid-template-columns: repeat(auto-fill, minmax(min(' + minItemWidth + 'px, 100%), 1fr)); gap: var(--sui-space-' + gap + ', ' + gap + 'px);' + suiStyle"
+    >@children</div>
+</template>

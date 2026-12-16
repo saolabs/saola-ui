@@ -17,7 +17,7 @@ public struct SUIText<Content: View>: View {
     public let color: String
     public let weight: String
     public let align: String
-    public let maxLines: Int
+    public let maxLines: Double
     public let ellipsis: Bool
     public let selectable: Bool
     public let tabularNums: Bool
@@ -32,7 +32,7 @@ public struct SUIText<Content: View>: View {
         color: String = "onSurface",
         weight: String = "",
         align: String = "start",
-        maxLines: Int = 0,
+        maxLines: Double = 0,
         ellipsis: Bool = false,
         selectable: Bool = false,
         tabularNums: Bool = false,
@@ -58,7 +58,7 @@ public struct SUIText<Content: View>: View {
         color: String = "onSurface",
         weight: String = "",
         align: String = "start",
-        maxLines: Int = 0,
+        maxLines: Double = 0,
         ellipsis: Bool = false,
         selectable: Bool = false,
         tabularNums: Bool = false,
@@ -83,7 +83,7 @@ public struct SUIText<Content: View>: View {
         color: String = "onSurface",
         weight: String = "",
         align: String = "start",
-        maxLines: Int = 0,
+        maxLines: Double = 0,
         ellipsis: Bool = false,
         selectable: Bool = false,
         tabularNums: Bool = false,
@@ -199,7 +199,7 @@ public struct SUIText<Content: View>: View {
         .multilineTextAlignment(resolvedAlign)
         .lineSpacing(lineExtra)
         .padding(.vertical, lineExtra / 2.0)
-        .lineLimit(maxLines > 0 ? maxLines : nil)
+        .lineLimit(maxLines > 0 ? Int(maxLines) : nil)
         .truncationMode(ellipsis ? .tail : .tail)
         .applyIfColor(fg)
         .applySelectable(selectable)
