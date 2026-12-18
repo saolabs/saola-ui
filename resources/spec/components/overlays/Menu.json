@@ -13,6 +13,17 @@
     "label": {
       "type": "string",
       "default": ""
+    },
+    "caret": {
+      "type": "boolean",
+      "default": false,
+      "note": "nút có nhãn chữ thêm mũi tên xuống: menu chọn một giá trị (ngôn ngữ, đơn vị) thay vì menu hành động"
+    },
+    "placement": {
+      "type": "enum",
+      "values": ["bottom", "top"],
+      "default": "bottom",
+      "note": "hướng mở danh sách menu (top khi đặt ở footer hoặc đáy màn hình)"
     }
   },
   "events": {},

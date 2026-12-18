@@ -1,9 +1,9 @@
-@viewtype('component')
 @props(
     seed: string = '#1f6feb',
     mode: string = 'system',
     density: string = 'comfortable',
     style: string = 'saola',
+    surface: string = 'tinted',
     fontScale: number = 1,
     press: string = 'ripple'
 )
@@ -15,6 +15,7 @@
         :data-density="density"
         :data-style="style"
         :data-press="press"
+        :data-surface="surface == 'neutral' ? 'neutral' : null"
         :data-seed="seed && seed != '#1f6feb' ? 'true' : null"
         :style="'--sui-font-scale: ' + fontScale + (seed && seed != '#1f6feb' ? '; --sui-seed: ' + seed : '')"
     >

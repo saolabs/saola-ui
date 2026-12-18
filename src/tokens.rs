@@ -196,6 +196,56 @@ pub fn color(mode: &str, role: &str) -> &'static str {
     }
 }
 
+pub fn neutral_color(mode: &str, role: &str) -> Option<&'static str> {
+    match (mode, role) {
+        ("light", "surface") => Some("#f9f9f9"),
+        ("light", "surfaceDim") => Some("#dadada"),
+        ("light", "surfaceBright") => Some("#f9f9f9"),
+        ("light", "surfaceContainerLowest") => Some("#ffffff"),
+        ("light", "surfaceContainerLow") => Some("#f3f3f3"),
+        ("light", "surfaceContainer") => Some("#eeeeee"),
+        ("light", "surfaceContainerHigh") => Some("#e8e8e8"),
+        ("light", "surfaceContainerHighest") => Some("#e2e2e2"),
+        ("light", "onSurface") => Some("#1b1b1b"),
+        ("light", "onSurfaceVariant") => Some("#474747"),
+        ("light", "outline") => Some("#777777"),
+        ("light", "outlineVariant") => Some("#c6c6c6"),
+        ("light", "inverseSurface") => Some("#303030"),
+        ("light", "inverseOnSurface") => Some("#f1f1f1"),
+        ("dark", "surface") => Some("#131313"),
+        ("dark", "surfaceDim") => Some("#131313"),
+        ("dark", "surfaceBright") => Some("#393939"),
+        ("dark", "surfaceContainerLowest") => Some("#0e0e0e"),
+        ("dark", "surfaceContainerLow") => Some("#1b1b1b"),
+        ("dark", "surfaceContainer") => Some("#1f1f1f"),
+        ("dark", "surfaceContainerHigh") => Some("#2a2a2a"),
+        ("dark", "surfaceContainerHighest") => Some("#353535"),
+        ("dark", "onSurface") => Some("#e2e2e2"),
+        ("dark", "onSurfaceVariant") => Some("#c6c6c6"),
+        ("dark", "outline") => Some("#919191"),
+        ("dark", "outlineVariant") => Some("#474747"),
+        ("dark", "inverseSurface") => Some("#e2e2e2"),
+        ("dark", "inverseOnSurface") => Some("#303030"),
+        ("contrast", "surfaceDim") => Some("#d7d7d7"),
+        ("contrast", "surfaceContainerLow") => Some("#f3f3f3"),
+        ("contrast", "surfaceContainer") => Some("#e8e8e8"),
+        ("contrast", "surfaceContainerHigh") => Some("#dddddd"),
+        ("contrast", "surfaceContainerHighest") => Some("#d1d1d1"),
+        ("contrast", "onSurfaceVariant") => Some("#262626"),
+        ("contrast", "outline") => Some("#474747"),
+        ("contrast", "outlineVariant") => Some("#5e5e5e"),
+        ("contrast", "inverseSurface") => Some("#1b1b1b"),
+        _ => None,
+    }
+}
+
+pub fn color_with_surface(mode: &str, surface: &str, role: &str) -> &'static str {
+    if surface == "neutral" && let Some(hex) = neutral_color(mode, role) {
+        return hex;
+    }
+    color(mode, role)
+}
+
 pub fn control_height(size: &str, compact: bool) -> f64 {
     let base = match size {
         "sm" => 32.0,

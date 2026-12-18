@@ -9,21 +9,29 @@ public struct SUINavItem: View {
     public let label: String
     public let active: Bool
     public let badge: String
+    public let to: String
+    public let params: SaolaValue
     public let layout: SUILayoutProps
     public let onClick: () -> Void
 
-    public init(icon: String, label: String, active: Bool = false, badge: String = "", layout: SUILayoutProps = .default, onClick: @escaping () -> Void = {}) {
+    public init(icon: String, label: String, active: Bool = false, badge: String = "", to: String = "", params: SaolaValue = .null, layout: SUILayoutProps = .default, onClick: @escaping () -> Void = {}) {
         self.icon = icon
         self.label = label
         self.active = active
         self.badge = badge
+        self.to = to
+        self.params = params
         self.layout = layout
         self.onClick = onClick
     }
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        Button(action: onClick) {
+        Button(action: {
+            onClick()
+            // mục điều hướng là tab: thay màn hiện tại, không chồng lịch sử (web: thẻ <a>)
+            if !to.isEmpty { SaolaRouter.replace(to, params) }
+        }) {
             VStack(spacing: 2) {
                 SUIIcon(name: icon, size: 24, color: "inherit")
                     .frame(width: 56, height: 24)

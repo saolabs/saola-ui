@@ -3,6 +3,7 @@ use super::{LayoutProps, Node, styled, text_node};
 #[derive(Clone, Debug, Default)]
 pub struct Props {
     pub title: String,
+    pub back_button: bool,
     pub layout: LayoutProps,
 }
 

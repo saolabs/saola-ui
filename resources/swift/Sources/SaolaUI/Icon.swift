@@ -282,11 +282,13 @@ public struct SUIIcon: View {
                 if filled {
                     context.fill(p, with: .foreground)
                 }
-                context.stroke(
-                    p,
-                    with: .foreground,
-                    style: StrokeStyle(lineWidth: weight * min(sx, sy), lineCap: .round, lineJoin: .round)
-                )
+                if weight > 0 {
+                    context.stroke(
+                        p,
+                        with: .foreground,
+                        style: StrokeStyle(lineWidth: weight * min(sx, sy), lineCap: .round, lineJoin: .round)
+                    )
+                }
             }
         }
         .frame(width: size, height: size)

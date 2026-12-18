@@ -2,6 +2,7 @@
 @props(
     title: string = '',
     size: string = 'small',
+    backButton: boolean = false,
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',

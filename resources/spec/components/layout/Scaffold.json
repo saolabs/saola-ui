@@ -13,12 +13,22 @@
     "sidebarWidth": {
       "type": "number",
       "default": 280
+    },
+    "skipLabel": {
+      "type": "string",
+      "optional": true,
+      "note": "web: link «bỏ qua tới nội dung» đầu trang, chỉ hiện khi focus bằng bàn phím; native không có khái niệm này (VoiceOver/TalkBack nhảy theo vùng) nên bỏ qua"
+    },
+    "drawerOnly": {
+      "type": "boolean",
+      "default": false,
+      "note": "sidebar chỉ là ngăn kéo của màn hẹp (mở bằng nút ☰ trên topBar); từ 900px ẩn hẳn, vì website đặt điều hướng đó trong header hoặc trong nội dung"
     }
   },
   "events": {
     "drawerClose": {
       "payload": null,
-      "when": "bấm lớp phủ khi ngăn kéo đang mở (màn hẹp)"
+      "when": "bấm lớp phủ, bấm một link trong ngăn kéo hoặc chuyển route khi ngăn kéo đang mở (màn hẹp)"
     }
   },
   "slots": {
@@ -31,6 +41,12 @@
       "content": "block",
       "required": false,
       "many": true
+    },
+    "header": {
+      "content": "block",
+      "required": false,
+      "many": true,
+      "note": "từ 900px: thanh đầu trang kiểu website (logo, link, ngôn ngữ) phía trên nội dung; hẹp hơn thì ẩn, topBar + bottomBar thay"
     },
     "topBar": {
       "content": "block",

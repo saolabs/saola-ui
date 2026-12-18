@@ -21,26 +21,35 @@ public struct SUIToast: View {
         self.onAction = onAction
     }
 
+    private static var glassSheet: Bool {
+        #if os(iOS)
+        if #available(iOS 26, *) { return true }
+        #endif
+        return false
+    }
+
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         Group {
             // sheet thấp, nền trong suốt, vẫn chạm được nội dung phía sau: thanh báo nổi ở đáy màn
             SUIAnchor().sheet(isPresented: presented(open, onClose)) {
+                // iOS 26 vẽ sheet thấp thành viên kính: viên kính là thân thanh báo (chữ màu thường), không thêm khối tối lồng bên trong
+                let glass = Self.glassSheet
                 HStack(spacing: 8) {
-                    Text(message).font(SUIFont.font(size: 14, weight: 400, scale: theme.fontScale)).foregroundStyle(colors.inverseOnSurface)
+                    Text(message).font(SUIFont.font(size: 14, weight: 400, scale: theme.fontScale)).foregroundStyle(glass ? colors.onSurface : colors.inverseOnSurface)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
                     if !action.isEmpty {
                         Button(action: onAction) {
-                            Text(action).font(SUIFont.font(size: 14, weight: 500, scale: theme.fontScale)).foregroundStyle(colors.inversePrimary)
+                            Text(action).font(SUIFont.font(size: 14, weight: 500, scale: theme.fontScale)).foregroundStyle(glass ? colors.primary : colors.inversePrimary)
                                 .padding(.horizontal, 12).frame(minHeight: 40)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 4)
+                .padding(.leading, glass ? 28 : 16).padding(.trailing, glass ? 20 : 8).padding(.vertical, 4)
                 .frame(minHeight: 48)
-                .background(colors.inverseSurface, in: RoundedRectangle(cornerRadius: 4))
-                .padding(.horizontal, 16)
+                .background(glass ? Color.clear : colors.inverseSurface, in: RoundedRectangle(cornerRadius: 4))
+                .padding(.horizontal, glass ? 0 : 16)
                 .suiLayout(layout)
                 .accessibilityAddTraits(.updatesFrequently)
                 .presentationDetents([.height(72)])

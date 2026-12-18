@@ -1,21 +1,27 @@
-@viewtype('component')
 @use saolaui::foundation::Icon
 @props(
     label: string,
     icon: string = '',
     destructive: boolean = false,
     disabled: boolean = false,
+    href: string = '',
+    selected: boolean = false,
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
     suiStyle: string = ''
 )
 
+{{-- `href`: link tải lại cả trang (đổi ngôn ngữ đổi cả bộ chữ), nên data-nav="false" --}}
 <template>
-    <button type="button" role="menuitem" class="sui-menu__item {{ suiClass }}" @class({ 'sui-menu__item--danger': destructive, 'sui-hidden': suiHidden }) @disabled(disabled) :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
-        @if(icon)
-            <Icon :name="icon" :size="20" />
-        @endif
-        <span>{{ label }}</span>
+    <a #if="href" role="menuitem" class="sui-menu__item {{ suiClass }}" @class({ 'sui-menu__item--selected': selected, 'sui-hidden': suiHidden }) data-nav="false" href="{{ href }}" :aria-current="selected ? 'true' : null" :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        <Icon #if="icon" :name="icon" :size="20" />
+        <span class="sui-menu__label">{{ label }}</span>
+        <Icon #if="selected" name="check" :size="20" />
+    </a>
+    <button #else type="button" role="menuitem" class="sui-menu__item {{ suiClass }}" @class({ 'sui-menu__item--danger': destructive, 'sui-menu__item--selected': selected, 'sui-hidden': suiHidden }) @disabled(disabled) :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        <Icon #if="icon" :name="icon" :size="20" />
+        <span class="sui-menu__label">{{ label }}</span>
+        <Icon #if="selected" name="check" :size="20" />
     </button>
 </template>

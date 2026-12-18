@@ -61,7 +61,8 @@ public struct SUIScrollView<Content: View>: View {
                     }
                 }
                 .padding(padding)
-                .frame(maxWidth: .infinity, minHeight: anchor == "bottom" ? geo.size.height : nil, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
+                .frame(width: geo.size.width, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
+                .frame(minHeight: anchor == "bottom" ? geo.size.height : nil, alignment: anchor == "bottom" ? .bottomLeading : .topLeading)
                 .background { if onRefresh != nil { SUIOuterScrollFreeze(touching: touching, frozen: pullFromTop == true) } }
             }
             .coordinateSpace(.named("suiScroll"))

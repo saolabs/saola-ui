@@ -50,6 +50,14 @@ public struct SUICover: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
-        .suiLayout(layout)
+        // như `width: 100%` của web: bìa chiếm bề ngang được cấp (cả trong Row), không co về cỡ lý tưởng 10pt của Rectangle
+        .suiLayout(widthFill(layout))
+    }
+
+    private func widthFill(_ l: SUILayoutProps) -> SUILayoutProps {
+        guard l.width == nil, !l.fill else { return l }
+        var l = l
+        l.width = .fill
+        return l
     }
 }

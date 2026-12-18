@@ -1,17 +1,19 @@
 import SwiftUI
 import SaolaNative
 
-/// Rộng từ 900pt: rail + sidebar cố định, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar là ngăn kéo (khớp CSS `.sui-scaffold`).
-public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: View, Content: View>: View {
+/// Rộng từ 900pt: rail + sidebar cố định, header (thanh đầu trang kiểu website) trên nội dung, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar là ngăn kéo (khớp CSS `.sui-scaffold`).
+public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View, BottomBar: View, Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
 
     public let drawerOpen: Bool
     public let sidebarWidth: CGFloat
+    public let drawerOnly: Bool
     public let layout: SUILayoutProps
     public let onDrawerClose: () -> Void
     private let rail: () -> Rail
     private let sidebar: () -> Sidebar
+    private let header: () -> Header
     private let topBar: () -> TopBar
     private let bottomBar: () -> BottomBar
     private let content: () -> Content
@@ -19,20 +21,25 @@ public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: Vi
     public init(
         drawerOpen: Bool = false,
         sidebarWidth: Double = 280,
+        skipLabel: String = "", // chỉ web (link bỏ qua tới nội dung); VoiceOver nhảy theo vùng
+        drawerOnly: Bool = false,
         layout: SUILayoutProps = .default,
         onDrawerClose: @escaping () -> Void = {},
         @ViewBuilder rail: @escaping () -> Rail = { EmptyView() },
         @ViewBuilder sidebar: @escaping () -> Sidebar = { EmptyView() },
+        @ViewBuilder header: @escaping () -> Header = { EmptyView() },
         @ViewBuilder topBar: @escaping () -> TopBar = { EmptyView() },
         @ViewBuilder bottomBar: @escaping () -> BottomBar = { EmptyView() },
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.drawerOpen = drawerOpen
         self.sidebarWidth = sidebarWidth
+        self.drawerOnly = drawerOnly
         self.layout = layout
         self.onDrawerClose = onDrawerClose
         self.rail = rail
         self.sidebar = sidebar
+        self.header = header
         self.topBar = topBar
         self.bottomBar = bottomBar
         self.content = content
@@ -48,7 +55,7 @@ public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: Vi
                 HStack(spacing: 0) {
                     if wide {
                         rail()
-                        if hasSidebar {
+                        if hasSidebar && !drawerOnly {
                             sidebar()
                                 .frame(width: sidebarWidth)
                                 .frame(maxHeight: .infinity, alignment: .top)
@@ -57,7 +64,7 @@ public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: Vi
                         }
                     }
                     VStack(spacing: 0) {
-                        if !wide { topBar() }
+                        if wide { header() } else { topBar() }
                         // một khối dọc: ScrollView giãn, Composer giữ cỡ (frame trên cả nhóm sẽ chia đều chiều cao cho từng con)
                         VStack(spacing: 0) { content() }.frame(maxWidth: .infinity, maxHeight: .infinity)
                         if !wide { bottomBar() }
@@ -69,16 +76,22 @@ public struct SUIScaffold<Rail: View, Sidebar: View, TopBar: View, BottomBar: Vi
                         .ignoresSafeArea()
                         .allowsHitTesting(drawerOpen)
                         .onTapGesture { onDrawerClose() }
+                    // nền phủ cả chiều cao màn hình (dưới tai thỏ, thanh home) như ngăn kéo của hệ thống; nội dung vẫn trong vùng an toàn
                     sidebar()
                         .frame(width: drawerW)
                         .frame(maxHeight: .infinity, alignment: .top)
-                        .background(colors.surfaceContainerLow.ignoresSafeArea())
-                        .clipShape(UnevenRoundedRectangle(bottomTrailingRadius: 16, topTrailingRadius: 16))
-                        .shadow(color: colors.shadow.opacity(drawerOpen ? 0.2 : 0), radius: 8)
+                        .background {
+                            Rectangle()
+                                .fill(colors.surfaceContainerLow)
+                                .shadow(color: colors.shadow.opacity(drawerOpen ? 0.2 : 0), radius: 8)
+                                .ignoresSafeArea()
+                        }
                         .offset(x: drawerOpen ? 0 : -(drawerW + 24))
                 }
             }
             .animation(.easeOut(duration: 0.3), value: drawerOpen)
+            // bấm một mục trong ngăn kéo chuyển route: đóng ngăn kéo như web đóng khi bấm link
+            .onReceive(SaolaRouter.shared.$currentRoute.dropFirst()) { _ in if drawerOpen { onDrawerClose() } }
         }
         // cả màn hình (100dvh của web): compiler cho vỏ trang `scrollable: false`, nên giãn hết chỗ và co lại khi bàn phím mở
         .frame(maxWidth: .infinity, maxHeight: .infinity)

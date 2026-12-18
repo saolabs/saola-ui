@@ -79,10 +79,17 @@ public struct SUIButton<Label: View>: View {
         }
     }
 
+    private var rigidLayout: SUILayoutProps {
+        var props = layout
+        props.shrink = 0
+        return props
+    }
+
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         let style = palette(colors)
-        let shape = RoundedRectangle(cornerRadius: SUIShape.radius("md") * theme.radiusScale, style: .continuous)
+        // spec `shape.radius.full` như web: viên thuốc ở mọi cỡ và mọi style
+        let shape = Capsule(style: .continuous)
         let sh = SUIElevation.layers(style.shadowLevel)
         let isBlocked = disabled || loading
 
@@ -132,6 +139,7 @@ public struct SUIButton<Label: View>: View {
         .buttonStyle(.plain)
         .disabled(isBlocked)
         .opacity(isBlocked ? 0.52 : 1.0)
-        .suiLayout(layout)
+        // Như `.sui-btn` trên web: `flex-shrink: 0`, chữ không xuống dòng và không bị cắt trong hàng
+        .suiLayout(rigidLayout)
     }
 }

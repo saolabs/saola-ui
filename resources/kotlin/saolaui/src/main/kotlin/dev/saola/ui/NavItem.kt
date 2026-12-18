@@ -1,5 +1,7 @@
 package dev.saola.ui
 import androidx.compose.foundation.background
+import dev.saola.saolanative.SaolaRouter
+import dev.saola.saolanative.SaolaValue
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +44,8 @@ fun SUINavItem(
     label: String,
     active: Boolean = false,
     badge: String = "",
+    to: String = "",
+    params: SaolaValue = SaolaValue.Null,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
@@ -54,10 +58,14 @@ fun SUINavItem(
             .suiComponentLayout(layout)
             .defaultMinSize(minWidth = 56.dp)
             // nền active và hiệu ứng chạm phủ cả icon lẫn chữ
-            .clip(CircleShape)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
             .background(if (active) colors.secondaryContainer else Color.Transparent)
-            .clickable(role = Role.Tab, onClick = onClick)
-            .padding(vertical = 4.dp, horizontal = 4.dp),
+            .clickable(role = Role.Tab) {
+                onClick()
+                // mục điều hướng là tab: thay màn hiện tại, không chồng lịch sử (web: thẻ <a>)
+                if (to.isNotEmpty()) SaolaRouter.replace(to, params)
+            }
+            .padding(vertical = 6.dp, horizontal = 8.dp),
     ) {
         Box(
             contentAlignment = Alignment.Center,

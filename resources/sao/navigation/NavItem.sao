@@ -1,18 +1,36 @@
-@viewtype('component')
 @use saolaui::foundation::Icon
 @props(
     icon: string,
     label: string,
     active: boolean = false,
     badge: string = '',
+    to: string = '',
+    params: any = {},
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
     suiStyle: string = ''
 )
 
+{{-- Có `to`: thẻ <a> thật để máy tìm kiếm đi theo và mở được tab mới; router của client vẫn chuyển trang kiểu SPA --}}
 <template>
+    <a
+        #if="to"
+        class="sui-nav-item {{ suiClass }}"
+        @class({ 'sui-nav-item--active': active, 'sui-hidden': suiHidden })
+        href="{{ href(to, params) }}"
+        :aria-current="active ? 'page' : null"
+        :style="suiLayoutStyle + suiStyle"
+        @click($view.emit('click'))
+    >
+        <span class="sui-nav-item__indicator">
+            <Icon :name="icon" :size="24" />
+            <span #if="badge" class="sui-nav-item__badge">{{ badge }}</span>
+        </span>
+        <span class="sui-nav-item__label">{{ label }}</span>
+    </a>
     <button
+        #else
         type="button"
         class="sui-nav-item {{ suiClass }}"
         @class({ 'sui-nav-item--active': active, 'sui-hidden': suiHidden })
@@ -22,9 +40,7 @@
     >
         <span class="sui-nav-item__indicator">
             <Icon :name="icon" :size="24" />
-            @if(badge)
-                <span class="sui-nav-item__badge">{{ badge }}</span>
-            @endif
+            <span #if="badge" class="sui-nav-item__badge">{{ badge }}</span>
         </span>
         <span class="sui-nav-item__label">{{ label }}</span>
     </button>

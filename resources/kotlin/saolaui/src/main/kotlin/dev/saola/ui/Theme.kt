@@ -25,6 +25,8 @@ data class SUIThemeState(
     val colors: SUIColorScheme = SUIColorScheme.light,
     /** Seed của bảng màu (`null` = bảng sinh sẵn); Theme lồng không đặt `seed` thì kế thừa. */
     val seed: String? = null,
+    /** `neutral`: vai trung tính không ám màu seed (nền trắng/xám); Theme lồng không đặt thì kế thừa. */
+    val surface: String = "tinted",
 ) {
     val densityDeltaDp: Float get() = if (density == SUIDensity.COMPACT) -4f else 0f
 
@@ -99,6 +101,7 @@ fun SUITheme(
     radiusScale: Double? = null,
     motion: String? = null,
     press: String? = null,
+    surface: String? = null,
     content: @Composable () -> Unit,
 ) {
     val parent = LocalSUITheme.current
@@ -117,10 +120,12 @@ fun SUITheme(
         isDark -> 1
         else -> 0
     }
-    val colors = nextSeed
+    val nextSurface = surface ?: parent.surface
+    val tinted = nextSeed
         ?.takeIf { !it.equals(SUI_DEFAULT_SEED, ignoreCase = true) }
         ?.let { remember(it, modeIndex) { SUIColorScheme.seeded(it, modeIndex) } }
         ?: base
+    val colors = if (nextSurface == "neutral") remember(tinted, modeIndex) { tinted.neutralized(modeIndex) } else tinted
     val next = SUIThemeState(
         mode = nextMode,
         density = parseDensity(density) ?: parent.density,
@@ -132,6 +137,7 @@ fun SUITheme(
         dark = isDark,
         colors = colors,
         seed = nextSeed,
+        surface = nextSurface,
     )
     val material = remember(colors, isDark) { colors.toMaterial(isDark) }
     // thành phần Material3 dùng thẳng (bộ chọn ngày/giờ, DropdownMenu, AlertDialog) theo màu theme

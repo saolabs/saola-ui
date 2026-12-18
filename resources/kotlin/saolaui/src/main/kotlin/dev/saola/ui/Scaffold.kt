@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -29,35 +28,43 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.layout
+import androidx.compose.foundation.layout.safeDrawing
 
 /** Rộng từ 900dp: rail + sidebar cố định, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar là ngăn kéo (khớp CSS `.sui-scaffold`). */
 @Composable
 fun SUIScaffold(
     drawerOpen: Boolean = false,
     sidebarWidth: Double = 280.0,
+    @Suppress("UNUSED_PARAMETER") skipLabel: String = "", // chỉ web (link bỏ qua tới nội dung); TalkBack nhảy theo vùng
+    drawerOnly: Boolean = false,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onDrawerClose: () -> Unit = {},
     rail: (@Composable () -> Unit)? = null,
     sidebar: (@Composable () -> Unit)? = null,
+    header: (@Composable () -> Unit)? = null,
     topBar: (@Composable () -> Unit)? = null,
     bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val colors = LocalSUITheme.current.colors
+    // bấm một mục trong ngăn kéo chuyển route: đóng ngăn kéo như web đóng khi bấm link
+    val route = dev.saola.saolanative.SaolaRouter.currentRoute
+    androidx.compose.runtime.LaunchedEffect(route) { if (drawerOpen) onDrawerClose() }
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.suiComponentLayout(layout).fillMaxSize().background(colors.surface)) {
         val wide = maxWidth >= 900.dp
         val drawerW = minOf(sidebarWidth.dp, maxWidth * 0.85f)
         androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
             if (wide) {
                 rail?.invoke()
-                if (sidebar != null) {
+                if (sidebar != null && !drawerOnly) {
                     androidx.compose.foundation.layout.Column(Modifier.width(sidebarWidth.dp).fillMaxHeight().background(colors.surfaceContainerLow)) { sidebar() }
                     Box(Modifier.width(1.dp).fillMaxHeight().background(colors.outlineVariant))
                 }
             }
             androidx.compose.foundation.layout.Column(Modifier.weight(1f).fillMaxHeight()) {
-                if (!wide) topBar?.invoke()
+                if (wide) header?.invoke() else topBar?.invoke()
                 // flex dọc như web: con có `fill` (ScrollView) giãn, Composer giữ cỡ
                 CompositionLocalProvider(LocalSUIInFlexLayout provides true) {
                     SUIFlexLayout(axis = SUIAxis.VERTICAL, align = SUIAlign.STRETCH, modifier = Modifier.weight(1f).fillMaxWidth(), content = content)
@@ -66,19 +73,33 @@ fun SUIScaffold(
             }
         }
         if (!wide && sidebar != null) {
+            // ngăn kéo + lớp phủ tràn qua thanh trạng thái và thanh cử chỉ như ngăn kéo của hệ thống; nội dung vẫn trong vùng an toàn
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val insetTop = with(density) { androidx.compose.foundation.layout.WindowInsets.safeDrawing.getTop(this).toDp() }
+            val insetBottom = with(density) { androidx.compose.foundation.layout.WindowInsets.safeDrawing.getBottom(this).toDp() }
             val scrimAlpha by androidx.compose.animation.core.animateFloatAsState(if (drawerOpen) 0.32f else 0f, label = "scrim")
             val offset by androidx.compose.animation.core.animateDpAsState(if (drawerOpen) 0.dp else -(drawerW + 24.dp), label = "drawer")
             if (drawerOpen || scrimAlpha > 0f) {
                 Box(
-                    Modifier.fillMaxSize().background(colors.scrim.copy(alpha = scrimAlpha))
+                    Modifier.bleedVertical(insetTop, insetBottom).fillMaxWidth().background(colors.scrim.copy(alpha = scrimAlpha))
                         .clickable(interactionSource = null, indication = null, enabled = drawerOpen, onClick = onDrawerClose),
                 )
             }
             androidx.compose.foundation.layout.Column(
-                Modifier.offset(x = offset).width(drawerW).fillMaxHeight()
-                    .clip(RoundedCornerShape(topEnd = 16.dp, bottomEnd = 16.dp))
-                    .background(colors.surfaceContainerLow),
+                Modifier.offset(x = offset).width(drawerW).bleedVertical(insetTop, insetBottom)
+                    .background(colors.surfaceContainerLow)
+                    .padding(top = insetTop, bottom = insetBottom),
             ) { sidebar() }
         }
     }
 }
+
+/** Cao bằng chỗ của cha cộng `top` + `bottom`, đặt lùi lên `top`: vẽ tràn qua phần đệm vùng an toàn của màn hình. */
+private fun Modifier.bleedVertical(top: androidx.compose.ui.unit.Dp, bottom: androidx.compose.ui.unit.Dp): Modifier = this.then(
+    androidx.compose.ui.Modifier.layout { measurable, constraints ->
+        val t = top.roundToPx()
+        val h = constraints.maxHeight + t + bottom.roundToPx()
+        val placeable = measurable.measure(constraints.copy(minHeight = h, maxHeight = h))
+        layout(placeable.width, constraints.maxHeight) { placeable.place(0, -t) }
+    },
+)

@@ -210,6 +210,15 @@ fn seed_role(cell: Cell) -> Option<SeedRole> {
 fn seed_scheme_css(m: usize, indent: &str) -> String {
     let mut out = String::new();
     for (name, cells) in COLOR_ROLES {
+        if m == 0 && *name == "primary" {
+            // Preserve vivid brand lightness/chroma on white (clamp prevents pale yellows or murky browns on #f04e00).
+            out.push_str(&format!("{indent}--sui-color-primary: oklch(from var(--sui-seed) clamp(0.45, l, 0.64) clamp(0.12, c, 0.25) h);\n"));
+            continue;
+        }
+        if m == 0 && matches!(*name, "primaryContainer" | "secondaryContainer") {
+            out.push_str(&format!("{indent}--sui-color-{}: oklch(from var(--sui-seed) 0.955 0.008 h);\n", kebab(name)));
+            continue;
+        }
         let Some(s) = seed_role(cells[m]) else { continue };
         let chroma = match s.seed_chroma {
             Some((lo, hi)) => format!("min(clamp({lo}, c, {hi}), {})", s.c),
@@ -217,6 +226,43 @@ fn seed_scheme_css(m: usize, indent: &str) -> String {
         };
         let hue = if s.hue_shift != 0.0 { format!("calc(h + {})", s.hue_shift) } else { "h".into() };
         out.push_str(&format!("{indent}--sui-color-{}: oklch(from var(--sui-seed) {} {chroma} {hue});\n", kebab(name), s.l));
+    }
+    out
+}
+
+/// Độ sáng của vai trung tính (bảng N/NV) ở chế độ `m`: `<Theme surface="neutral">` vẽ chúng không sắc độ (trắng/xám),
+/// màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
+fn neutral_role(cell: Cell) -> Option<f64> {
+    match cell {
+        Tone(N | Nv, _) => seed_role(cell).map(|s| s.l),
+        _ => None,
+    }
+}
+
+fn neutral_scheme_css(m: usize, indent: &str) -> String {
+    let mut out = String::new();
+    for (name, cells) in COLOR_ROLES {
+        if let Some(l) = neutral_role(cells[m]) {
+            out.push_str(&format!("{indent}--sui-color-{}: oklch({l} 0 0);\n", kebab(name)));
+        }
+    }
+    out
+}
+
+/// `neutralized(mode:)`: bản sao của bảng màu với vai trung tính không sắc độ, cùng công thức với CSS `[data-surface="neutral"]`.
+fn neutral_scheme_native(kotlin: bool) -> String {
+    let mut out = String::new();
+    for (m, _) in MODES.iter().enumerate() {
+        out.push_str(&if kotlin { format!("        {m} -> SUIColorScheme(\n") } else { format!("        case {m}:\n            return SUIColorScheme(\n") });
+        for (i, (name, cells)) in COLOR_ROLES.iter().enumerate() {
+            let comma = if i + 1 < COLOR_ROLES.len() { "," } else { "" };
+            let v = match neutral_role(cells[m]) {
+                Some(l) => format!("SUIOklch.color({l:?}, 0.0, 0.0)"),
+                None => if kotlin { name.to_string() } else { format!("self.{name}") },
+            };
+            out.push_str(&format!("            {name}{}{v}{comma}\n", if kotlin { " = " } else { ": " }));
+        }
+        out.push_str("        )\n");
     }
     out
 }
@@ -328,15 +374,25 @@ fn seed_scheme_native(kotlin: bool) -> String {
         out.push_str(&if kotlin { format!("            {m} -> SUIColorScheme(\n") } else { format!("        case {m}:\n            return SUIColorScheme(\n") });
         for (i, (name, cells)) in COLOR_ROLES.iter().enumerate() {
             let comma = if i + 1 < COLOR_ROLES.len() { "," } else { "" };
-            let v = match seed_role(cells[m]) {
-                Some(s) => {
-                    let c = match s.seed_chroma {
-                        Some((lo, hi)) => if kotlin { format!("minOf(seedC.coerceIn({lo:?}, {hi:?}), {:?})", s.c) } else { format!("min(max(seedC, {lo:?}), {hi:?}, {:?})", s.c) },
-                        None => format!("{:?}", s.c),
-                    };
-                    format!("o({:?}, {c}, {:?})", s.l, s.hue_shift)
+            let v = if m == 0 && *name == "primary" {
+                if kotlin {
+                    "o(s.l.coerceIn(0.45, 0.64), seedC.coerceIn(0.12, 0.25), 0.0)".to_string()
+                } else {
+                    "o(min(max(s.l, 0.45), 0.64), min(max(seedC, 0.12), 0.25), 0.0)".to_string()
                 }
-                None => format!("{base}.{name}"),
+            } else if m == 0 && matches!(*name, "primaryContainer" | "secondaryContainer") {
+                "o(0.955, 0.008, 0.0)".to_string()
+            } else {
+                match seed_role(cells[m]) {
+                    Some(s) => {
+                        let c = match s.seed_chroma {
+                            Some((lo, hi)) => if kotlin { format!("minOf(seedC.coerceIn({lo:?}, {hi:?}), {:?})", s.c) } else { format!("min(max(seedC, {lo:?}), {hi:?}, {:?})", s.c) },
+                            None => format!("{:?}", s.c),
+                        };
+                        format!("o({:?}, {c}, {:?})", s.l, s.hue_shift)
+                    }
+                    None => format!("{base}.{name}"),
+                }
             };
             out.push_str(&format!("{ind}{name}{eq}{v}{comma}\n"));
         }
@@ -487,6 +543,16 @@ fn gen_tokens_css(tokens: &BTreeMap<String, Value>) -> String {
     out.push_str("}\n\n.sui-theme[data-seed][data-mode=\"contrast\"] {\n");
     out.push_str(&seed_scheme_css(2, "  "));
     out.push_str("}\n");
+    // `<Theme surface="neutral">`: nền và chữ trung tính (không ám màu seed); đặt sau cùng để thắng cả hai bảng trên
+    out.push_str("\n.sui-theme[data-surface=\"neutral\"][data-mode=\"light\"], .sui-theme[data-surface=\"neutral\"][data-mode=\"system\"] {\n");
+    out.push_str(&neutral_scheme_css(0, "  "));
+    out.push_str("}\n\n@media (prefers-color-scheme: dark) {\n  .sui-theme[data-surface=\"neutral\"][data-mode=\"system\"] {\n");
+    out.push_str(&neutral_scheme_css(1, "    "));
+    out.push_str("  }\n}\n\n.sui-theme[data-surface=\"neutral\"][data-mode=\"dark\"] {\n");
+    out.push_str(&neutral_scheme_css(1, "  "));
+    out.push_str("}\n\n.sui-theme[data-surface=\"neutral\"][data-mode=\"contrast\"] {\n");
+    out.push_str(&neutral_scheme_css(2, "  "));
+    out.push_str("}\n");
     out
 }
 
@@ -548,6 +614,9 @@ fn gen_tokens_swift(tokens: &BTreeMap<String, Value>) -> Result<String, String> 
     out.push_str(SWIFT_OKLCH);
     out.push_str(&seed_scheme_native(false));
     out.push_str("        default:\n            return nil\n        }\n    }\n}\n\n");
+    out.push_str("public extension SUIColorScheme {\n    /// Vai trung tính không sắc độ (`surface: neutral`), cùng công thức với CSS `.sui-theme[data-surface=\"neutral\"]`.\n    /// `mode`: 0 light, 1 dark, 2 contrast.\n    func neutralized(mode: Int) -> SUIColorScheme {\n        switch mode {\n");
+    out.push_str(&neutral_scheme_native(false).replace("            return SUIColorScheme(", "            return SUIColorScheme(").replace("        case 2:", "        default:"));
+    out.push_str("        }\n    }\n}\n\n");
 
     out.push_str("public struct SUITypeSpec: Sendable {\n    public let size: CGFloat\n    public let lineHeight: CGFloat\n    public let weight: Int\n    public let tracking: CGFloat\n}\n\n");
     out.push_str("public enum SUITypography {\n    public static let fontFamily = \"Be Vietnam Pro\"\n    public static func role(_ name: String) -> SUITypeSpec {\n        switch name {\n");
@@ -636,6 +705,10 @@ fn gen_tokens_kotlin(tokens: &BTreeMap<String, Value>) -> Result<String, String>
     out.push_str(KOTLIN_OKLCH);
     out.push_str(&seed_scheme_native(true));
     out.push_str("        else -> null\n    }\n}\n\n");
+    out.push_str("/** Vai trung tính không sắc độ (`surface = \"neutral\"`), cùng công thức với CSS `.sui-theme[data-surface=\"neutral\"]`. `mode`: 0 light, 1 dark, 2 contrast. */\n");
+    out.push_str("fun SUIColorScheme.neutralized(mode: Int): SUIColorScheme = when (mode) {\n");
+    out.push_str(&neutral_scheme_native(true).replace("        2 -> SUIColorScheme(", "        else -> SUIColorScheme("));
+    out.push_str("}\n\n");
 
     out.push_str("data class SUITypeSpec(val size: Float, val lineHeight: Float, val weight: Int, val tracking: Float)\n\n");
     out.push_str("object SUITypography {\n    fun role(name: String): SUITypeSpec = when (name) {\n");
@@ -693,6 +766,17 @@ fn gen_icons_kotlin(icons: &[IconDef]) -> String {
     out
 }
 
+fn oklch_neutral_hex(l: f64) -> String {
+    let lin = (l * l * l).clamp(0.0, 1.0);
+    let enc = if lin <= 0.0031308 {
+        12.92 * lin
+    } else {
+        1.055 * lin.powf(1.0 / 2.4) - 0.055
+    };
+    let c = (enc * 255.0).round().clamp(0.0, 255.0) as u8;
+    format!("#{c:02x}{c:02x}{c:02x}")
+}
+
 fn gen_tokens_rust(tokens: &BTreeMap<String, Value>) -> String {
     let mut out = String::from("// Generated by cargo xtask gen. Do not edit by hand.\n\n");
     out.push_str("pub struct TypeRole {\n    pub size: f64,\n    pub line_height: f64,\n    pub weight: u16,\n    pub tracking: f64,\n}\n\n");
@@ -724,6 +808,18 @@ fn gen_tokens_rust(tokens: &BTreeMap<String, Value>) -> String {
         }
     }
     out.push_str("        (\"dark\", _) => \"#e3e2e6\",\n        (\"contrast\", _) => \"#000000\",\n        _ => \"#1a1b1f\",\n    }\n}\n\n");
+
+    out.push_str("pub fn neutral_color(mode: &str, role: &str) -> Option<&'static str> {\n    match (mode, role) {\n");
+    for (m, scheme) in MODES.iter().enumerate() {
+        for (name, cells) in COLOR_ROLES {
+            if let Some(l) = neutral_role(cells[m]) {
+                out.push_str(&format!("        ({scheme:?}, {name:?}) => Some({:?}),\n", oklch_neutral_hex(l)));
+            }
+        }
+    }
+    out.push_str("        _ => None,\n    }\n}\n\n");
+
+    out.push_str("pub fn color_with_surface(mode: &str, surface: &str, role: &str) -> &'static str {\n    if surface == \"neutral\" && let Some(hex) = neutral_color(mode, role) {\n        return hex;\n    }\n    color(mode, role)\n}\n\n");
 
     out.push_str("pub fn control_height(size: &str, compact: bool) -> f64 {\n    let base = match size {\n");
     for (k, v) in tokens["space"]["control"].as_object().unwrap() {
@@ -777,7 +873,7 @@ fn gen_icon_sao(icons: &[IconDef]) -> String {
         :aria-hidden=\"label ? 'false' : 'true'\"\n\
         :style=\"'width: ' + size + 'px; height: ' + size + 'px; color: ' + (color == 'inherit' ? 'currentColor' : 'var(--sui-color-' + (color == 'onSurfaceVariant' ? 'on-surface-variant' : (color == 'onPrimary' ? 'on-primary' : (color == 'onSurface' ? 'on-surface' : color))) + ')') + ';' + suiLayoutStyle + suiStyle\"\n\
     >\n\
-        <svg viewBox=\"0 0 24 24\" :width=\"size\" :height=\"size\" :fill=\"filled ? 'currentColor' : 'none'\" stroke=\"currentColor\" :stroke-width=\"weight\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n\
+        <svg viewBox=\"0 0 24 24\" :width=\"size\" :height=\"size\" :fill=\"filled ? 'currentColor' : 'none'\" :stroke=\"weight > 0 ? 'currentColor' : 'none'\" :stroke-width=\"weight\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n\
             @foreach((ICON_PATHS[name] || []) as d)\n\
                 <path :d=\"d\" />\n\
             @endforeach\n\

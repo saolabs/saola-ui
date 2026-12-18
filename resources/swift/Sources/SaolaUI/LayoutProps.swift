@@ -373,6 +373,9 @@ public enum SUILayoutSolver {
 
             let clampedBasis = min(max(rawBasis, minMain), maxMain)
             let effGrow = (mainSpec == .fill && p.grow == 0) ? 1.0 : p.grow
+            // cột: mục cao theo nội dung không co dưới nội dung (CSS `min-height: auto`), trừ khi khai `minHeight`
+            var floorMain = minMain
+            if axis == .vertical, case .hug = mainSpec, p.minHeight == nil { floorMain = clampedBasis }
             items.append(Item(
                 origIdx: origIdx,
                 props: p,
@@ -382,7 +385,7 @@ public enum SUILayoutSolver {
                 cEnd: cEnd,
                 mainSpec: mainSpec,
                 crossSpec: crossSpec,
-                minMain: minMain,
+                minMain: floorMain,
                 maxMain: maxMain,
                 minCross: minCross,
                 maxCross: maxCross,
@@ -461,8 +464,12 @@ public enum SUILayoutSolver {
         var maxMeasuredCross: CGFloat = 0
         for i in items.indices {
             let effAlign = items[i].props.alignSelf ?? align
+            // Hàng: con `hug` cao theo nội dung (CSS `height: auto`). Đề xuất chiều cao của cha (thường là một dòng,
+            // tính trước khi con bị co hẹp) sẽ cắt chữ thành "…".
+            var rowCross = innerCross.map { max(0, $0 - items[i].cStart - items[i].cEnd) }
+            if case .hug = items[i].crossSpec { rowCross = nil }
             let measured = axis == .horizontal
-                ? sorted[i].element.measure(items[i].finalMain, innerCross.map { max(0, $0 - items[i].cStart - items[i].cEnd) })
+                ? sorted[i].element.measure(items[i].finalMain, rowCross)
                 : sorted[i].element.measure(innerCross.map { max(0, $0 - items[i].cStart - items[i].cEnd) }, items[i].finalMain)
             var fc = axis == .horizontal ? measured.height : measured.width
             switch items[i].crossSpec {
@@ -473,7 +480,9 @@ public enum SUILayoutSolver {
                 if let ic = innerCross { fc = max(0, ic - items[i].cStart - items[i].cEnd) }
             case .hug:
                 if effAlign == .stretch, let ic = innerCross {
-                    fc = max(0, ic - items[i].cStart - items[i].cEnd)
+                    // hàng `stretch` giãn tới khung nhưng không thấp hơn nội dung
+                    let stretched = max(0, ic - items[i].cStart - items[i].cEnd)
+                    fc = axis == .horizontal ? max(fc, stretched) : stretched
                 }
             }
             fc = min(max(fc, items[i].minCross), items[i].maxCross)
@@ -481,10 +490,23 @@ public enum SUILayoutSolver {
             maxMeasuredCross = max(maxMeasuredCross, fc + items[i].cStart + items[i].cEnd)
         }
 
-        let resolvedInnerCross = innerCross ?? maxMeasuredCross
+        // `stretch`: mọi mục cao bằng mục cao nhất của hàng, kể cả khi cha không đề xuất chiều cao
+        if axis == .horizontal {
+            for i in items.indices where (items[i].props.alignSelf ?? align) == .stretch {
+                if case .hug = items[i].crossSpec {
+                    items[i].finalCross = min(max(maxMeasuredCross - items[i].cStart - items[i].cEnd, items[i].minCross), items[i].maxCross)
+                }
+            }
+        }
+
+        // Hàng không bao giờ thấp hơn nội dung (CSS `height: auto`): cha đề xuất ít hơn (VStack dò 0, một dòng)
+        // thì không được cắt chữ. Cột thì chiều ngang đúng bằng đề xuất.
+        let resolvedInnerCross = axis == .horizontal ? max(innerCross ?? 0, maxMeasuredCross) : innerCross ?? maxMeasuredCross
         let finalInnerMain: CGFloat = {
-            if let im = innerMain { return im }
-            return totalGap + items.reduce(CGFloat(0)) { $0 + $1.finalMain + $1.mStart + $1.mEnd }
+            let content = totalGap + items.reduce(CGFloat(0)) { $0 + $1.finalMain + $1.mStart + $1.mEnd }
+            guard let im = innerMain else { return content }
+            // cột báo đủ chiều cao nội dung dù cha đề xuất ít hơn, để cha không xếp đè phần sau lên
+            return axis == .vertical ? max(im, content) : im
         }()
 
         // Place along main and cross axes.

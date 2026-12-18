@@ -28,6 +28,47 @@ final class LayoutPropsTests: XCTestCase {
         XCTAssertEqual(sol.frames[2].width, 188, accuracy: 0.5)
     }
 
+    func testShrunkTextInRowGrowsTallerThanTheProposedHeight() {
+        // Chữ rộng 200 cao 20 một dòng; hẹp hơn thì hai dòng, trừ khi bị đề xuất chiều cao một dòng
+        let text = SUILayoutChildInput(props: SUILayoutProps()) { w, h in
+            let width = min(w ?? 200, 200)
+            return CGSize(width: width, height: width < 200 ? min(h ?? 40, 40) : 20)
+        }
+        let sol = SUILayoutSolver.solve(
+            axis: .horizontal, availableMain: 120, availableCross: 20, padding: SUIEdgeInsets(),
+            gap: 0, align: .center, justify: .start, children: [text]
+        )
+        XCTAssertEqual(sol.frames[0].height, 40, accuracy: 0.5)
+    }
+
+    func testRowIsNeverShorterThanItsContent() {
+        let text = SUILayoutChildInput(props: SUILayoutProps()) { _, _ in CGSize(width: 100, height: 40) }
+        let sol = SUILayoutSolver.solve(
+            axis: .horizontal, availableMain: 120, availableCross: 0, padding: SUIEdgeInsets(),
+            gap: 0, align: .center, justify: .start, children: [text]
+        )
+        XCTAssertEqual(sol.totalSize.height, 40, accuracy: 0.5)
+    }
+
+    func testColumnNeverShrinksItemsBelowTheirContent() {
+        let item = SUILayoutChildInput(props: SUILayoutProps()) { _, _ in CGSize(width: 80, height: 50) }
+        let sol = SUILayoutSolver.solve(
+            axis: .vertical, availableMain: 60, availableCross: 80, padding: SUIEdgeInsets(),
+            gap: 0, align: .start, justify: .start, children: [item, item, item]
+        )
+        XCTAssertEqual(sol.frames[1].minY, 50, accuracy: 0.5)
+        XCTAssertEqual(sol.totalSize.height, 150, accuracy: 0.5)
+    }
+
+    func testStretchRowReportsTallestContent() {
+        let tall = SUILayoutChildInput(props: SUILayoutProps()) { _, h in CGSize(width: 40, height: h.map { max($0, 150) } ?? 150) }
+        let sol = SUILayoutSolver.solve(
+            axis: .horizontal, availableMain: 200, availableCross: 60, padding: SUIEdgeInsets(),
+            gap: 0, align: .stretch, justify: .start, children: [tall]
+        )
+        XCTAssertEqual(sol.totalSize.height, 150, accuracy: 0.5)
+    }
+
     func testTwoPassFlexLayoutWeightedShrinkAndMinClamp() {
         let children = [
             SUILayoutChildInput(props: SUILayoutProps(width: "200", minWidth: 160, shrink: 1)) { _, _ in CGSize(width: 200, height: 30) },

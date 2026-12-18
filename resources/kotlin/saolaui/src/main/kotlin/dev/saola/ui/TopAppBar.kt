@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 fun SUITopAppBar(
     title: String = "",
     size: String = "small",
+    backButton: Boolean = false,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
@@ -53,8 +54,9 @@ fun SUITopAppBar(
         modifier = modifier.suiComponentLayout(layout).fillMaxWidth().heightIn(min = 64.dp).background(colors.surface).padding(start = 4.dp, end = 4.dp, top = if (size == "large") 8.dp else 0.dp),
     ) {
         // màn được đẩy lên trên màn khác: mũi tên quay lại như thanh trên của Material (nút back hệ thống vẫn chạy)
-        val canGoBack = dev.saola.saolanative.SaolaRouter.path.isNotEmpty()
-        if (canGoBack || leading != null) Row(verticalAlignment = Alignment.CenterVertically) {
+        val canGoBack = backButton && dev.saola.saolanative.SaolaRouter.path.isNotEmpty()
+        // leading/trailing rộng theo nội dung như web (con `display: flex` của slot không được nuốt cả thanh)
+        if (canGoBack || leading != null) Row(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) {
             if (canGoBack) SUIIconButton(icon = "arrow-left", label = "Quay lại", onClick = { dev.saola.saolanative.SaolaRouter.back() })
             leading?.invoke()
         }
@@ -62,6 +64,6 @@ fun SUITopAppBar(
             if (title.isNotEmpty()) Text(title, style = if (size == "large") suiTextStyle(32f, 40f, 700, colors.onSurface) else suiTextStyle(22f, 28f, 500, colors.onSurface), maxLines = 1, overflow = TextOverflow.Ellipsis)
             CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
         }
-        if (trailing != null) Row(verticalAlignment = Alignment.CenterVertically) { trailing() }
+        if (trailing != null) Row(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) { trailing() }
     }
 }

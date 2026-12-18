@@ -72,11 +72,13 @@ fun SUIButton(
         "lg" -> 20.dp
         else -> 16.dp
     }
-    val shape = RoundedCornerShape(SUIShape.radius("md") * theme.radiusScale)
+    // spec `shape.radius.full` như web: viên thuốc ở mọi cỡ và mọi style
+    val shape = RoundedCornerShape(percent = 50)
     val enabled = !disabled && !loading
     val contentPad = PaddingValues(horizontal = hPad, vertical = 0.dp)
     val btnMod = modifier
-        .suiComponentLayout(layout)
+        // nút không co trong hàng, như web (`flex-shrink: 0; white-space: nowrap`)
+        .suiComponentLayout(layout.copy(shrink = 0f))
         .let { if (fullWidth) it.fillMaxWidth() else it }
         .minimumInteractiveComponentSize()
         .height(hDp)

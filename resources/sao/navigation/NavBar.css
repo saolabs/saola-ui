@@ -7,7 +7,12 @@
   background-color: var(--sui-color-surface-container);
 }
 
+.sui-nav-bar:not(.sui-nav-bar--floating) { gap: 8px; padding-inline: 8px; }
+
 .sui-nav-bar > * { flex: 1; }
+
+/* trong thanh viên thuốc, ô active cũng là viên thuốc cho đồng tâm */
+.sui-nav-bar--floating .sui-nav-item { border-radius: var(--sui-radius-full); }
 
 /* NavBar floating: viên thuốc nổi trên nội dung (kiểu tab bar iOS) */
 .sui-nav-bar--floating {

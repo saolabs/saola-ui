@@ -8,6 +8,7 @@ pub struct Props {
     pub mode: String,
     pub density: String,
     pub style: String,
+    pub surface: String,
     pub font_scale: f64,
     pub press: String,
 }
@@ -19,6 +20,7 @@ impl Default for Props {
             mode: "system".to_string(),
             density: "comfortable".to_string(),
             style: "saola".to_string(),
+            surface: "tinted".to_string(),
             font_scale: 1.0,
             press: "ripple".to_string(),
         }
@@ -31,6 +33,7 @@ pub fn render(props: &Props, key: impl Into<String>, build: impl FnOnce() -> Vec
         mode: if props.mode.is_empty() { prev.mode } else { props.mode.clone() },
         density: if props.density.is_empty() { prev.density } else { props.density.clone() },
         style: if props.style.is_empty() { prev.style } else { props.style.clone() },
+        surface: if props.surface.is_empty() { prev.surface } else { props.surface.clone() },
         font_scale: if props.font_scale > 0.0 { props.font_scale } else { prev.font_scale },
         press: if props.press.is_empty() { prev.press } else { props.press.clone() },
     };

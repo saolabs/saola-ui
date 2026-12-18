@@ -2,11 +2,13 @@
 
 .sui-menu__trigger { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: var(--sui-color-on-surface-variant); cursor: pointer; }
 
-.sui-menu__trigger--text { width: auto; padding: 0 16px; border-radius: 20px; color: var(--sui-color-primary); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 500; }
+.sui-menu__trigger--text { width: auto; height: auto; padding: 4px 6px; border-radius: 6px; color: var(--sui-color-on-surface-variant); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 600; }
+.sui-menu__trigger--text:hover { color: var(--sui-color-on-surface); }
 
 .sui-menu__scrim { position: fixed; inset: 0; z-index: 999; }
 
 .sui-menu__list { position: absolute; top: 100%; right: 0; z-index: 1000; display: flex; flex-direction: column; min-width: 160px; max-width: 280px; padding: 8px 0; border-radius: 4px; background-color: var(--sui-color-surface-container); box-shadow: 0 4px 12px rgb(0 0 0 / 0.2); animation: sui-fade 0.15s; }
+.sui-menu__list--top { top: auto; bottom: 100%; margin-bottom: 4px; }
 
 .sui-menu__item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border: 0; background: none; color: var(--sui-color-on-surface); font-family: var(--sui-font-sans); font-size: 14px; text-align: start; white-space: nowrap; cursor: pointer; }
 
@@ -17,3 +19,11 @@
 .sui-menu__item .sui-icon { color: var(--sui-color-on-surface-variant); }
 
 .sui-menu__item--danger, .sui-menu__item--danger .sui-icon { color: var(--sui-color-error); }
+
+.sui-menu__trigger--text .sui-icon { margin-inline-start: 4px; }
+
+a.sui-menu__item { text-decoration: none; }
+
+.sui-menu__label { flex: 1; }
+
+.sui-menu__item--selected { font-weight: 600; }

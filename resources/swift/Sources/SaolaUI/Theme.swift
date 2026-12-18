@@ -8,10 +8,12 @@ public struct SUIThemeContext: Sendable {
     public var radiusScale: CGFloat
     public var motion: String
     public var press: SUIPressMode
+    /// `neutral`: vai trung tính không ám màu seed (nền trắng/xám); Theme lồng không đặt thì kế thừa.
+    public let surface: String
     /// Seed của bảng màu (`nil` = bảng sinh sẵn); Theme lồng không đặt `seed` thì kế thừa.
     public let seed: String?
-    /// Bảng suy từ seed (light, dark, contrast), tính một lần khi tạo context; `nil` = dùng bảng sinh sẵn.
-    private let seeded: (light: SUIColorScheme, dark: SUIColorScheme, contrast: SUIColorScheme)?
+    /// Bảng màu của ba chế độ (light, dark, contrast), tính một lần khi tạo context.
+    private let schemes: (light: SUIColorScheme, dark: SUIColorScheme, contrast: SUIColorScheme)
 
     public init(
         seed: String? = nil,
@@ -21,7 +23,8 @@ public struct SUIThemeContext: Sendable {
         fontScale: CGFloat = 1.0,
         radiusScale: CGFloat = 1.0,
         motion: String = "normal",
-        press: SUIPressMode = .fade
+        press: SUIPressMode = .fade,
+        surface: String = "tinted"
     ) {
         self.mode = mode
         self.density = density
@@ -31,17 +34,21 @@ public struct SUIThemeContext: Sendable {
         self.motion = motion
         self.press = press
         self.seed = seed
+        self.surface = surface
         // seed khác seed mặc định: bảng suy từ seed (cùng công thức với web); seed hỏng thì giữ bảng sinh sẵn
+        var s = (light: SUIColorScheme.light, dark: SUIColorScheme.dark, contrast: SUIColorScheme.contrast)
         if let seed, seed.lowercased() != suiDefaultSeed,
            let l = SUIColorScheme.seeded(seed, mode: 0), let d = SUIColorScheme.seeded(seed, mode: 1), let c = SUIColorScheme.seeded(seed, mode: 2) {
-            self.seeded = (l, d, c)
-        } else {
-            self.seeded = nil
+            s = (l, d, c)
         }
+        if surface == "neutral" {
+            s = (s.light.neutralized(mode: 0), s.dark.neutralized(mode: 1), s.contrast.neutralized(mode: 2))
+        }
+        self.schemes = s
     }
 
     public func colors(systemScheme: ColorScheme) -> SUIColorScheme {
-        let (light, dark, contrast) = seeded ?? (SUIColorScheme.light, SUIColorScheme.dark, SUIColorScheme.contrast)
+        let (light, dark, contrast) = schemes
         switch mode {
         case .light: return light
         case .dark: return dark
@@ -102,6 +109,7 @@ public struct SUITheme<Content: View>: View {
     public let radiusScale: CGFloat?
     public let motion: String?
     public let press: SUIPressMode?
+    public let surface: String?
     private let content: () -> Content
 
     public init(
@@ -113,6 +121,7 @@ public struct SUITheme<Content: View>: View {
         radiusScale: Double? = nil,
         motion: String? = nil,
         press: String? = nil,
+        surface: String? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.seed = seed
@@ -123,6 +132,7 @@ public struct SUITheme<Content: View>: View {
         self.radiusScale = radiusScale.map { CGFloat($0) }
         self.motion = motion
         self.press = press.flatMap { SUIPressMode(rawValue: $0) }
+        self.surface = surface
         self.content = content
     }
 
@@ -135,7 +145,8 @@ public struct SUITheme<Content: View>: View {
             fontScale: fontScale ?? parentTheme.fontScale,
             radiusScale: radiusScale ?? parentTheme.radiusScale,
             motion: motion ?? parentTheme.motion,
-            press: press ?? parentTheme.press
+            press: press ?? parentTheme.press,
+            surface: surface ?? parentTheme.surface
         )
     }
 

@@ -20,6 +20,16 @@
     "disabled": {
       "type": "boolean",
       "default": false
+    },
+    "href": {
+      "type": "url",
+      "optional": true,
+      "note": "mục là link tải lại cả trang (đổi ngôn ngữ, trang ngoài): web <a href data-nav=false>, native mở bằng SaolaRouter.open"
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false,
+      "note": "mục đang chọn (ngôn ngữ hiện tại): dấu tích + aria-current"
     }
   },
   "events": {

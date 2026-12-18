@@ -8,6 +8,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
 
     public let title: String
     public let size: String
+    public let backButton: Bool
     public let layout: SUILayoutProps
     private let leading: () -> Leading
     private let trailing: () -> Trailing
@@ -16,6 +17,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
     public init(
         title: String = "",
         size: String = "small",
+        backButton: Bool = false,
         layout: SUILayoutProps = .default,
         @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
         @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() },
@@ -23,6 +25,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
     ) {
         self.title = title
         self.size = size
+        self.backButton = backButton
         self.layout = layout
         self.leading = leading
         self.trailing = trailing
@@ -35,12 +38,14 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
             HStack(spacing: 0) {
                 #if os(iOS)
                 // thanh này thay thanh điều hướng của hệ thống (đã ẩn): nút back vẽ ở đây
-                if canGoBack {
+                if backButton && canGoBack {
                     SUIIconButton(icon: "arrow-left", label: "Quay lại", onClick: { SaolaRouter.back() })
                 }
                 #endif
                 leading()
             }
+            // rộng theo nội dung như web: con `display: flex` của slot không được nuốt cả thanh
+            .fixedSize(horizontal: true, vertical: false)
             HStack(spacing: 8) {
                 if !title.isEmpty {
                     Text(title)
@@ -52,6 +57,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 0) { trailing() }
+                .fixedSize(horizontal: true, vertical: false)
         }
         .padding(.horizontal, 4)
         .padding(.top, size == "large" ? 8 : 0)

@@ -31,6 +31,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.width
@@ -51,9 +52,12 @@ fun SUISegment(
     ) { measurables, constraints ->
         val gap = 4.dp.roundToPx()
         val n = measurables.size.coerceAtLeast(1)
-        val w = ((constraints.maxWidth - gap * (n - 1)) / n).coerceAtLeast(0)
-        val placeables = measurables.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, constraints.maxHeight)) }
-        layout(constraints.maxWidth, constraints.maxHeight) {
+        // đo nội tại (cha dùng IntrinsicSize, hàng cuộn ngang) không giới hạn bề ngang: lấy con rộng nhất
+        val w = if (constraints.hasBoundedWidth) ((constraints.maxWidth - gap * (n - 1)) / n).coerceAtLeast(0)
+            else measurables.maxOfOrNull { it.maxIntrinsicWidth(40.dp.roundToPx()) } ?: 0
+        val total = if (constraints.hasBoundedWidth) constraints.maxWidth else w * n + gap * (n - 1)
+        val placeables = measurables.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, if (constraints.hasBoundedHeight) constraints.maxHeight else 32.dp.roundToPx())) }
+        layout(total, constraints.constrainHeight(if (constraints.hasBoundedHeight) constraints.maxHeight else 32.dp.roundToPx())) {
             placeables.forEachIndexed { i, p -> p.placeRelative(i * (w + gap), 0) }
         }
     }

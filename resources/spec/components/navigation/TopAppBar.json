@@ -17,6 +17,11 @@
         "large"
       ],
       "default": "small"
+    },
+    "backButton": {
+      "type": "boolean",
+      "default": false,
+      "note": "app: mũi tên quay lại ở đầu thanh khi màn này được đẩy lên trên màn khác. Mặc định tắt: app điều hướng bằng tab/ngăn kéo không cần (Android vẫn có nút back của hệ thống); web bỏ qua, trình duyệt có nút back riêng"
     }
   },
   "events": {},

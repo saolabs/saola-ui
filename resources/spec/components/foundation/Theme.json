@@ -10,6 +10,7 @@
     "mode": { "type": "enum", "values": ["system", "light", "dark", "contrast"], "default": "system" },
     "density": { "type": "enum", "values": ["comfortable", "compact"], "default": "comfortable" },
     "style": { "type": "enum", "values": ["saola", "glass", "cupertino"], "default": "saola" },
+    "surface": { "type": "enum", "values": ["tinted", "neutral"], "default": "tinted", "note": "neutral: nền, chữ và viền không ám màu seed (trắng/xám); seed chỉ còn ở các vai nhấn" },
     "fontScale": { "type": "number", "default": 1.0, "min": 0.5, "max": 2.5 },
     "press": { "type": "enum", "values": ["ripple", "fade", "none"], "default": "ripple" }
   },

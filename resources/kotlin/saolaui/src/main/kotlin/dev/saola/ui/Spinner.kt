@@ -37,7 +37,9 @@ fun SUISpinner(
 ) {
     val colors = LocalSUITheme.current.colors
     val angle by rememberInfiniteTransition(label = "spin").animateFloat(0f, 360f, infiniteRepeatable(tween(800, easing = LinearEasing)), label = "a")
-    Canvas(modifier.suiComponentLayout(layout).size(size.dp).semantics { contentDescription = "Đang tải" }) {
+    // cỡ cố định như `width/height` của web: cột `align: stretch` không kéo giãn nó thành elip
+    val fixed = layout.copy(width = layout.width ?: SUIDimension.Px(size.toFloat()), height = layout.height ?: SUIDimension.Px(size.toFloat()))
+    Canvas(modifier.suiComponentLayout(fixed).size(size.dp).semantics { contentDescription = "Đang tải" }) {
         val w = 3.dp.toPx()
         val box = Size(this.size.width - w, this.size.height - w)
         val o = Offset(w / 2, w / 2)

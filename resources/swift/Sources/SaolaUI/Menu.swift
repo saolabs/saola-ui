@@ -6,12 +6,16 @@ public struct SUIMenu<Content: View>: View {
     @Environment(\.suiTheme) private var theme
     public let icon: String
     public let label: String
+    public let caret: Bool
+    public let placement: String
     public let layout: SUILayoutProps
     private let content: () -> Content
 
-    public init(icon: String = "more-vertical", label: String = "", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+    public init(icon: String = "more-vertical", label: String = "", caret: Bool = false, placement: String = "bottom", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
         self.icon = icon
         self.label = label
+        self.caret = caret
+        self.placement = placement
         self.layout = layout
         self.content = content
     }
@@ -24,8 +28,12 @@ public struct SUIMenu<Content: View>: View {
             if label.isEmpty {
                 SUIIcon(name: icon, size: 24, color: "inherit").foregroundStyle(colors.onSurfaceVariant).frame(width: 48, height: 48)
             } else {
-                Text(label).font(SUIFont.font(size: 14, weight: 500, scale: theme.fontScale)).foregroundStyle(colors.primary)
-                    .padding(.horizontal, 16).frame(minHeight: 40)
+                HStack(spacing: 4) {
+                    Text(label).font(SUIFont.font(size: 14, weight: 600, scale: theme.fontScale))
+                    if caret { SUIIcon(name: "chevron-down", size: 15, color: "inherit") }
+                }
+                .foregroundStyle(colors.onSurfaceVariant)
+                .padding(.horizontal, 4).padding(.vertical, 4)
             }
         }
         .menuStyle(.button)

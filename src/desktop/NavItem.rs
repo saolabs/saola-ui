@@ -5,6 +5,8 @@ pub struct Props {
     pub icon: String,
     pub label: String,
     pub active: bool,
+    pub badge: String,
+    pub to: String,
     pub layout: LayoutProps,
 }
 

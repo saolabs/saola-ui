@@ -19,6 +19,15 @@
     "badge": {
       "type": "string",
       "optional": true
+    },
+    "to": {
+      "type": "route",
+      "optional": true,
+      "note": "tên route: web ra <a href> (SEO, mở tab mới), native thay màn hiện tại qua SaolaRouter.replace (đổi tab không chồng lịch sử)"
+    },
+    "params": {
+      "type": "object",
+      "optional": true
     }
   },
   "events": {

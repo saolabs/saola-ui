@@ -61,7 +61,18 @@ fun SUINavBar(
         return
     }
     Box(modifier.suiComponentLayout(layout).fillMaxWidth().background(colors.surfaceContainer).windowInsetsPadding(WindowInsets.navigationBars)) {
-        // ponytail: Arrangement.SpaceEvenly thay cho flex: 1 của web; dùng Layout riêng nếu cần ô bấm phủ kín bề ngang
-        Row(Modifier.fillMaxWidth().height(64.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) { content() }
+        // như `flex: 1` + `gap: 8px` + lề 8px của web: các ô chia đều bề ngang, nền active phủ cả ô
+        androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 8.dp)) { items, c ->
+            val gap = 8.dp.roundToPx()
+            val n = items.size.coerceAtLeast(1)
+            // bề ngang không giới hạn (đo intrinsic của hàng cha): mỗi ô rộng bằng ô rộng nhất
+            val w = if (c.hasBoundedWidth) ((c.maxWidth - gap * (n - 1)) / n).coerceAtLeast(0)
+                else items.maxOfOrNull { it.maxIntrinsicWidth(c.maxHeight) } ?: 0
+            val total = if (c.hasBoundedWidth) c.maxWidth else w * n + gap * (n - 1)
+            val placed = items.map { it.measure(c.copy(minWidth = w, maxWidth = w, minHeight = 0)) }
+            layout(total, c.maxHeight) {
+                placed.forEachIndexed { i, p -> p.place(i * (w + gap), (c.maxHeight - p.height) / 2) }
+            }
+        }
     }
 }

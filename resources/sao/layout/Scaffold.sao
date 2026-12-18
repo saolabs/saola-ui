@@ -1,32 +1,37 @@
-@viewtype('component')
 @props(
     drawerOpen: boolean = false,
     sidebarWidth: number = 280,
+    skipLabel: string = '',
+    drawerOnly: boolean = false,
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
     suiStyle: string = ''
 )
 
-{{-- Từ 900px: rail + sidebar cố định, ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar thành ngăn kéo. Ngưỡng nằm ở CSS (.sui-scaffold). --}}
+{{-- Từ 900px: rail + sidebar cố định (drawerOnly: ẩn sidebar), ẩn topBar/bottomBar. Hẹp hơn: topBar + bottomBar, sidebar thành ngăn kéo; bấm link trong ngăn kéo thì đóng. Ngưỡng nằm ở CSS (.sui-scaffold). --}}
 <template>
     <div
         class="sui-scaffold {{ suiClass }}"
-        @class({ 'sui-scaffold--open': drawerOpen, 'sui-hidden': suiHidden })
+        @class({ 'sui-scaffold--open': drawerOpen, 'sui-scaffold--drawer-only': drawerOnly, 'sui-hidden': suiHidden })
         :style="'--sui-sidebar-w: ' + sidebarWidth + 'px;' + suiLayoutStyle + suiStyle"
     >
+        <a #if="skipLabel" class="sui-scaffold__skip" href="#sui-content">{{ skipLabel }}</a>
         @if(@hasSlot('rail'))
             <div class="sui-scaffold__rail">@slot('rail')</div>
         @endif
         @if(@hasSlot('sidebar'))
-            <aside class="sui-scaffold__sidebar">@slot('sidebar')</aside>
+            <aside class="sui-scaffold__sidebar" @click(drawerOpen && $event.target.closest('a') && $view.emit('drawerClose'))>@slot('sidebar')</aside>
             <div class="sui-scaffold__scrim" @click($view.emit('drawerClose'))></div>
         @endif
         <div class="sui-scaffold__main">
+            @if(@hasSlot('header'))
+                <div class="sui-scaffold__header">@slot('header')</div>
+            @endif
             @if(@hasSlot('topBar'))
                 <div class="sui-scaffold__top">@slot('topBar')</div>
             @endif
-            <div class="sui-scaffold__content">@children</div>
+            <div id="sui-content" class="sui-scaffold__content" tabindex="-1">@children</div>
             @if(@hasSlot('bottomBar'))
                 <div class="sui-scaffold__bottom">@slot('bottomBar')</div>
             @endif

@@ -309,15 +309,17 @@ fun SUIIcon(
                 if (filled) {
                     drawPath(p, color = resolvedColor, style = Fill)
                 }
-                drawPath(
-                    p,
-                    color = resolvedColor,
-                    style = Stroke(
-                        width = weight.toFloat(),
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round,
-                    ),
-                )
+                if (weight > 0.0) {
+                    drawPath(
+                        p,
+                        color = resolvedColor,
+                        style = Stroke(
+                            width = weight.toFloat(),
+                            cap = StrokeCap.Round,
+                            join = StrokeJoin.Round,
+                        ),
+                    )
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
 package dev.saola.ui
+import dev.saola.saolanative.SaolaRouter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -46,6 +47,8 @@ fun SUIMenuItem(
     icon: String = "",
     destructive: Boolean = false,
     disabled: Boolean = false,
+    href: String = "",
+    selected: Boolean = false,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
@@ -54,13 +57,14 @@ fun SUIMenuItem(
     val close = LocalSUIMenuClose.current
     val tint = if (destructive) colors.error else colors.onSurface
     DropdownMenuItem(
-        text = { Text(label, style = suiTextStyle(14f, 20f, 400, tint)) },
-        onClick = { close(); onClick() },
+        text = { Text(label, style = suiTextStyle(14f, 20f, if (selected) 600 else 400, tint)) },
+        onClick = { close(); onClick(); if (href.isNotEmpty()) SaolaRouter.open(href) },
         enabled = !disabled,
         modifier = modifier.suiComponentLayout(layout),
         leadingIcon = if (icon.isEmpty()) null else ({
             CompositionLocalProvider(LocalContentColor provides if (destructive) colors.error else colors.onSurfaceVariant) { SUIIcon(name = icon, size = 20.0, color = "inherit") }
         }),
+        trailingIcon = if (!selected) null else ({ SUIIcon(name = "check", size = 20.0, color = "inherit") }),
         colors = MenuDefaults.itemColors(),
     )
 }

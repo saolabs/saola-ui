@@ -16,6 +16,8 @@
   user-select: none;
   overflow: hidden;
   padding: 0 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color var(--sui-motion-short2) var(--sui-ease-standard),
               box-shadow var(--sui-motion-short2) var(--sui-ease-standard),
               opacity var(--sui-motion-short2) var(--sui-ease-standard);

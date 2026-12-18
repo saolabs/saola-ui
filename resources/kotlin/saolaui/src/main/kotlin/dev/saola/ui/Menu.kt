@@ -44,6 +44,8 @@ import androidx.compose.ui.window.Popup
 fun SUIMenu(
     icon: String = "more-vertical",
     label: String = "",
+    caret: Boolean = false,
+    placement: String = "bottom",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
@@ -54,7 +56,14 @@ fun SUIMenu(
         if (label.isEmpty()) {
             SUIIconButton(icon = icon, label = "Thêm", onClick = { expanded = true })
         } else {
-            TextButton(onClick = { expanded = true }) { Text(label, style = suiTextStyle(14f, 20f, 500, colors.primary)) }
+            Row(
+                Modifier.clickable { expanded = true }.padding(horizontal = 4.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(label, style = suiTextStyle(14f, 20f, 600, colors.onSurfaceVariant))
+                if (caret) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 15.0, color = "inherit") }
+            }
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = colors.surfaceContainer) {
             CompositionLocalProvider(LocalSUIMenuClose provides { expanded = false }, LocalSUIInFlexLayout provides false) { content() }

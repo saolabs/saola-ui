@@ -62,7 +62,8 @@ fun SUICover(
     val fill = SUIOklch.fromHex(color)?.let { SUIOklch.color(it.l, it.c, it.h) } ?: Color.Gray
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
     androidx.compose.foundation.layout.Box(
-        modifier.suiComponentLayout(layout).fillMaxWidth()
+        // như `width: 100%` của web: bộ giải flex cấp cả bề ngang (cả trong Row), đo có giới hạn để chữ co theo bìa
+        modifier.suiComponentLayout(if (layout.width == null && !layout.fill) layout.copy(width = SUIDimension.Fill) else layout).fillMaxWidth()
             .aspectRatio(ratio.toFloat())
             .shadow(3.dp, shape)
             .clip(shape)

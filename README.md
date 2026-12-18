@@ -7,3 +7,5 @@ One spec (`resources/spec/`), four native/web implementations:
 - iOS & macOS (SwiftUI, `SaolaUI`)
 - Android (Jetpack Compose, `dev.saola.ui`)
 - Linux & Windows (GTK 4 / WinUI 3 via `saola-native`)
+
+Design rules that use these components (language picker as `Menu caret` + `MenuItem href selected`, one adaptive `Scaffold` per context): `saola-ecosystem/docs/UI_DESIGN_RULES.md`.

@@ -132,6 +132,7 @@ pub struct ThemeState {
     pub mode: String,
     pub density: String,
     pub style: String,
+    pub surface: String,
     pub font_scale: f64,
     pub press: String,
 }
@@ -142,6 +143,7 @@ impl Default for ThemeState {
             mode: "system".to_string(),
             density: "comfortable".to_string(),
             style: "saola".to_string(),
+            surface: "tinted".to_string(),
             font_scale: 1.0,
             press: "ripple".to_string(),
         }
@@ -284,12 +286,12 @@ pub fn set_role_color(style: &mut Style, theme: &ThemeState, prop: &'static str,
         return;
     }
     match theme.mode.as_str() {
-        "dark" => style.set(prop, crate::tokens::color("dark", role)),
-        "contrast" => style.set(prop, crate::tokens::color("contrast", role)),
-        "light" => style.set(prop, crate::tokens::color("light", role)),
+        "dark" => style.set(prop, crate::tokens::color_with_surface("dark", &theme.surface, role)),
+        "contrast" => style.set(prop, crate::tokens::color_with_surface("contrast", &theme.surface, role)),
+        "light" => style.set(prop, crate::tokens::color_with_surface("light", &theme.surface, role)),
         _ => {
-            style.light(prop, crate::tokens::color("light", role));
-            style.dark(prop, crate::tokens::color("dark", role));
+            style.light(prop, crate::tokens::color_with_surface("light", &theme.surface, role));
+            style.dark(prop, crate::tokens::color_with_surface("dark", &theme.surface, role));
         }
     }
 }
