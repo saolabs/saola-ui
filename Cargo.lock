@@ -1461,7 +1461,7 @@ dependencies = [
 
 [[package]]
 name = "saola-native"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "android-keyring",
  "async-channel",
