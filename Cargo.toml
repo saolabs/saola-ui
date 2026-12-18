@@ -17,11 +17,12 @@ include = [
     "README.md",
     "CHANGELOG.md",
     "LICENSE*",
-]
-exclude = [
-    "resources/swift/.build/**",
-    "resources/kotlin/.gradle/**",
-    "resources/kotlin/**/build/**",
+    # có `include` thì Cargo bỏ qua `exclude`: loại thư mục build ngay ở đây
+    "!**/.build/**",
+    "!**/.gradle/**",
+    "!**/.swiftpm/**",
+    "!**/.kotlin/**",
+    "!resources/kotlin/**/build/**",
 ]
 
 [workspace]
