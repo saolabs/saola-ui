@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     value: number = 0,
     indeterminate: boolean = false,

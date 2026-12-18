@@ -1,2 +1,1 @@
-@viewtype('component')
 <template><strong class="sui-strong">@children</strong></template>

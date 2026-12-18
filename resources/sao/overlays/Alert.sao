@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     open: boolean = false,
     title: string = '',

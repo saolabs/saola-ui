@@ -850,8 +850,7 @@ fn gen_icon_sao(icons: &[IconDef]) -> String {
         entries.push(format!("'{}': [{}]", icon.name, items.join(", ")));
     }
     format!(
-        "@viewtype('component')\n\
-@props(\n\
+        "@props(\n\
     name: string = '',\n\
     size: number = 24,\n\
     color: string = 'inherit',\n\

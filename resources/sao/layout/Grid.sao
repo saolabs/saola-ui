@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     minItemWidth: number = 140,
     gap: string = 'md',

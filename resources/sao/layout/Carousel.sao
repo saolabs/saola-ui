@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     gap: string = 'md',
     padding: string = 'md',

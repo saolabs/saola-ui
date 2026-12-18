@@ -1,4 +1,3 @@
-@viewtype('component')
 @use saolaui::foundation::Icon
 <script setup lang="ts">
     @props(

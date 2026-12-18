@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     value: string,
     label: string,

@@ -1,4 +1,3 @@
-@viewtype('component')
 @use saolaui::foundation::Icon
 @props(
         suiLayoutStyle: string = '',

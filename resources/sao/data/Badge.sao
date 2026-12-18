@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     label: string,
     tone: string = 'primary',

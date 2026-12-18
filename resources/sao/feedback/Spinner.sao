@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     size: number = 24,
     suiLayoutStyle: string = '',

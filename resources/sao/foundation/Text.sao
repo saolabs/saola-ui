@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     variant: string = 'bodyMedium',
     color: string = 'onSurface',

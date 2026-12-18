@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     inset: string = '0',
     vertical: boolean = false,

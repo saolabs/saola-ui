@@ -1,4 +1,3 @@
-@viewtype('component')
 @props(
     src: string = '',
     alt: string = '',

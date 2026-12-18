@@ -1,4 +1,3 @@
-@viewtype('component')
 <script setup lang="ts">
     @props(
         suiLayoutStyle: string = '',
