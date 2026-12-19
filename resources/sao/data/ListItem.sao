@@ -4,6 +4,8 @@
     supporting: string = '',
     icon: string = '',
     selected: boolean = false,
+    variant: string = 'plain',
+    lines: number = 1,
     disabled: boolean = false,
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
@@ -15,9 +17,9 @@
     <button
         type="button"
         class="sui-list-item {{ suiClass }}"
-        @class({ 'sui-list-item--selected': selected, 'sui-hidden': suiHidden })
+        @class({ 'sui-list-item--selected': selected, 'sui-list-item--outlined': variant === 'outlined', 'sui-list-item--multiline': lines > 1, 'sui-hidden': suiHidden })
         @disabled(disabled)
-        :style="suiLayoutStyle + suiStyle"
+        :style="(lines > 1 ? '--sui-list-lines: ' + lines + ';' : '') + suiLayoutStyle + suiStyle"
         @click(!disabled && $view.emit('click'))
     >
         @if(@hasSlot('leading'))

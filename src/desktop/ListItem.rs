@@ -1,4 +1,4 @@
-use super::{Handler, LayoutProps, Node, current_theme, set_role_color, styled, text_node};
+use super::{Handler, LayoutProps, Node, current_theme, set_field_border, set_role_color, styled, text_node};
 
 #[derive(Clone, Debug, Default)]
 pub struct Props {
@@ -6,6 +6,7 @@ pub struct Props {
     pub supporting: String,
     pub selected: bool,
     pub disabled: bool,
+    pub variant: String,
     pub layout: LayoutProps,
 }
 
@@ -24,6 +25,10 @@ pub fn render(props: &Props, key: impl Into<String>, trailing: Vec<Node>, on_cli
     let mut node = styled("button", key, &[("display", "flex"), ("align-items", "center"), ("gap", "12px"), ("min-height", "48px"), ("padding", "8px 16px"), ("border-radius", "9999px")], children);
     if props.selected {
         set_role_color(&mut node.style, &theme, "background-color", "secondaryContainer");
+    }
+    if props.variant == "outlined" {
+        node.style.set("border-radius", "16px");
+        set_field_border(&mut node.style, &theme);
     }
     props.layout.apply(&mut node.style);
     node.disabled = props.disabled;

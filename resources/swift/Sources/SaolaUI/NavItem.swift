@@ -9,16 +9,18 @@ public struct SUINavItem: View {
     public let label: String
     public let active: Bool
     public let badge: String
+    public let compact: Bool
     public let to: String
     public let params: SaolaValue
     public let layout: SUILayoutProps
     public let onClick: () -> Void
 
-    public init(icon: String, label: String, active: Bool = false, badge: String = "", to: String = "", params: SaolaValue = .null, layout: SUILayoutProps = .default, onClick: @escaping () -> Void = {}) {
+    public init(icon: String, label: String, active: Bool = false, badge: String = "", compact: Bool = false, to: String = "", params: SaolaValue = .null, layout: SUILayoutProps = .default, onClick: @escaping () -> Void = {}) {
         self.icon = icon
         self.label = label
         self.active = active
         self.badge = badge
+        self.compact = compact
         self.to = to
         self.params = params
         self.layout = layout
@@ -34,7 +36,7 @@ public struct SUINavItem: View {
         }) {
             VStack(spacing: 2) {
                 SUIIcon(name: icon, size: 24, color: "inherit")
-                    .frame(width: 56, height: 24)
+                    .frame(width: compact ? 40 : 56, height: 24)
                     .overlay(alignment: .topTrailing) {
                         if !badge.isEmpty {
                             Text(badge)
@@ -46,14 +48,16 @@ public struct SUINavItem: View {
                                 .offset(x: -10)
                         }
                     }
-                Text(label)
-                    .font(SUIFont.font(size: 12, weight: active ? 700 : 500, scale: theme.fontScale))
-                    .lineLimit(1)
+                if !compact {
+                    Text(label)
+                        .font(SUIFont.font(size: 12, weight: active ? 700 : 500, scale: theme.fontScale))
+                        .lineLimit(1)
+                }
             }
             .foregroundStyle(active ? colors.onSecondaryContainer : colors.onSurfaceVariant)
-            .padding(.vertical, 4)
-            .padding(.horizontal, 8)
-            .frame(minWidth: 64, maxWidth: .infinity)
+            .padding(.vertical, compact ? 8 : 4)
+            .padding(.horizontal, compact ? 0 : 8)
+            .frame(minWidth: compact ? 40 : 64, maxWidth: compact ? 40 : .infinity)
             // nền active phủ cả icon lẫn chữ
             .background(Capsule().fill(active ? colors.secondaryContainer : Color.clear))
             .contentShape(Capsule())

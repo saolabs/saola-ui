@@ -16,6 +16,14 @@
     "size": {
       "type": "number",
       "default": 40
+    },
+    "shape": {
+      "type": "enum",
+      "values": [
+        "circle",
+        "rounded"
+      ],
+      "default": "circle"
     }
   },
   "events": {},

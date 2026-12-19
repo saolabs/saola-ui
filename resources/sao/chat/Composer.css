@@ -32,3 +32,8 @@
 .sui-composer__input:focus-visible { outline: none; }
 
 .sui-composer__input::placeholder { color: var(--sui-color-on-surface-variant); }
+
+.sui-composer__trailing { display: flex; align-items: center; gap: 2px; }
+
+/* chưa gõ gì: chữ gợi ý một dòng, không làm ô cao lên trên màn hẹp */
+.sui-composer__input:placeholder-shown { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

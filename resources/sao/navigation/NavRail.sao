@@ -1,4 +1,5 @@
 @props(
+    compact: boolean = false,
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -6,7 +7,7 @@
 )
 
 <template>
-    <nav class="sui-nav-rail {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+    <nav class="sui-nav-rail {{ suiClass }}" @class({ 'sui-nav-rail--compact': compact, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
         @if(@hasSlot('header'))
             <div class="sui-nav-rail__header">@slot('header')</div>
         @endif

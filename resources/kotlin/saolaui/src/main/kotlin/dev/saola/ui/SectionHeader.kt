@@ -53,11 +53,20 @@ fun SUISectionHeader(
     title: String,
     subtitle: String = "",
     chevron: Boolean = false,
+    actionLabel: String = "",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
+    onAction: () -> Unit = {},
 ) {
     val colors = LocalSUITheme.current.colors
+    if (actionLabel.isNotEmpty()) {
+        Row(modifier.suiComponentLayout(layout).fillMaxWidth().defaultMinSize(minHeight = 32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(title, style = suiTextStyle(14f, 20f, 700, colors.onSurfaceVariant), modifier = Modifier.semantics { heading() })
+            Text("$actionLabel →", style = suiTextStyle(13f, 20f, 600, colors.primary), modifier = Modifier.clickable(onClick = onAction).padding(4.dp))
+        }
+        return
+    }
     Column(
         modifier.suiComponentLayout(layout).fillMaxWidth().defaultMinSize(minHeight = 44.dp)
             .clickable(onClick = onClick)

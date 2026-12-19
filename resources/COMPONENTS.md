@@ -18,7 +18,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | Component | Props (default; `*` required) | Events | Slots |
 |---|---|---|---|
 | `CodeBlock` | `code`*, `language` | `copy` | — |
-| `Composer` | `placeholder`, `disabled` = false, `maxRows` = 6 | `send` (string) | `leading` |
+| `Composer` | `placeholder`, `disabled` = false, `maxRows` = 6, `sendIcon` = "send" | `send` (string) | `leading`, `trailing` |
 | `Message` | `role` (user\|assistant), `name` | — | `default` |
 | `TypingIndicator` | `label` = "Đang trả lời" | — | — |
 
@@ -28,13 +28,13 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 |---|---|---|---|
 | `Badge` | `label`*, `tone` (primary\|neutral\|error) | — | — |
 | `Cover` | `title`*, `subtitle`, `color` = "#334155", `src`, `ratio` = 0.68 | `click` | — |
-| `ListItem` | `headline`*, `supporting`, `icon`, `selected` = false, `disabled` = false | `click` | `leading`, `trailing` |
+| `ListItem` | `headline`*, `supporting`, `icon`, `selected` = false, `disabled` = false, `variant` (plain\|outlined), `lines` = 1 | `click` | `leading`, `trailing` |
 | `MediaCard` | `title`*, `subtitle`, `src`, `shape` (rounded\|circle), `icon` = "image" | `click` | — |
 | `MiniPlayer` | `title`*, `subtitle`, `src`, `playing` = false, `progress` = 0 | `toggle`, `next`, `open` | — |
 | `Rating` | `value`*, `count` | — | — |
 | `ReorderItem` | — | — | `default` |
 | `ReorderList` | — | `reorder` (array) | `default` |
-| `SectionHeader` | `title`*, `subtitle`, `chevron` = false | `click` | — |
+| `SectionHeader` | `title`*, `subtitle`, `chevron` = false, `actionLabel` | `click`, `action` | — |
 | `Stat` | `label`*, `value`*, `hint`, `icon`, `tone` (neutral\|success\|error) | — | — |
 | `SwipeAction` | `label`*, `icon`, `tone` (primary\|danger\|neutral) | `click` | — |
 | `SwipeItem` | — | — | `default`, `actions` |
@@ -56,7 +56,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 
 | Component | Props (default; `*` required) | Events | Slots |
 |---|---|---|---|
-| `Avatar` | `name`*, `src`, `size` = 40 | — | — |
+| `Avatar` | `name`*, `src`, `size` = 40, `shape` (circle\|rounded) | — | — |
 | `Em` | — | — | `default` |
 | `Icon` | `name`*, `size` = 24, `color` (inherit\|onSurface\|onSurfaceVariant\|primary\|onPrimary\|secondary\|tertiary\|error\|success\|warning\|info), `filled` = false, `weight` = 2, `label` | — | — |
 | `Image` | `src`*, `alt`, `fit` (cover\|contain\|fill\|none), `ratio`, `placeholder`, `lazy` = true, `shape` (none\|xs\|sm\|md\|lg\|xl\|full) | `load`, `error` | — |
@@ -106,9 +106,10 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Breadcrumb` | `label`*, `current` = false | `click` | — |
 | `Breadcrumbs` | — | — | `default` |
 | `NavBar` | `variant` (standard\|floating) | — | `default` |
-| `NavItem` | `icon`*, `label`*, `active` = false, `badge`, `to`, `params` | `click` | — |
-| `NavRail` | — | — | `header`, `default`, `footer` |
+| `NavItem` | `icon`*, `label`*, `active` = false, `badge`, `to`, `params`, `compact` = false | `click` | — |
+| `NavRail` | `compact` = false | — | `header`, `default`, `footer` |
 | `Pagination` | `page` = 1, `pages` = 1, `previousLabel` = "Trang trước", `nextLabel` = "Trang sau" | `change` (number) | — |
+| `Shortcut` | `icon`*, `label`*, `tone` (default\|accent\|muted) | `click` | — |
 | `TabItem` | `label`*, `icon`, `selected` = false, `count` | `click` | — |
 | `Tabs` | — | — | `default` |
 | `TopAppBar` | `title`, `size` (small\|large), `backButton` = false | — | `leading`, `trailing`, `default` |

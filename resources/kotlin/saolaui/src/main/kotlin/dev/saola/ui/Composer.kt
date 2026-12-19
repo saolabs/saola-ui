@@ -34,10 +34,12 @@ fun SUIComposer(
     placeholder: String = "",
     disabled: Boolean = false,
     maxRows: Double = 6.0,
+    sendIcon: String = "send",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onSend: (String) -> Unit = {},
     leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalSUITheme.current.colors
     var text by rememberSaveable { mutableStateOf("") }
@@ -76,6 +78,7 @@ fun SUIComposer(
                 inner()
             },
         )
-        SUIIconButton(icon = "send", label = "Gửi", variant = "filled", disabled = disabled || text.isBlank(), onClick = send)
+        if (trailing != null) trailing()
+        SUIIconButton(icon = sendIcon, label = "Gửi", variant = "filled", disabled = disabled || text.isBlank(), onClick = send)
     }
 }

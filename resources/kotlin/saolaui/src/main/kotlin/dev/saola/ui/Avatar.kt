@@ -22,6 +22,7 @@ fun SUIAvatar(
     name: String,
     src: String = "",
     size: Double = 40.0,
+    shape: String = "circle",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
 ) {
@@ -31,7 +32,7 @@ fun SUIAvatar(
         modifier = modifier
             .suiComponentLayout(layout)
             .size(size.dp)
-            .clip(CircleShape)
+            .clip(if (shape == "rounded") androidx.compose.foundation.shape.RoundedCornerShape(SUIShape.radius("md")) else CircleShape)
             .background(colors.primaryContainer)
             .semantics { contentDescription = name },
     ) {

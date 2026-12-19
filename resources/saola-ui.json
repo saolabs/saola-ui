@@ -21,9 +21,12 @@
     "archive",
     "arrow-left",
     "arrow-right",
+    "arrow-up",
     "bag",
+    "book-closed",
     "book",
     "bot",
+    "briefcase",
     "calendar",
     "check-circle",
     "check",
@@ -36,26 +39,35 @@
     "copy",
     "error",
     "external-link",
+    "file-text",
     "folder",
+    "gauge",
+    "globe",
     "graduation",
+    "grid",
     "grip",
     "heart",
+    "history-dashed",
     "home",
     "image",
     "info",
+    "layout",
     "library",
     "logout",
     "menu",
+    "message-circle",
     "message",
     "minus",
     "moon",
     "more-vertical",
+    "palette",
     "panel-left",
     "paperclip",
     "pause",
     "pencil",
     "play",
     "plus",
+    "power",
     "saola-mark",
     "search",
     "send",
@@ -1643,6 +1655,29 @@
         }
       }
     },
+    "navigation::Shortcut": {
+      "name": "Shortcut",
+      "group": "navigation",
+      "saoView": "saolaui.navigation.Shortcut",
+      "spec": "spec/components/navigation/Shortcut.json",
+      "targets": {
+        "web": {
+          "sao": "sao/navigation/Shortcut.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Shortcut.swift",
+          "symbol": "SUIShortcut"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Shortcut.kt",
+          "symbol": "SUIShortcut"
+        },
+        "rust": {
+          "file": "src/desktop/Shortcut.rs",
+          "symbol": "saola_ui::desktop::shortcut"
+        }
+      }
+    },
     "navigation::TabItem": {
       "name": "TabItem",
       "group": "navigation",
@@ -1919,6 +1954,7 @@
     "NavItem": "navigation::NavItem",
     "NavRail": "navigation::NavRail",
     "Pagination": "navigation::Pagination",
+    "Shortcut": "navigation::Shortcut",
     "TabItem": "navigation::TabItem",
     "Tabs": "navigation::Tabs",
     "TopAppBar": "navigation::TopAppBar",

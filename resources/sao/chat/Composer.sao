@@ -4,6 +4,7 @@
         placeholder: string = '',
         disabled: boolean = false,
         maxRows: number = 6,
+        sendIcon: string = 'send',
         suiLayoutStyle: string = '',
         suiHidden: boolean = false,
         suiClass: string = '',
@@ -42,6 +43,9 @@
             @bind(text)
             @keydown(onKey($event))
         ></textarea>
+        @if(@hasSlot('trailing'))
+            <div class="sui-composer__trailing">@slot('trailing')</div>
+        @endif
         <button
             type="button"
             class="sui-icon-btn sui-icon-btn--filled sui-icon-btn--md"
@@ -50,7 +54,7 @@
             @disabled(disabled || !text.trim())
             @click(send())
         >
-            <Icon name="send" :size="20" />
+            <Icon :name="sendIcon" :size="20" />
         </button>
     </div>
 </template>

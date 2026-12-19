@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun SUINavRail(
+    compact: Boolean = false,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     header: (@Composable () -> Unit)? = null,
@@ -48,7 +49,7 @@ fun SUINavRail(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.suiComponentLayout(layout).width(80.dp).fillMaxHeight().background(colors.surfaceContainer).padding(vertical = 12.dp),
+        modifier = modifier.suiComponentLayout(layout).width(if (compact) 56.dp else 80.dp).fillMaxHeight().background(colors.surfaceContainer).padding(vertical = 12.dp),
     ) {
         if (header != null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { header() }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }

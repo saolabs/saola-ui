@@ -30,3 +30,8 @@
 .sui-list-item__headline { font-size: var(--sui-type-body-large-size); line-height: var(--sui-type-body-large-line); }
 
 .sui-list-item__supporting { font-size: var(--sui-type-body-small-size); line-height: var(--sui-type-body-small-line); color: var(--sui-color-on-surface-variant); }
+
+.sui-list-item--outlined { align-items: flex-start; height: 100%; padding: 14px 12px; border: 1px solid var(--sui-color-outline-variant); border-radius: var(--sui-radius-lg); background-color: var(--sui-color-surface-container-lowest); }
+.sui-list-item--multiline .sui-list-item__headline,
+.sui-list-item--multiline .sui-list-item__supporting { display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: var(--sui-list-lines); }
+.sui-list-item--multiline .sui-list-item__headline { -webkit-line-clamp: 2; }

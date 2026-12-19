@@ -2,6 +2,7 @@
     name: string,
     src: string = '',
     size: number = 40,
+    shape: string = 'circle',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -10,7 +11,7 @@
 
 <template>
     <span
-        class="sui-avatar {{ suiClass }}"
+        class="sui-avatar sui-avatar--{{ shape }} {{ suiClass }}"
         @class({ 'sui-hidden': suiHidden })
         role="img"
         :aria-label="name"

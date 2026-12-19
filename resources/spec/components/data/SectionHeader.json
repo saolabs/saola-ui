@@ -16,12 +16,21 @@
     "chevron": {
       "type": "boolean",
       "default": false
+    },
+    "actionLabel": {
+      "type": "string",
+      "optional": true,
+      "note": "nút chữ bên phải tiêu đề; có nó thì tiêu đề cỡ nhỏ"
     }
   },
   "events": {
     "click": {
       "payload": null,
       "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus"
+    },
+    "action": {
+      "payload": null,
+      "when": "chạm/nhấp nút actionLabel"
     }
   },
   "slots": {},

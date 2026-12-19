@@ -22,6 +22,7 @@ import dev.saola.saolanative.SaolaValue
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,6 +56,8 @@ fun SUIListItem(
     icon: String = "",
     selected: Boolean = false,
     disabled: Boolean = false,
+    variant: String = "plain",
+    lines: Double = 1.0,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
@@ -63,17 +66,21 @@ fun SUIListItem(
 ) {
     val colors = LocalSUITheme.current.colors
     val fg = if (selected) colors.onSecondaryContainer else colors.onSurface
+    val outlined = variant == "outlined"
+    val shape = if (outlined) androidx.compose.foundation.shape.RoundedCornerShape(SUIShape.radius("lg")) else CircleShape
+    val max = lines.toInt().coerceAtLeast(1)
     Row(
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = if (outlined) Alignment.Top else Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier
             .suiComponentLayout(layout)
             .fillMaxWidth()
             .defaultMinSize(minHeight = 48.dp)
-            .clip(CircleShape)
-            .background(if (selected) colors.secondaryContainer else Color.Transparent)
+            .clip(shape)
+            .background(if (selected) colors.secondaryContainer else if (outlined) colors.surfaceContainerLowest else Color.Transparent)
+            .then(if (outlined) Modifier.border(1.dp, colors.outlineVariant, shape) else Modifier)
             .clickable(enabled = !disabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = if (outlined) 12.dp else 16.dp, vertical = if (outlined) 14.dp else 8.dp)
             .alpha(if (disabled) 0.38f else 1f),
     ) {
         CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) {
@@ -83,9 +90,9 @@ fun SUIListItem(
             }
         }
         Column(Modifier.weight(1f)) {
-            Text(headline, style = suiTextStyle(16f, 24f, 400, fg), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(headline, style = suiTextStyle(16f, 24f, 400, fg), maxLines = max.coerceAtMost(2), overflow = TextOverflow.Ellipsis)
             if (supporting.isNotEmpty()) {
-                Text(supporting, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(supporting, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant), maxLines = max, overflow = TextOverflow.Ellipsis)
             }
         }
         if (trailing != null) {

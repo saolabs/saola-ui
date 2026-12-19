@@ -21,7 +21,7 @@
 
 .sui-icon-btn--standard.sui-icon-btn--selected { color: var(--sui-color-primary); }
 
-.sui-icon-btn--filled { background-color: var(--sui-color-primary); color: var(--sui-color-on-primary); }
+.sui-icon-btn--filled { background: var(--sui-fill-primary, var(--sui-color-primary)); color: var(--sui-color-on-primary); }
 
 .sui-icon-btn--tonal { background-color: var(--sui-color-secondary-container); color: var(--sui-color-on-secondary-container); }
 

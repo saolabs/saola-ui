@@ -3,6 +3,7 @@
     title: string,
     subtitle: string = '',
     chevron: boolean = false,
+    actionLabel: string = '',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -10,7 +11,12 @@
 )
 
 <template>
+    <div #if="actionLabel" class="sui-section-header sui-section-header--action {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <h3 class="sui-section-header__text">{{ title }}</h3>
+        <button type="button" class="sui-section-header__action" @click($view.emit('action'))>{{ actionLabel }}<Icon name="arrow-right" :size="14" /></button>
+    </div>
     <button
+        #else
         type="button"
         class="sui-section-header {{ suiClass }}"
         @class({ 'sui-section-header--link': chevron, 'sui-hidden': suiHidden })

@@ -24,6 +24,20 @@
     "disabled": {
       "type": "boolean",
       "default": false
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "plain",
+        "outlined"
+      ],
+      "default": "plain",
+      "note": "outlined: thẻ có viền, icon/leading canh trên"
+    },
+    "lines": {
+      "type": "number",
+      "default": 1,
+      "note": "số dòng tối đa của headline (tối đa 2) và supporting"
     }
   },
   "events": {

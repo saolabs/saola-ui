@@ -1,4 +1,6 @@
 package dev.saola.ui
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import dev.saola.saolanative.SaolaRouter
 import dev.saola.saolanative.SaolaValue
@@ -44,6 +46,7 @@ fun SUINavItem(
     label: String,
     active: Boolean = false,
     badge: String = "",
+    compact: Boolean = false,
     to: String = "",
     params: SaolaValue = SaolaValue.Null,
     layout: SUILayoutProps = SUILayoutProps.Default,
@@ -56,7 +59,7 @@ fun SUINavItem(
         verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier
             .suiComponentLayout(layout)
-            .defaultMinSize(minWidth = 56.dp)
+            .defaultMinSize(minWidth = if (compact) 40.dp else 56.dp)
             // nền active và hiệu ứng chạm phủ cả icon lẫn chữ
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
             .background(if (active) colors.secondaryContainer else Color.Transparent)
@@ -65,11 +68,12 @@ fun SUINavItem(
                 // mục điều hướng là tab: thay màn hiện tại, không chồng lịch sử (web: thẻ <a>)
                 if (to.isNotEmpty()) SaolaRouter.replace(to, params)
             }
-            .padding(vertical = 6.dp, horizontal = 8.dp),
+            .padding(vertical = if (compact) 8.dp else 6.dp, horizontal = if (compact) 0.dp else 8.dp)
+            .semantics { contentDescription = label },
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(56.dp, 24.dp),
+            modifier = Modifier.size(if (compact) 40.dp else 56.dp, 24.dp),
         ) {
             CompositionLocalProvider(LocalContentColor provides if (active) colors.onSecondaryContainer else colors.onSurfaceVariant) {
                 SUIIcon(name = icon, size = 24.0, color = "inherit")
@@ -82,6 +86,6 @@ fun SUINavItem(
                 )
             }
         }
-        Text(label, style = suiTextStyle(12f, 16f, if (active) 700 else 500, if (active) colors.onSecondaryContainer else colors.onSurfaceVariant), maxLines = 1)
+        if (!compact) Text(label, style = suiTextStyle(12f, 16f, if (active) 700 else 500, if (active) colors.onSecondaryContainer else colors.onSurfaceVariant), maxLines = 1)
     }
 }

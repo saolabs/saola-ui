@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Component `Shortcut`; NavRail/NavItem `compact`; Avatar `shape`; ListItem `variant="outlined"`, `lines`; SectionHeader `actionLabel`; Composer slot `trailing` và prop `sendIcon`; Menu hiện `icon` cạnh chữ; icon mới (palette, briefcase, globe, gauge…).
 - New components on all four targets (76 in total): `MediaCard`, `MiniPlayer`, `Table` / `TableRow` / `TableCell`, `Hero`, `Footer`, `CodeBlock`, `TypingIndicator`.
 - New icons: `play`, `pause`, `skip-next`, `copy`.
 - On desktop (GTK/WinUI) the new components are plain layouts: no artwork images, no progress line, no copy button, static typing dots.

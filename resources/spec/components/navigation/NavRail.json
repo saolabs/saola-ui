@@ -5,7 +5,13 @@
   "phase": "U4",
   "role": "navigation",
   "layoutProps": true,
-  "props": {},
+  "props": {
+    "compact": {
+      "type": "boolean",
+      "default": false,
+      "note": "rail hẹp 56px cho NavItem compact"
+    }
+  },
   "events": {},
   "slots": {
     "header": {

@@ -4,6 +4,7 @@ use super::{LayoutProps, Node, current_theme, intern, set_role_color, text_node}
 pub struct Props {
     pub name: String,
     pub size: f64,
+    pub shape: String,
     pub layout: LayoutProps,
 }
 
@@ -12,7 +13,7 @@ pub fn render(props: &Props, key: impl Into<String>) -> Node {
     let theme = current_theme();
     let size = if props.size > 0.0 { props.size } else { 40.0 };
     let mut node = Node::new("span", key.clone());
-    for (k, v) in [("display", "flex"), ("align-items", "center"), ("justify-content", "center"), ("border-radius", "9999px")] {
+    for (k, v) in [("display", "flex"), ("align-items", "center"), ("justify-content", "center"), ("border-radius", if props.shape == "rounded" { "12px" } else { "9999px" })] {
         node.style.set(k, v);
     }
     node.style.set("width", intern(format!("{size}px")));

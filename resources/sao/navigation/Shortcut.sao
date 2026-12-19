@@ -1,0 +1,18 @@
+@use saolaui::foundation::Icon
+@props(
+    icon: string,
+    label: string,
+    tone: string = 'default',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+{{-- Lối tắt: ô tròn chứa icon, nhãn bên dưới. --}}
+<template>
+    <button type="button" class="sui-shortcut sui-shortcut--{{ tone }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        <span class="sui-shortcut__tile"><Icon :name="icon" :size="20" /></span>
+        <span class="sui-shortcut__label">{{ label }}</span>
+    </button>
+</template>

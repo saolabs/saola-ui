@@ -10,6 +10,8 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
     public let icon: String
     public let selected: Bool
     public let disabled: Bool
+    public let variant: String
+    public let lines: Int
     public let layout: SUILayoutProps
     public let onClick: () -> Void
     private let leading: () -> Leading
@@ -21,6 +23,8 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
         icon: String = "",
         selected: Bool = false,
         disabled: Bool = false,
+        variant: String = "plain",
+        lines: Double = 1,
         layout: SUILayoutProps = .default,
         onClick: @escaping () -> Void = {},
         @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
@@ -31,6 +35,8 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
         self.icon = icon
         self.selected = selected
         self.disabled = disabled
+        self.variant = variant
+        self.lines = max(1, Int(lines))
         self.layout = layout
         self.onClick = onClick
         self.leading = leading
@@ -40,8 +46,10 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         let fg = selected ? colors.onSecondaryContainer : colors.onSurface
-        Button(action: { if !disabled { onClick() } }) {
-            HStack(spacing: 12) {
+        let outlined = variant == "outlined"
+        let shape = RoundedRectangle(cornerRadius: outlined ? SUIShape.radius("lg") : 999, style: .continuous)
+        return Button(action: { if !disabled { onClick() } }) {
+            HStack(alignment: outlined ? .top : .center, spacing: 12) {
                 if Leading.self != EmptyView.self {
                     leading().foregroundStyle(colors.onSurfaceVariant)
                 } else if !icon.isEmpty {
@@ -50,23 +58,24 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(headline)
                         .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
-                        .lineLimit(1)
+                        .lineLimit(min(lines, 2))
                     if !supporting.isEmpty {
                         Text(supporting)
                             .font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale))
                             .foregroundStyle(colors.onSurfaceVariant)
-                            .lineLimit(1)
+                            .lineLimit(lines)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 trailing().foregroundStyle(colors.onSurfaceVariant)
             }
             .foregroundStyle(fg)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .padding(.horizontal, outlined ? 12 : 16)
+            .padding(.vertical, outlined ? 14 : 8)
             .frame(minHeight: 48)
-            .background(Capsule().fill(selected ? colors.secondaryContainer : Color.clear))
-            .contentShape(Capsule())
+            .background(shape.fill(selected ? colors.secondaryContainer : (outlined ? colors.surfaceContainerLowest : Color.clear)))
+            .overlay { if outlined { shape.strokeBorder(colors.outlineVariant, lineWidth: 1) } }
+            .contentShape(shape)
         }
         .buttonStyle(.plain)
         .disabled(disabled)

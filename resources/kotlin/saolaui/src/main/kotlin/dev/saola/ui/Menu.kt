@@ -61,6 +61,7 @@ fun SUIMenu(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (icon != "more-vertical") CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = icon, size = 18.0, color = "inherit") }
                 Text(label, style = suiTextStyle(14f, 20f, 600, colors.onSurfaceVariant))
                 if (caret) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 15.0, color = "inherit") }
             }

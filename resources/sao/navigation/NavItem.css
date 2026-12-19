@@ -45,3 +45,7 @@
   font-size: 11px;
   line-height: 16px;
 }
+
+.sui-nav-item--compact { justify-content: center; width: 40px; min-width: 40px; height: 40px; padding: 0; border-radius: var(--sui-radius-md); }
+.sui-nav-item--compact .sui-nav-item__indicator { width: 40px; }
+.sui-nav-item--compact .sui-nav-item__label { display: none; }

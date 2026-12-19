@@ -1,0 +1,45 @@
+{
+  "name": "Shortcut",
+  "path": "saolaui::navigation::Shortcut",
+  "exportRoot": true,
+  "phase": "U6",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "icon": {
+      "type": "icon"
+    },
+    "label": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "default",
+        "accent",
+        "muted"
+      ],
+      "default": "default",
+      "note": "accent: nổi bật theo màu chính; muted: ô nét đứt (thêm mới)"
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "tile": 44,
+    "shape": "shape.radius.full",
+    "label": "typography.roles.labelMedium"
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}

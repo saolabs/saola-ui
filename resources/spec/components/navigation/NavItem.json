@@ -28,6 +28,11 @@
     "params": {
       "type": "object",
       "optional": true
+    },
+    "compact": {
+      "type": "boolean",
+      "default": false,
+      "note": "ô vuông 40px chỉ có icon; label vẫn là nhãn trợ năng"
     }
   },
   "events": {

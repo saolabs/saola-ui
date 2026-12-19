@@ -29,6 +29,7 @@ public struct SUIMenu<Content: View>: View {
                 SUIIcon(name: icon, size: 24, color: "inherit").foregroundStyle(colors.onSurfaceVariant).frame(width: 48, height: 48)
             } else {
                 HStack(spacing: 4) {
+                    if icon != "more-vertical" { SUIIcon(name: icon, size: 18, color: "inherit") }
                     Text(label).font(SUIFont.font(size: 14, weight: 600, scale: theme.fontScale))
                     if caret { SUIIcon(name: "chevron-down", size: 15, color: "inherit") }
                 }

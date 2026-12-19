@@ -4,6 +4,7 @@
     label: string,
     active: boolean = false,
     badge: string = '',
+    compact: boolean = false,
     to: string = '',
     params: any = {},
     suiLayoutStyle: string = '',
@@ -17,9 +18,11 @@
     <a
         #if="to"
         class="sui-nav-item {{ suiClass }}"
-        @class({ 'sui-nav-item--active': active, 'sui-hidden': suiHidden })
+        @class({ 'sui-nav-item--active': active, 'sui-nav-item--compact': compact, 'sui-hidden': suiHidden })
         href="{{ href(to, params) }}"
         :aria-current="active ? 'page' : null"
+        :aria-label="label"
+        :title="compact ? label : null"
         :style="suiLayoutStyle + suiStyle"
         @click($view.emit('click'))
     >
@@ -33,8 +36,10 @@
         #else
         type="button"
         class="sui-nav-item {{ suiClass }}"
-        @class({ 'sui-nav-item--active': active, 'sui-hidden': suiHidden })
+        @class({ 'sui-nav-item--active': active, 'sui-nav-item--compact': compact, 'sui-hidden': suiHidden })
         :aria-current="active ? 'page' : 'false'"
+        :aria-label="label"
+        :title="compact ? label : null"
         :style="suiLayoutStyle + suiStyle"
         @click($view.emit('click'))
     >

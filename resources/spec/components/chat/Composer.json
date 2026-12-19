@@ -17,6 +17,11 @@
     "maxRows": {
       "type": "number",
       "default": 6
+    },
+    "sendIcon": {
+      "type": "icon",
+      "default": "send",
+      "note": "icon của nút gửi"
     }
   },
   "events": {
@@ -27,6 +32,11 @@
   },
   "slots": {
     "leading": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "trailing": {
       "content": "block",
       "required": false,
       "many": true

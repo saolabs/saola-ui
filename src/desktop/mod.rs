@@ -128,6 +128,8 @@ pub mod select;
 pub mod select_option;
 #[path = "Skeleton.rs"]
 pub mod skeleton;
+#[path = "Shortcut.rs"]
+pub mod shortcut;
 #[path = "Slider.rs"]
 pub mod slider;
 #[path = "Spacer.rs"]

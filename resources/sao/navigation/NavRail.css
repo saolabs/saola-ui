@@ -13,3 +13,6 @@
 
 .sui-nav-rail__header,
 .sui-nav-rail__footer { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+.sui-nav-rail--compact { width: 56px; gap: 4px; }
+.sui-nav-rail--compact .sui-nav-rail__items { gap: 4px; }

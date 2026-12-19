@@ -23,3 +23,7 @@
 .sui-section-header__text { font-size: 22px; line-height: 28px; font-weight: 700; }
 
 .sui-section-header__subtitle { font-size: 14px; line-height: 20px; color: var(--sui-color-on-surface-variant); }
+
+.sui-section-header--action { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.sui-section-header--action .sui-section-header__text { margin: 0; font-size: var(--sui-type-title-small-size); line-height: var(--sui-type-title-small-line); color: var(--sui-color-on-surface-variant); }
+.sui-section-header__action { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; border: 0; background: none; color: var(--sui-color-primary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }

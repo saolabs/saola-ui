@@ -1,6 +1,6 @@
 import SwiftUI
 
-public struct SUIComposer<Leading: View>: View {
+public struct SUIComposer<Leading: View, Trailing: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
     @State private var text = ""
@@ -9,24 +9,30 @@ public struct SUIComposer<Leading: View>: View {
     public let placeholder: String
     public let disabled: Bool
     public let maxRows: Int
+    public let sendIcon: String
     public let layout: SUILayoutProps
     public let onSend: (String) -> Void
     private let leading: () -> Leading
+    private let trailing: () -> Trailing
 
     public init(
         placeholder: String = "",
         disabled: Bool = false,
         maxRows: Double = 6,
+        sendIcon: String = "send",
         layout: SUILayoutProps = .default,
         onSend: @escaping (String) -> Void = { _ in },
-        @ViewBuilder leading: @escaping () -> Leading = { EmptyView() }
+        @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
+        @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() }
     ) {
         self.placeholder = placeholder
         self.disabled = disabled
         self.maxRows = max(1, Int(maxRows))
+        self.sendIcon = sendIcon
         self.layout = layout
         self.onSend = onSend
         self.leading = leading
+        self.trailing = trailing
     }
 
     private func send() {
@@ -52,8 +58,9 @@ public struct SUIComposer<Leading: View>: View {
                 .disabled(disabled)
                 .onSubmit(send)
                 .accessibilityLabel(placeholder)
+            trailing()
             SUIIconButton(
-                icon: "send",
+                icon: sendIcon,
                 label: "Gửi",
                 variant: "filled",
                 disabled: disabled || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
