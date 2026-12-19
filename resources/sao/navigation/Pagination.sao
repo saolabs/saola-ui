@@ -1,0 +1,19 @@
+@use saolaui::foundation::Icon
+@props(
+    page: number = 1,
+    pages: number = 1,
+    previousLabel: string = 'Trang trước',
+    nextLabel: string = 'Trang sau',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <nav class="sui-pagination {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <button type="button" class="sui-pagination__button" :aria-label="previousLabel" @disabled(page <= 1) @click($view.emit('change', page - 1))><Icon name="chevron-left" :size="20" /></button>
+        <span class="sui-pagination__status">{{ page }} / {{ pages }}</span>
+        <button type="button" class="sui-pagination__button" :aria-label="nextLabel" @disabled(page >= pages) @click($view.emit('change', page + 1))><Icon name="chevron-right" :size="20" /></button>
+    </nav>
+</template>

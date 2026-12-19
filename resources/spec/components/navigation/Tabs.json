@@ -1,0 +1,27 @@
+{
+  "name": "Tabs",
+  "path": "saolaui::navigation::Tabs",
+  "exportRoot": true,
+  "phase": "U10",
+  "role": "tablist",
+  "layoutProps": true,
+  "props": {},
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": true,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "divider": "color.outlineVariant"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

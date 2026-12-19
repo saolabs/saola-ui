@@ -420,6 +420,29 @@
         }
       }
     },
+    "data::Stat": {
+      "name": "Stat",
+      "group": "data",
+      "saoView": "saolaui.data.Stat",
+      "spec": "spec/components/data/Stat.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/Stat.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Stat.swift",
+          "symbol": "SUIStat"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Stat.kt",
+          "symbol": "SUIStat"
+        },
+        "rust": {
+          "file": "src/desktop/Stat.rs",
+          "symbol": "saola_ui::desktop::stat"
+        }
+      }
+    },
     "data::SwipeAction": {
       "name": "SwipeAction",
       "group": "data",
@@ -463,6 +486,52 @@
         "rust": {
           "file": "src/desktop/SwipeItem.rs",
           "symbol": "saola_ui::desktop::swipe_item"
+        }
+      }
+    },
+    "feedback::Banner": {
+      "name": "Banner",
+      "group": "feedback",
+      "saoView": "saolaui.feedback.Banner",
+      "spec": "spec/components/feedback/Banner.json",
+      "targets": {
+        "web": {
+          "sao": "sao/feedback/Banner.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Banner.swift",
+          "symbol": "SUIBanner"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Banner.kt",
+          "symbol": "SUIBanner"
+        },
+        "rust": {
+          "file": "src/desktop/Banner.rs",
+          "symbol": "saola_ui::desktop::banner"
+        }
+      }
+    },
+    "feedback::EmptyState": {
+      "name": "EmptyState",
+      "group": "feedback",
+      "saoView": "saolaui.feedback.EmptyState",
+      "spec": "spec/components/feedback/EmptyState.json",
+      "targets": {
+        "web": {
+          "sao": "sao/feedback/EmptyState.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/EmptyState.swift",
+          "symbol": "SUIEmptyState"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/EmptyState.kt",
+          "symbol": "SUIEmptyState"
+        },
+        "rust": {
+          "file": "src/desktop/EmptyState.rs",
+          "symbol": "saola_ui::desktop::empty_state"
         }
       }
     },
@@ -1340,6 +1409,75 @@
         }
       }
     },
+    "navigation::Pagination": {
+      "name": "Pagination",
+      "group": "navigation",
+      "saoView": "saolaui.navigation.Pagination",
+      "spec": "spec/components/navigation/Pagination.json",
+      "targets": {
+        "web": {
+          "sao": "sao/navigation/Pagination.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Pagination.swift",
+          "symbol": "SUIPagination"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Pagination.kt",
+          "symbol": "SUIPagination"
+        },
+        "rust": {
+          "file": "src/desktop/Pagination.rs",
+          "symbol": "saola_ui::desktop::pagination"
+        }
+      }
+    },
+    "navigation::TabItem": {
+      "name": "TabItem",
+      "group": "navigation",
+      "saoView": "saolaui.navigation.TabItem",
+      "spec": "spec/components/navigation/TabItem.json",
+      "targets": {
+        "web": {
+          "sao": "sao/navigation/TabItem.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/TabItem.swift",
+          "symbol": "SUITabItem"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/TabItem.kt",
+          "symbol": "SUITabItem"
+        },
+        "rust": {
+          "file": "src/desktop/TabItem.rs",
+          "symbol": "saola_ui::desktop::tab_item"
+        }
+      }
+    },
+    "navigation::Tabs": {
+      "name": "Tabs",
+      "group": "navigation",
+      "saoView": "saolaui.navigation.Tabs",
+      "spec": "spec/components/navigation/Tabs.json",
+      "targets": {
+        "web": {
+          "sao": "sao/navigation/Tabs.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Tabs.swift",
+          "symbol": "SUITabs"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Tabs.kt",
+          "symbol": "SUITabs"
+        },
+        "rust": {
+          "file": "src/desktop/Tabs.rs",
+          "symbol": "saola_ui::desktop::tabs"
+        }
+      }
+    },
     "navigation::TopAppBar": {
       "name": "TopAppBar",
       "group": "navigation",
@@ -1517,8 +1655,11 @@
     "ReorderItem": "data::ReorderItem",
     "ReorderList": "data::ReorderList",
     "SectionHeader": "data::SectionHeader",
+    "Stat": "data::Stat",
     "SwipeAction": "data::SwipeAction",
     "SwipeItem": "data::SwipeItem",
+    "Banner": "feedback::Banner",
+    "EmptyState": "feedback::EmptyState",
     "ProgressBar": "feedback::ProgressBar",
     "Skeleton": "feedback::Skeleton",
     "Spinner": "feedback::Spinner",
@@ -1557,6 +1698,9 @@
     "NavBar": "navigation::NavBar",
     "NavItem": "navigation::NavItem",
     "NavRail": "navigation::NavRail",
+    "Pagination": "navigation::Pagination",
+    "TabItem": "navigation::TabItem",
+    "Tabs": "navigation::Tabs",
     "TopAppBar": "navigation::TopAppBar",
     "Alert": "overlays::Alert",
     "Loading": "overlays::Loading",

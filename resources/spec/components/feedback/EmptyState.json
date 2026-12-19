@@ -1,0 +1,40 @@
+{
+  "name": "EmptyState",
+  "path": "saolaui::feedback::EmptyState",
+  "exportRoot": true,
+  "phase": "U10",
+  "role": "status",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string",
+      "default": ""
+    },
+    "icon": {
+      "type": "string",
+      "default": "archive"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "title": "typography titleMedium",
+    "message": "color.onSurfaceVariant"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.title"
+  }
+}

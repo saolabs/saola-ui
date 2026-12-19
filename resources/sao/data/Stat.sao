@@ -1,0 +1,27 @@
+@use saolaui::foundation::Icon
+@props(
+    label: string,
+    value: string,
+    hint: string = '',
+    icon: string = '',
+    tone: string = 'neutral',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="group" class="sui-stat sui-stat--{{ tone }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <span class="sui-stat__label">
+            @if(icon)
+                <Icon :name="icon" :size="16" />
+            @endif
+            <span>{{ label }}</span>
+        </span>
+        <span class="sui-stat__value">{{ value }}</span>
+        @if(hint)
+            <span class="sui-stat__hint">{{ hint }}</span>
+        @endif
+    </div>
+</template>

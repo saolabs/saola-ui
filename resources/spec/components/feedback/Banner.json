@@ -1,0 +1,47 @@
+{
+  "name": "Banner",
+  "path": "saolaui::feedback::Banner",
+  "exportRoot": true,
+  "phase": "U10",
+  "role": "status",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "message": {
+      "type": "string",
+      "default": ""
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "info"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.<tone>Container",
+    "text": "color.on<Tone>Container"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "none"
+  }
+}

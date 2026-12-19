@@ -1,0 +1,23 @@
+@use saolaui::foundation::Icon
+@props(
+    title: string,
+    message: string = '',
+    icon: string = 'archive',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div class="sui-empty {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(icon)
+            <span class="sui-empty__icon"><Icon :name="icon" :size="32" /></span>
+        @endif
+        <p class="sui-empty__title">{{ title }}</p>
+        @if(message)
+            <p class="sui-empty__message">{{ message }}</p>
+        @endif
+        @children
+    </div>
+</template>

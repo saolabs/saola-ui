@@ -1,0 +1,5 @@
+.sui-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--sui-font-sans); font-size: 14px; color: var(--sui-color-on-surface-variant); font-variant-numeric: tabular-nums; }
+
+.sui-pagination__button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--sui-color-outline-variant); border-radius: 9999px; background: none; color: var(--sui-color-on-surface); cursor: pointer; }
+
+.sui-pagination__button:disabled { opacity: 0.38; cursor: default; }

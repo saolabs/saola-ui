@@ -1,0 +1,15 @@
+.sui-banner { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: var(--sui-radius-md, 12px); box-sizing: border-box; font-family: var(--sui-font-sans); font-size: 14px; line-height: 20px; }
+
+.sui-banner__body { display: flex; flex: 1 1 0; flex-direction: column; gap: 4px; min-width: 0; }
+
+.sui-banner__title { margin: 0; font-weight: 600; }
+
+.sui-banner__message { margin: 0; }
+
+.sui-banner--info { background-color: var(--sui-color-info-container); color: var(--sui-color-on-info-container); }
+
+.sui-banner--success { background-color: var(--sui-color-success-container); color: var(--sui-color-on-success-container); }
+
+.sui-banner--warning { background-color: var(--sui-color-warning-container); color: var(--sui-color-on-warning-container); }
+
+.sui-banner--error { background-color: var(--sui-color-error-container); color: var(--sui-color-on-error-container); }

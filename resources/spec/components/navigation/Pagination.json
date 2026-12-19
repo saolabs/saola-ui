@@ -1,0 +1,43 @@
+{
+  "name": "Pagination",
+  "path": "saolaui::navigation::Pagination",
+  "exportRoot": true,
+  "phase": "U10",
+  "role": "navigation",
+  "layoutProps": true,
+  "props": {
+    "page": {
+      "type": "number",
+      "default": 1
+    },
+    "pages": {
+      "type": "number",
+      "default": 1
+    },
+    "previousLabel": {
+      "type": "string",
+      "default": "Trang trước"
+    },
+    "nextLabel": {
+      "type": "string",
+      "default": "Trang sau"
+    }
+  },
+  "events": {
+    "change": {
+      "payload": "number",
+      "when": "bấm trang trước/sau; payload = số trang mới (từ 1)"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "button": "44px, color.outlineVariant"
+  },
+  "a11y": {
+    "minTarget": 44,
+    "label": "prop.previousLabel/nextLabel"
+  }
+}

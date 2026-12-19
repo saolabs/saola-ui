@@ -1,0 +1,25 @@
+@use saolaui::foundation::Icon
+@props(
+    title: string = '',
+    message: string = '',
+    tone: string = 'info',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="status" class="sui-banner sui-banner--{{ tone }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <Icon :name="tone === 'success' ? 'check-circle' : (tone === 'warning' ? 'warning' : (tone === 'error' ? 'error' : 'info'))" :size="20" />
+        <div class="sui-banner__body">
+            @if(title)
+                <p class="sui-banner__title">{{ title }}</p>
+            @endif
+            @if(message)
+                <p class="sui-banner__message">{{ message }}</p>
+            @endif
+            @children
+        </div>
+    </div>
+</template>

@@ -1,0 +1,23 @@
+@use saolaui::foundation::Icon
+@props(
+    label: string,
+    icon: string = '',
+    selected: boolean = false,
+    count: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button type="button" role="tab" class="sui-tab {{ suiClass }}" @class({ 'sui-tab--selected': selected, 'sui-hidden': suiHidden }) :aria-selected="selected ? 'true' : 'false'" :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+        @if(icon)
+            <Icon :name="icon" :size="18" />
+        @endif
+        <span>{{ label }}</span>
+        @if(count)
+            <span class="sui-tab__count">{{ count }}</span>
+        @endif
+    </button>
+</template>

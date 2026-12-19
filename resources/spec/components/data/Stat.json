@@ -1,0 +1,46 @@
+{
+  "name": "Stat",
+  "path": "saolaui::data::Stat",
+  "exportRoot": true,
+  "phase": "U10",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "hint": {
+      "type": "string",
+      "default": ""
+    },
+    "icon": {
+      "type": "string",
+      "default": ""
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "success",
+        "error"
+      ],
+      "default": "neutral"
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "value": "24px đậm, chữ số đều",
+    "tone": "màu của hint"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "label + value + hint"
+  }
+}

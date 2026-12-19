@@ -4,6 +4,18 @@ use std::sync::{Mutex, OnceLock};
 
 pub use saola_native::{Ctx, Handler, Node, Style};
 
+#[path = "Tabs.rs"]
+pub mod tabs;
+#[path = "TabItem.rs"]
+pub mod tab_item;
+#[path = "EmptyState.rs"]
+pub mod empty_state;
+#[path = "Banner.rs"]
+pub mod banner;
+#[path = "Stat.rs"]
+pub mod stat;
+#[path = "Pagination.rs"]
+pub mod pagination;
 #[path = "Accordion.rs"]
 pub mod accordion;
 #[path = "Alert.rs"]

@@ -1,0 +1,43 @@
+{
+  "name": "TabItem",
+  "path": "saolaui::navigation::TabItem",
+  "exportRoot": true,
+  "phase": "U10",
+  "role": "tab",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "default": ""
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    },
+    "count": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "selected": "color.primary + gạch chân 2px",
+    "height": 48
+  },
+  "a11y": {
+    "minTarget": 48,
+    "label": "prop.label"
+  }
+}
