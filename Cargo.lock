@@ -1461,7 +1461,7 @@ dependencies = [
 
 [[package]]
 name = "saola-native"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "android-keyring",
  "async-channel",
@@ -1475,7 +1475,7 @@ dependencies = [
 
 [[package]]
 name = "saola-ui"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "saola-native",
  "serde_json",

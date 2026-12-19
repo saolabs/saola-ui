@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 - 2026-12-20
 
 - Native: chữ gợi ý của `Composer` một dòng (Android), `Icon` không bị kéo giãn (Android), nhãn `Menu` không xuống dòng từng chữ (iOS).
 - iOS: `NavBar` (cả `standard`) là viên kính lỏng không nền phía sau, kéo ngón tay để chọn tab; `Scaffold` cho nội dung cuộn luồn dưới thanh dưới.
