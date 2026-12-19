@@ -60,7 +60,7 @@ fun SUISelect(
             androidx.compose.foundation.layout.Column(
                 Modifier.fillMaxWidth()
                     .onSizeChanged { fieldW = it.width }
-                    .background(colors.surface, RoundedCornerShape(8.dp))
+                    .background(colors.surfaceContainerLowest, RoundedCornerShape(8.dp))
                     .border(1.dp, colors.outlineVariant, RoundedCornerShape(8.dp))
                     .clip(RoundedCornerShape(8.dp))
                     .clickable(enabled = !disabled) { expanded = true }

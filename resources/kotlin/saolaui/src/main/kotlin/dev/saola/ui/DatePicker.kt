@@ -57,7 +57,7 @@ fun SUIDatePicker(
         if (label.isNotEmpty()) Text(label, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant))
         androidx.compose.foundation.layout.Column(
             Modifier.fillMaxWidth()
-                .background(colors.surface, RoundedCornerShape(8.dp))
+                .background(colors.surfaceContainerLowest, RoundedCornerShape(8.dp))
                 .border(1.dp, colors.outlineVariant, RoundedCornerShape(8.dp))
                 .clip(RoundedCornerShape(8.dp))
                 .clickable(enabled = !disabled) { open = true }

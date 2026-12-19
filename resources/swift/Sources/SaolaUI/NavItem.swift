@@ -4,6 +4,7 @@ import SaolaNative
 public struct SUINavItem: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
+    @Environment(\.suiFloatingNav) private var floating
 
     public let icon: String
     public let label: String
@@ -29,11 +30,12 @@ public struct SUINavItem: View {
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        Button(action: {
+        // mục điều hướng là tab: thay màn hiện tại, không chồng lịch sử (web: thẻ <a>)
+        let select = {
             onClick()
-            // mục điều hướng là tab: thay màn hiện tại, không chồng lịch sử (web: thẻ <a>)
             if !to.isEmpty { SaolaRouter.replace(to, params) }
-        }) {
+        }
+        return Button(action: select) {
             VStack(spacing: 2) {
                 SUIIcon(name: icon, size: 24, color: "inherit")
                     .frame(width: compact ? 40 : 56, height: 24)
@@ -54,13 +56,21 @@ public struct SUINavItem: View {
                         .lineLimit(1)
                 }
             }
-            .foregroundStyle(active ? colors.onSecondaryContainer : colors.onSurfaceVariant)
+            .foregroundStyle(floating ? (active ? colors.primary : colors.onSurface) : (active ? colors.onSecondaryContainer : colors.onSurfaceVariant))
             .padding(.vertical, compact ? 8 : 4)
             .padding(.horizontal, compact ? 0 : 8)
             .frame(minWidth: compact ? 40 : 64, maxWidth: compact ? 40 : .infinity)
             // nền active phủ cả icon lẫn chữ
-            .background(Capsule().fill(active ? colors.secondaryContainer : Color.clear))
+            // trong thanh nổi, viên chọn do thanh vẽ (để kéo được)
+            .background(Capsule().fill(active && !floating ? colors.secondaryContainer : Color.clear))
             .contentShape(Capsule())
+            .background {
+                if floating {
+                    GeometryReader { g in
+                        Color.clear.preference(key: SUINavSlotKey.self, value: [SUINavSlot(id: icon + label, frame: g.frame(in: .named("suiNavBar")), active: active, select: select)])
+                    }
+                }
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)

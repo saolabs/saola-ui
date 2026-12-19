@@ -66,8 +66,10 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                     VStack(spacing: 0) {
                         if wide { header() } else { topBar() }
                         // một khối dọc: ScrollView giãn, Composer giữ cỡ (frame trên cả nhóm sẽ chia đều chiều cao cho từng con)
-                        VStack(spacing: 0) { content() }.frame(maxWidth: .infinity, maxHeight: .infinity)
-                        if !wide { bottomBar() }
+                        VStack(spacing: 0) { content() }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            // thanh dưới nổi trên nội dung: danh sách cuộn luồn qua sau nó (kính), vẫn cuộn hết được tới dòng cuối
+                            .safeAreaInset(edge: .bottom, spacing: 0) { if !wide { bottomBar() } }
                     }
                 }
                 if !wide && hasSidebar {

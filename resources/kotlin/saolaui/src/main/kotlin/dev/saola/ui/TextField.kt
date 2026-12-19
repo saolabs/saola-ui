@@ -89,7 +89,7 @@ fun SUITextField(
             decorationBox = { inner ->
                 androidx.compose.foundation.layout.Column(
                     Modifier.fillMaxWidth()
-                        .background(colors.surface, RoundedCornerShape(8.dp))
+                        .background(colors.surfaceContainerLowest, RoundedCornerShape(8.dp))
                         .border(if (focused) 2.dp else 1.dp, accent, RoundedCornerShape(8.dp))
                 ) {
                     Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.CenterStart) {

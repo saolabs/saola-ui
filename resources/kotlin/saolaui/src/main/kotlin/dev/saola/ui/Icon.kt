@@ -1,5 +1,6 @@
 package dev.saola.ui
 
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LocalContentColor
@@ -298,6 +299,8 @@ fun SUIIcon(
     Canvas(
         modifier = modifier
             .suiComponentLayout(layout)
+            // cha kéo giãn (Stack) không được bóp méo icon
+            .wrapContentSize(androidx.compose.ui.Alignment.TopStart)
             .size(size.dp)
             .then(a11yMod)
     ) {

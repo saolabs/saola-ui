@@ -52,7 +52,7 @@ fun SUISearchField(
     val style = suiTextStyle(16f, 24f, 400, colors.onSurface)
     Row(
         modifier.suiComponentLayout(layout).fillMaxWidth().height(44.dp)
-            .background(colors.surface, RoundedCornerShape(12.dp))
+            .background(colors.surfaceContainerLowest, RoundedCornerShape(12.dp))
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

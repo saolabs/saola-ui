@@ -69,7 +69,7 @@ public struct SUIComposer<Leading: View, Trailing: View>: View {
         }
         .padding(.leading, hasLeading ? 8 : 20)
         .padding([.trailing, .vertical], 8)
-        .background(RoundedRectangle(cornerRadius: SUIShape.radius("xl"), style: .continuous).fill(colors.surface))
+        .background(RoundedRectangle(cornerRadius: SUIShape.radius("xl"), style: .continuous).fill(colors.surfaceContainerLowest))
         .overlay { RoundedRectangle(cornerRadius: SUIShape.radius("xl"), style: .continuous).strokeBorder(focused ? colors.primary : colors.outlineVariant, lineWidth: focused ? 2 : 1) }
         .suiLayout(layout)
     }

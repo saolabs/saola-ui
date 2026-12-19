@@ -39,7 +39,7 @@ public struct SUISelect<Content: View>: View {
                 }
                 .padding(.horizontal, 16)
                 .frame(minHeight: 48)
-                .background(colors.surface, in: RoundedRectangle(cornerRadius: 8))
+                .background(colors.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: 8))
                 .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(colors.outlineVariant, lineWidth: 1) }
                 .contentShape(Rectangle())
             }

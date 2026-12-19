@@ -37,7 +37,7 @@ public struct SUISearchField: View {
         }
         .padding(.horizontal, 12)
         .frame(height: 44)
-        .background(colors.surface, in: RoundedRectangle(cornerRadius: 12))
+        .background(colors.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: 12))
         .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(focused ? colors.primary : colors.outlineVariant, lineWidth: focused ? 2 : 1) }
         .suiLayout(layout)
     }

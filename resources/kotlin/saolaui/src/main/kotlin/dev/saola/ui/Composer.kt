@@ -58,7 +58,7 @@ fun SUIComposer(
         modifier = modifier
             .suiComponentLayout(layout)
             .fillMaxWidth()
-            .background(colors.surface, RoundedCornerShape(SUIShape.radius("xl")))
+            .background(colors.surfaceContainerLowest, RoundedCornerShape(SUIShape.radius("xl")))
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, RoundedCornerShape(SUIShape.radius("xl")))
             .padding(start = if (leading != null) 8.dp else 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
     ) {
@@ -74,7 +74,7 @@ fun SUIComposer(
             keyboardActions = KeyboardActions(onSend = { send() }),
             modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused }.defaultMinSize(minHeight = 40.dp).padding(vertical = 8.dp),
             decorationBox = { inner ->
-                if (text.isEmpty()) Text(placeholder, style = suiTextStyle(16f, 24f, 400, colors.onSurfaceVariant))
+                if (text.isEmpty()) Text(placeholder, style = suiTextStyle(16f, 24f, 400, colors.onSurfaceVariant), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 inner()
             },
         )

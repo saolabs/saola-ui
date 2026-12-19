@@ -24,7 +24,7 @@ pub fn render(props: &Props, key: impl Into<String>, bind: &'static str, trailin
         row.push(send);
         row
     });
-    set_role_color(&mut node.style, &theme, "background-color", "surface");
+    set_role_color(&mut node.style, &theme, "background-color", "surfaceContainerLowest");
     set_field_border(&mut node.style, &theme);
     node.style.set("border-top-left-radius", "28px");
     node.style.set("border-top-right-radius", "28px");

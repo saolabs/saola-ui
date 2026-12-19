@@ -16,7 +16,7 @@ pub fn render(props: &Props, key: impl Into<String>, bind: &'static str) -> Node
     node.disabled = props.disabled;
     node.style.set("height", "44px");
     node.style.set("padding", "0 12px");
-    set_role_color(&mut node.style, &theme, "background-color", "surface");
+    set_role_color(&mut node.style, &theme, "background-color", "surfaceContainerLowest");
     set_field_border(&mut node.style, &theme);
     node.style.set("border-top-left-radius", "12px");
     node.style.set("border-top-right-radius", "12px");

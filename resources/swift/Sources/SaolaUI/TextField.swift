@@ -65,7 +65,7 @@ public struct SUITextField: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(minHeight: 48, alignment: .leading)
-            .background(colors.surface, in: RoundedRectangle(cornerRadius: 8))
+            .background(colors.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: 8))
             .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(accent, lineWidth: focused ? 2 : 1) }
             if !error.isEmpty {
                 Text(error).font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale)).foregroundStyle(colors.error)
