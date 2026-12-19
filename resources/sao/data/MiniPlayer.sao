@@ -1,0 +1,39 @@
+@use saolaui::foundation::Icon
+@props(
+    title: string,
+    subtitle: string = '',
+    src: string = '',
+    playing: boolean = false,
+    progress: number = 0,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="group" aria-label="Trình phát" class="sui-player {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <button type="button" class="sui-player__info" @click($view.emit('open'))>
+            <span class="sui-player__art">
+                @if(src)
+                    <img :src="src" alt="">
+                @endif
+            </span>
+            <span class="sui-player__text">
+                <span class="sui-player__title">{{ title }}</span>
+                @if(subtitle)
+                    <span class="sui-player__subtitle">{{ subtitle }}</span>
+                @endif
+            </span>
+        </button>
+        <button type="button" class="sui-player__button" :aria-label="playing ? 'Tạm dừng' : 'Phát'" @click($view.emit('toggle'))>
+            @if(playing)
+                <Icon name="pause" :size="24" />
+            @else
+                <Icon name="play" :size="24" />
+            @endif
+        </button>
+        <button type="button" class="sui-player__button" aria-label="Bài kế" @click($view.emit('next'))><Icon name="skip-next" :size="24" /></button>
+        <span class="sui-player__progress" :style="'width: clamp(0%, ' + progress + '%, 100%)'"></span>
+    </div>
+</template>

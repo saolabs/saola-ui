@@ -1,0 +1,39 @@
+{
+  "name": "TableRow",
+  "path": "saolaui::data::TableRow",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "row",
+  "layoutProps": true,
+  "props": {
+    "header": {
+      "type": "boolean",
+      "default": false
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "bấm hàng"
+    }
+  },
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 48,
+    "label": "nội dung các ô"
+  }
+}

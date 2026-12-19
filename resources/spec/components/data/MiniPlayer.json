@@ -1,0 +1,52 @@
+{
+  "name": "MiniPlayer",
+  "path": "saolaui::data::MiniPlayer",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "src": {
+      "type": "string",
+      "default": ""
+    },
+    "playing": {
+      "type": "boolean",
+      "default": false
+    },
+    "progress": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "events": {
+    "toggle": {
+      "payload": null,
+      "when": "bấm phát/dừng"
+    },
+    "next": {
+      "payload": null,
+      "when": "bấm bài kế"
+    },
+    "open": {
+      "payload": null,
+      "when": "bấm vào bìa hoặc tên"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 48,
+    "label": "title + subtitle"
+  }
+}

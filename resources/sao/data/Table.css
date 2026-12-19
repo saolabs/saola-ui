@@ -1,0 +1,1 @@
+.sui-table { display: flex; flex-direction: column; overflow-x: auto; border: 1px solid var(--sui-color-outline-variant); border-radius: 12px; box-sizing: border-box; font-size: 14px; line-height: 20px; font-family: var(--sui-font-sans); color: var(--sui-color-on-surface); }

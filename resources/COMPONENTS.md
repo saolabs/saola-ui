@@ -17,8 +17,10 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 
 | Component | Props (default; `*` required) | Events | Slots |
 |---|---|---|---|
+| `CodeBlock` | `code`*, `language` | `copy` | — |
 | `Composer` | `placeholder`, `disabled` = false, `maxRows` = 6 | `send` (string) | `leading` |
 | `Message` | `role` (user\|assistant), `name` | — | `default` |
+| `TypingIndicator` | `label` = "Đang trả lời" | — | — |
 
 ## data
 
@@ -27,6 +29,8 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Badge` | `label`*, `tone` (primary\|neutral\|error) | — | — |
 | `Cover` | `title`*, `subtitle`, `color` = "#334155", `src`, `ratio` = 0.68 | `click` | — |
 | `ListItem` | `headline`*, `supporting`, `icon`, `selected` = false, `disabled` = false | `click` | `leading`, `trailing` |
+| `MediaCard` | `title`*, `subtitle`, `src`, `shape` (rounded\|circle), `icon` = "image" | `click` | — |
+| `MiniPlayer` | `title`*, `subtitle`, `src`, `playing` = false, `progress` = 0 | `toggle`, `next`, `open` | — |
 | `Rating` | `value`*, `count` | — | — |
 | `ReorderItem` | — | — | `default` |
 | `ReorderList` | — | `reorder` (array) | `default` |
@@ -34,6 +38,9 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Stat` | `label`*, `value`*, `hint`, `icon`, `tone` (neutral\|success\|error) | — | — |
 | `SwipeAction` | `label`*, `icon`, `tone` (primary\|danger\|neutral) | `click` | — |
 | `SwipeItem` | — | — | `default`, `actions` |
+| `Table` | `label` | — | `default` |
+| `TableCell` | `text`, `align` (start\|end) | — | `default` |
+| `TableRow` | `header` = false, `selected` = false | `click` | `default` |
 
 ## feedback
 
@@ -83,7 +90,9 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Card` | `title`, `subtitle`, `variant` (elevated\|filled\|outlined) | — | `default` |
 | `Carousel` | `gap` = "md", `padding` = "md", `snap` = true | — | `default` |
 | `Divider` | `inset` = "0", `vertical` = false, `thickness` = 1 | — | — |
+| `Footer` | `note` | — | `default` |
 | `Grid` | `minItemWidth` = 140, `gap` = "md" | — | `default` |
+| `Hero` | `title`*, `subtitle`, `eyebrow`, `align` (center\|start) | — | `default` |
 | `Row` | `gap` = "0", `align` (start\|center\|end\|stretch), `justify` (start\|center\|end\|between\|around\|evenly), `padding` = "0", `wrap` = false | — | `default` |
 | `Scaffold` | `drawerOpen` = false, `sidebarWidth` = 280, `skipLabel`, `drawerOnly` = false | `drawerClose` | `rail`, `sidebar`, `header`, `topBar`, `bottomBar`, `default` |
 | `ScrollView` | `anchor` (top\|bottom), `padding` = "0", `gap` = "0", `refreshing` = false | `refresh`, `end` | `default` |

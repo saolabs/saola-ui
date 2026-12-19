@@ -1,0 +1,38 @@
+{
+  "name": "TableCell",
+  "path": "saolaui::data::TableCell",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "cell",
+  "layoutProps": true,
+  "props": {
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 0,
+    "label": "text"
+  }
+}

@@ -1,0 +1,12 @@
+@props(
+    header: boolean = false,
+    selected: boolean = false,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="row" class="sui-table__row {{ suiClass }}" @class({ 'sui-table__row--header': header, 'sui-table__row--selected': selected, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>@children</div>
+</template>

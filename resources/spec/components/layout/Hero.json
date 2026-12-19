@@ -1,0 +1,45 @@
+{
+  "name": "Hero",
+  "path": "saolaui::layout::Hero",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "region",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "center",
+        "start"
+      ],
+      "default": "center"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 0,
+    "label": "title"
+  }
+}

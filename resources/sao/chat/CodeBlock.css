@@ -1,0 +1,7 @@
+.sui-code { min-width: 0; overflow: hidden; border: 1px solid var(--sui-color-outline-variant); border-radius: 12px; box-sizing: border-box; background: var(--sui-color-surface-container-low); color: var(--sui-color-on-surface); font-family: var(--sui-font-sans); }
+
+.sui-code__head { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding-inline: 16px 4px; color: var(--sui-color-on-surface-variant); font-size: 12px; }
+
+.sui-code__copy { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+
+.sui-code__body { margin: 0; padding: 0 16px 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 20px; tab-size: 4; }

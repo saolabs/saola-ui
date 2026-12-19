@@ -1,0 +1,26 @@
+@use saolaui::foundation::Icon
+@props(
+    code: string,
+    language: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<script setup lang="ts">
+    function copyCode() {
+        navigator.clipboard?.writeText(code);
+        emit('copy');
+    }
+</script>
+
+<template>
+    <div class="sui-code {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <div class="sui-code__head">
+            <span>{{ language }}</span>
+            <button type="button" class="sui-code__copy" aria-label="Sao chép" @click(copyCode())><Icon name="copy" :size="18" /></button>
+        </div>
+        <pre class="sui-code__body"><code>{{ code }}</code></pre>
+    </div>
+</template>

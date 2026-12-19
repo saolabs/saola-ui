@@ -1,0 +1,24 @@
+{
+  "name": "TypingIndicator",
+  "path": "saolaui::chat::TypingIndicator",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "status",
+  "layoutProps": true,
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Đang trả lời"
+    }
+  },
+  "events": {},
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 0,
+    "label": "label"
+  }
+}

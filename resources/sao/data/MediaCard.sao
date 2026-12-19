@@ -1,0 +1,28 @@
+@use saolaui::foundation::Icon
+@props(
+    title: string,
+    subtitle: string = '',
+    src: string = '',
+    shape: string = 'rounded',
+    icon: string = 'image',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <button type="button" class="sui-media sui-media--{{ shape }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" :aria-label="subtitle ? title + ', ' + subtitle : title" @click($view.emit('click'))>
+        <span class="sui-media__art">
+            @if(src)
+                <img :src="src" alt="" loading="lazy">
+            @else
+                <Icon :name="icon" :size="32" />
+            @endif
+        </span>
+        <span class="sui-media__title">{{ title }}</span>
+        @if(subtitle)
+            <span class="sui-media__subtitle">{{ subtitle }}</span>
+        @endif
+    </button>
+</template>

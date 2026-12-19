@@ -4,6 +4,24 @@ use std::sync::{Mutex, OnceLock};
 
 pub use saola_native::{Ctx, Handler, Node, Style};
 
+#[path = "MediaCard.rs"]
+pub mod media_card;
+#[path = "MiniPlayer.rs"]
+pub mod mini_player;
+#[path = "Hero.rs"]
+pub mod hero;
+#[path = "Footer.rs"]
+pub mod footer;
+#[path = "Table.rs"]
+pub mod table;
+#[path = "TableRow.rs"]
+pub mod table_row;
+#[path = "TableCell.rs"]
+pub mod table_cell;
+#[path = "CodeBlock.rs"]
+pub mod code_block;
+#[path = "TypingIndicator.rs"]
+pub mod typing_indicator;
 #[path = "Tabs.rs"]
 pub mod tabs;
 #[path = "TabItem.rs"]

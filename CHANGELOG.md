@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New components on all four targets (76 in total): `MediaCard`, `MiniPlayer`, `Table` / `TableRow` / `TableCell`, `Hero`, `Footer`, `CodeBlock`, `TypingIndicator`.
+- New icons: `play`, `pause`, `skip-next`, `copy`.
+- On desktop (GTK/WinUI) the new components are plain layouts: no artwork images, no progress line, no copy button, static typing dots.
+
 ## 0.2.0 - 2026-12-19
 
 - Inputs (`TextField`, `SearchField`, `Select`, `DatePicker`, `Composer`) are outlined on a surface background instead of grey filled (they read as disabled), and focus draws a single ring even when the app styles `:focus-visible` globally.

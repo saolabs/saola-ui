@@ -1,0 +1,13 @@
+@props(
+    label: string = 'Đang trả lời',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="status" :aria-label="label" class="sui-typing {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <span></span><span></span><span></span>
+    </div>
+</template>

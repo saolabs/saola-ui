@@ -1,0 +1,17 @@
+@props(
+    text: string = '',
+    align: string = 'start',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <div role="cell" class="sui-table__cell sui-table__cell--{{ align }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(text)
+            <span>{{ text }}</span>
+        @endif
+        @children
+    </div>
+</template>

@@ -1,0 +1,17 @@
+.sui-player { position: relative; display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 8px; overflow: hidden; border: 1px solid var(--sui-color-outline-variant); border-radius: 16px; box-sizing: border-box; background: var(--sui-color-surface-container-high); font-family: var(--sui-font-sans); color: var(--sui-color-on-surface); }
+
+.sui-player__info { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+
+.sui-player__art { flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 8px; background: var(--sui-color-surface-container-highest); }
+
+.sui-player__art img { width: 100%; height: 100%; object-fit: cover; }
+
+.sui-player__text { display: flex; flex-direction: column; min-width: 0; }
+
+.sui-player__title, .sui-player__subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; }
+
+.sui-player__subtitle { color: var(--sui-color-on-surface-variant); }
+
+.sui-player__button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+
+.sui-player__progress { position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; background: var(--sui-color-primary); }

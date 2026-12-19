@@ -1,0 +1,5 @@
+.sui-footer { display: flex; flex-direction: column; gap: 16px; padding: 32px 24px; border-top: 1px solid var(--sui-color-outline-variant); box-sizing: border-box; background: var(--sui-color-surface-container-low); font-family: var(--sui-font-sans); color: var(--sui-color-on-surface); }
+
+.sui-footer__body { display: flex; flex-wrap: wrap; gap: 24px; }
+
+.sui-footer__note { margin: 0; color: var(--sui-color-on-surface-variant); font-size: 13px; line-height: 18px; }

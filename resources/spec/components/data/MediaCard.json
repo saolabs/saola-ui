@@ -1,0 +1,48 @@
+{
+  "name": "MediaCard",
+  "path": "saolaui::data::MediaCard",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "button",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "src": {
+      "type": "string",
+      "default": ""
+    },
+    "shape": {
+      "type": "enum",
+      "values": [
+        "rounded",
+        "circle"
+      ],
+      "default": "rounded"
+    },
+    "icon": {
+      "type": "string",
+      "default": "image"
+    }
+  },
+  "events": {
+    "click": {
+      "payload": null,
+      "when": "bấm thẻ"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 48,
+    "label": "title + subtitle"
+  }
+}

@@ -1,0 +1,16 @@
+@props(
+    note: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <footer class="sui-footer {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <div class="sui-footer__body">@children</div>
+        @if(note)
+            <p class="sui-footer__note">{{ note }}</p>
+        @endif
+    </footer>
+</template>

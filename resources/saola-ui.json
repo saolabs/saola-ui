@@ -33,6 +33,7 @@
     "chevron-up",
     "clock",
     "close",
+    "copy",
     "error",
     "external-link",
     "folder",
@@ -51,12 +52,15 @@
     "more-vertical",
     "panel-left",
     "paperclip",
+    "pause",
     "pencil",
+    "play",
     "plus",
     "saola-mark",
     "search",
     "send",
     "settings",
+    "skip-next",
     "sparkles",
     "star",
     "sun",
@@ -213,6 +217,29 @@
         }
       }
     },
+    "chat::CodeBlock": {
+      "name": "CodeBlock",
+      "group": "chat",
+      "saoView": "saolaui.chat.CodeBlock",
+      "spec": "spec/components/chat/CodeBlock.json",
+      "targets": {
+        "web": {
+          "sao": "sao/chat/CodeBlock.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/CodeBlock.swift",
+          "symbol": "SUICodeBlock"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/CodeBlock.kt",
+          "symbol": "SUICodeBlock"
+        },
+        "rust": {
+          "file": "src/desktop/CodeBlock.rs",
+          "symbol": "saola_ui::desktop::code_block"
+        }
+      }
+    },
     "chat::Composer": {
       "name": "Composer",
       "group": "chat",
@@ -256,6 +283,29 @@
         "rust": {
           "file": "src/desktop/Message.rs",
           "symbol": "saola_ui::desktop::message"
+        }
+      }
+    },
+    "chat::TypingIndicator": {
+      "name": "TypingIndicator",
+      "group": "chat",
+      "saoView": "saolaui.chat.TypingIndicator",
+      "spec": "spec/components/chat/TypingIndicator.json",
+      "targets": {
+        "web": {
+          "sao": "sao/chat/TypingIndicator.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/TypingIndicator.swift",
+          "symbol": "SUITypingIndicator"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/TypingIndicator.kt",
+          "symbol": "SUITypingIndicator"
+        },
+        "rust": {
+          "file": "src/desktop/TypingIndicator.rs",
+          "symbol": "saola_ui::desktop::typing_indicator"
         }
       }
     },
@@ -325,6 +375,52 @@
         "rust": {
           "file": "src/desktop/ListItem.rs",
           "symbol": "saola_ui::desktop::list_item"
+        }
+      }
+    },
+    "data::MediaCard": {
+      "name": "MediaCard",
+      "group": "data",
+      "saoView": "saolaui.data.MediaCard",
+      "spec": "spec/components/data/MediaCard.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/MediaCard.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/MediaCard.swift",
+          "symbol": "SUIMediaCard"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/MediaCard.kt",
+          "symbol": "SUIMediaCard"
+        },
+        "rust": {
+          "file": "src/desktop/MediaCard.rs",
+          "symbol": "saola_ui::desktop::media_card"
+        }
+      }
+    },
+    "data::MiniPlayer": {
+      "name": "MiniPlayer",
+      "group": "data",
+      "saoView": "saolaui.data.MiniPlayer",
+      "spec": "spec/components/data/MiniPlayer.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/MiniPlayer.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/MiniPlayer.swift",
+          "symbol": "SUIMiniPlayer"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/MiniPlayer.kt",
+          "symbol": "SUIMiniPlayer"
+        },
+        "rust": {
+          "file": "src/desktop/MiniPlayer.rs",
+          "symbol": "saola_ui::desktop::mini_player"
         }
       }
     },
@@ -486,6 +582,75 @@
         "rust": {
           "file": "src/desktop/SwipeItem.rs",
           "symbol": "saola_ui::desktop::swipe_item"
+        }
+      }
+    },
+    "data::Table": {
+      "name": "Table",
+      "group": "data",
+      "saoView": "saolaui.data.Table",
+      "spec": "spec/components/data/Table.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/Table.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Table.swift",
+          "symbol": "SUITable"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Table.kt",
+          "symbol": "SUITable"
+        },
+        "rust": {
+          "file": "src/desktop/Table.rs",
+          "symbol": "saola_ui::desktop::table"
+        }
+      }
+    },
+    "data::TableCell": {
+      "name": "TableCell",
+      "group": "data",
+      "saoView": "saolaui.data.TableCell",
+      "spec": "spec/components/data/TableCell.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/TableCell.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/TableCell.swift",
+          "symbol": "SUITableCell"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/TableCell.kt",
+          "symbol": "SUITableCell"
+        },
+        "rust": {
+          "file": "src/desktop/TableCell.rs",
+          "symbol": "saola_ui::desktop::table_cell"
+        }
+      }
+    },
+    "data::TableRow": {
+      "name": "TableRow",
+      "group": "data",
+      "saoView": "saolaui.data.TableRow",
+      "spec": "spec/components/data/TableRow.json",
+      "targets": {
+        "web": {
+          "sao": "sao/data/TableRow.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/TableRow.swift",
+          "symbol": "SUITableRow"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/TableRow.kt",
+          "symbol": "SUITableRow"
+        },
+        "rust": {
+          "file": "src/desktop/TableRow.rs",
+          "symbol": "saola_ui::desktop::table_row"
         }
       }
     },
@@ -1156,6 +1321,29 @@
         }
       }
     },
+    "layout::Footer": {
+      "name": "Footer",
+      "group": "layout",
+      "saoView": "saolaui.layout.Footer",
+      "spec": "spec/components/layout/Footer.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/Footer.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Footer.swift",
+          "symbol": "SUIFooter"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Footer.kt",
+          "symbol": "SUIFooter"
+        },
+        "rust": {
+          "file": "src/desktop/Footer.rs",
+          "symbol": "saola_ui::desktop::footer"
+        }
+      }
+    },
     "layout::Grid": {
       "name": "Grid",
       "group": "layout",
@@ -1176,6 +1364,29 @@
         "rust": {
           "file": "src/desktop/Grid.rs",
           "symbol": "saola_ui::desktop::grid"
+        }
+      }
+    },
+    "layout::Hero": {
+      "name": "Hero",
+      "group": "layout",
+      "saoView": "saolaui.layout.Hero",
+      "spec": "spec/components/layout/Hero.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/Hero.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/Hero.swift",
+          "symbol": "SUIHero"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/Hero.kt",
+          "symbol": "SUIHero"
+        },
+        "rust": {
+          "file": "src/desktop/Hero.rs",
+          "symbol": "saola_ui::desktop::hero"
         }
       }
     },
@@ -1646,11 +1857,15 @@
     "Fab": "actions::Fab",
     "IconButton": "actions::IconButton",
     "Link": "actions::Link",
+    "CodeBlock": "chat::CodeBlock",
     "Composer": "chat::Composer",
     "Message": "chat::Message",
+    "TypingIndicator": "chat::TypingIndicator",
     "Badge": "data::Badge",
     "Cover": "data::Cover",
     "ListItem": "data::ListItem",
+    "MediaCard": "data::MediaCard",
+    "MiniPlayer": "data::MiniPlayer",
     "Rating": "data::Rating",
     "ReorderItem": "data::ReorderItem",
     "ReorderList": "data::ReorderList",
@@ -1658,6 +1873,9 @@
     "Stat": "data::Stat",
     "SwipeAction": "data::SwipeAction",
     "SwipeItem": "data::SwipeItem",
+    "Table": "data::Table",
+    "TableCell": "data::TableCell",
+    "TableRow": "data::TableRow",
     "Banner": "feedback::Banner",
     "EmptyState": "feedback::EmptyState",
     "ProgressBar": "feedback::ProgressBar",
@@ -1687,7 +1905,9 @@
     "Card": "layout::Card",
     "Carousel": "layout::Carousel",
     "Divider": "layout::Divider",
+    "Footer": "layout::Footer",
     "Grid": "layout::Grid",
+    "Hero": "layout::Hero",
     "Row": "layout::Row",
     "Scaffold": "layout::Scaffold",
     "ScrollView": "layout::ScrollView",

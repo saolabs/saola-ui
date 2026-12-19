@@ -1,0 +1,30 @@
+{
+  "name": "Footer",
+  "path": "saolaui::layout::Footer",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "contentinfo",
+  "layoutProps": true,
+  "props": {
+    "note": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 0,
+    "label": "note"
+  }
+}

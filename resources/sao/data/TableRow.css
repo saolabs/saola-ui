@@ -1,0 +1,7 @@
+.sui-table__row { display: flex; align-items: center; min-height: 48px; }
+
+.sui-table__row + .sui-table__row { border-top: 1px solid var(--sui-color-outline-variant); }
+
+.sui-table__row--header { min-height: 40px; color: var(--sui-color-on-surface-variant); font-weight: 600; }
+
+.sui-table__row--selected { background: var(--sui-color-secondary-container); }

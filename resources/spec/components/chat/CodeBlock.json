@@ -1,0 +1,32 @@
+{
+  "name": "CodeBlock",
+  "path": "saolaui::chat::CodeBlock",
+  "exportRoot": true,
+  "phase": "U11",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "code": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "events": {
+    "copy": {
+      "payload": null,
+      "when": "bấm sao chép"
+    }
+  },
+  "slots": {},
+  "states": [
+    "enabled"
+  ],
+  "tokens": {},
+  "a11y": {
+    "minTarget": 48,
+    "label": "language"
+  }
+}
