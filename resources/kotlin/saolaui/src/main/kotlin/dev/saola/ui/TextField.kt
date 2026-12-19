@@ -59,7 +59,7 @@ fun SUITextField(
     val accent = when {
         error.isNotEmpty() -> colors.error
         focused -> colors.primary
-        else -> colors.onSurfaceVariant
+        else -> colors.outlineVariant
     }
     val keyboard = when (type) {
         "email" -> androidx.compose.ui.text.input.KeyboardType.Email
@@ -89,13 +89,13 @@ fun SUITextField(
             decorationBox = { inner ->
                 androidx.compose.foundation.layout.Column(
                     Modifier.fillMaxWidth()
-                        .background(colors.surfaceContainerHighest, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                        .background(colors.surface, RoundedCornerShape(8.dp))
+                        .border(if (focused) 2.dp else 1.dp, accent, RoundedCornerShape(8.dp))
                 ) {
                     Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
                         if (text.isEmpty()) Text(placeholder, style = suiTextStyle(16f, 24f, 400, colors.onSurfaceVariant))
                         inner()
                     }
-                    Box(Modifier.fillMaxWidth().height(if (focused) 2.dp else 1.dp).background(accent))
                 }
             },
         )

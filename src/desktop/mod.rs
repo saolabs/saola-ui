@@ -289,6 +289,20 @@ pub fn apply_padding(style: &mut Style, padding: &str) {
     style.set("padding-left", intern(format!("{}px", e.start)));
 }
 
+/// Viền 1px của ô nhập (đủ từng cạnh: runtime đọc thuộc tính dài).
+pub fn set_field_border(style: &mut Style, theme: &ThemeState) {
+    for (width, kind, color) in [
+        ("border-top-width", "border-top-style", "border-top-color"),
+        ("border-right-width", "border-right-style", "border-right-color"),
+        ("border-bottom-width", "border-bottom-style", "border-bottom-color"),
+        ("border-left-width", "border-left-style", "border-left-color"),
+    ] {
+        style.set(width, "1px");
+        style.set(kind, "solid");
+        set_role_color(style, theme, color, "outlineVariant");
+    }
+}
+
 pub fn set_role_color(style: &mut Style, theme: &ThemeState, prop: &'static str, role: &str) {
     if role == "inherit" {
         return;

@@ -2,11 +2,11 @@
 
 .sui-field__label { font-size: 12px; line-height: 16px; color: var(--sui-color-on-surface-variant); }
 
-.sui-field__input { min-height: 48px; width: 100%; min-width: 0; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--sui-color-on-surface-variant); border-radius: 4px 4px 0 0; box-sizing: border-box; background-color: var(--sui-color-surface-container-highest); color: var(--sui-color-on-surface); font: inherit; font-size: 16px; resize: vertical; outline: none; }
+.sui-field__input { min-height: 48px; width: 100%; min-width: 0; padding: 12px 16px; border: 1px solid var(--sui-color-outline-variant); border-radius: 8px; box-sizing: border-box; background-color: var(--sui-color-surface); color: var(--sui-color-on-surface); font: inherit; font-size: 16px; resize: vertical; outline: none; }
 
-.sui-field__input:focus { border-bottom: 2px solid var(--sui-color-primary); padding-bottom: 11px; }
+.sui-field__input:focus { border-color: var(--sui-color-primary); outline: 2px solid var(--sui-color-primary); outline-offset: -2px; }
 
-.sui-field--error .sui-field__input { border-bottom-color: var(--sui-color-error); }
+.sui-field--error .sui-field__input { border-color: var(--sui-color-error); outline-color: var(--sui-color-error); }
 
 .sui-field--error .sui-field__label, .sui-field__error { color: var(--sui-color-error); }
 

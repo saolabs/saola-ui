@@ -39,8 +39,8 @@ public struct SUISelect<Content: View>: View {
                 }
                 .padding(.horizontal, 16)
                 .frame(minHeight: 48)
-                .background(colors.surfaceContainerHighest, in: UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4))
-                .overlay(alignment: .bottom) { Rectangle().fill(colors.onSurfaceVariant).frame(height: 1) }
+                .background(colors.surface, in: RoundedRectangle(cornerRadius: 8))
+                .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(colors.outlineVariant, lineWidth: 1) }
                 .contentShape(Rectangle())
             }
             .menuStyle(.button)

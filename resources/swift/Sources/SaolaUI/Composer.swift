@@ -4,6 +4,7 @@ public struct SUIComposer<Leading: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
     @State private var text = ""
+    @FocusState private var focused: Bool
 
     public let placeholder: String
     public let disabled: Bool
@@ -42,6 +43,7 @@ public struct SUIComposer<Leading: View>: View {
             if hasLeading { leading() }
             TextField(placeholder, text: $text, axis: .vertical)
                 .textFieldStyle(.plain)
+                .focused($focused)
                 .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
                 .foregroundStyle(colors.onSurface)
                 .lineLimit(1...maxRows)
@@ -60,7 +62,8 @@ public struct SUIComposer<Leading: View>: View {
         }
         .padding(.leading, hasLeading ? 8 : 20)
         .padding([.trailing, .vertical], 8)
-        .background(RoundedRectangle(cornerRadius: SUIShape.radius("xl"), style: .continuous).fill(colors.surfaceContainerHigh))
+        .background(RoundedRectangle(cornerRadius: SUIShape.radius("xl"), style: .continuous).fill(colors.surface))
+        .overlay { RoundedRectangle(cornerRadius: SUIShape.radius("xl"), style: .continuous).strokeBorder(focused ? colors.primary : colors.outlineVariant, lineWidth: focused ? 2 : 1) }
         .suiLayout(layout)
     }
 }

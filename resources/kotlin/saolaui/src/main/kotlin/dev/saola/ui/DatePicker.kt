@@ -57,7 +57,9 @@ fun SUIDatePicker(
         if (label.isNotEmpty()) Text(label, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant))
         androidx.compose.foundation.layout.Column(
             Modifier.fillMaxWidth()
-                .background(colors.surfaceContainerHighest, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                .background(colors.surface, RoundedCornerShape(8.dp))
+                .border(1.dp, colors.outlineVariant, RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .clickable(enabled = !disabled) { open = true }
         ) {
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 10.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -71,7 +73,6 @@ fun SUIDatePicker(
                 )
                 CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = if (time) "clock" else "calendar", size = 20.0, color = "inherit") }
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.onSurfaceVariant))
         }
     }
     if (!open) return

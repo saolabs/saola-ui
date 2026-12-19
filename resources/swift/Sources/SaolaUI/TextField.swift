@@ -36,7 +36,7 @@ public struct SUITextField: View {
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        let accent = !error.isEmpty ? colors.error : focused ? colors.primary : colors.onSurfaceVariant
+        let accent = !error.isEmpty ? colors.error : focused ? colors.primary : colors.outlineVariant
         VStack(alignment: .leading, spacing: 4) {
             if !label.isEmpty {
                 Text(label).font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale)).foregroundStyle(error.isEmpty ? colors.onSurfaceVariant : colors.error)
@@ -65,8 +65,8 @@ public struct SUITextField: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(minHeight: 48, alignment: .leading)
-            .background(colors.surfaceContainerHighest, in: UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4))
-            .overlay(alignment: .bottom) { Rectangle().fill(accent).frame(height: focused ? 2 : 1) }
+            .background(colors.surface, in: RoundedRectangle(cornerRadius: 8))
+            .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(accent, lineWidth: focused ? 2 : 1) }
             if !error.isEmpty {
                 Text(error).font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale)).foregroundStyle(colors.error)
             }

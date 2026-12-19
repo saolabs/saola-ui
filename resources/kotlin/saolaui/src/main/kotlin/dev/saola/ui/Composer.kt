@@ -1,4 +1,7 @@
 package dev.saola.ui
+import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,6 +48,7 @@ fun SUIComposer(
             text = ""
         }
     }
+    var focused by remember { mutableStateOf(false) }
     val style = suiTextStyle(16f, 24f, 400, colors.onSurface)
     Row(
         verticalAlignment = Alignment.Bottom,
@@ -52,7 +56,8 @@ fun SUIComposer(
         modifier = modifier
             .suiComponentLayout(layout)
             .fillMaxWidth()
-            .background(colors.surfaceContainerHigh, RoundedCornerShape(SUIShape.radius("xl")))
+            .background(colors.surface, RoundedCornerShape(SUIShape.radius("xl")))
+            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, RoundedCornerShape(SUIShape.radius("xl")))
             .padding(start = if (leading != null) 8.dp else 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
     ) {
         if (leading != null) leading()
@@ -65,7 +70,7 @@ fun SUIComposer(
             cursorBrush = SolidColor(colors.primary),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
             keyboardActions = KeyboardActions(onSend = { send() }),
-            modifier = Modifier.weight(1f).defaultMinSize(minHeight = 40.dp).padding(vertical = 8.dp),
+            modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused }.defaultMinSize(minHeight = 40.dp).padding(vertical = 8.dp),
             decorationBox = { inner ->
                 if (text.isEmpty()) Text(placeholder, style = suiTextStyle(16f, 24f, 400, colors.onSurfaceVariant))
                 inner()

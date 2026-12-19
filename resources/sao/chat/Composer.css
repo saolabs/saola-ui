@@ -3,8 +3,9 @@
   align-items: flex-end;
   gap: 8px;
   padding: 8px 8px 8px 20px;
+  border: 1px solid var(--sui-color-outline-variant);
   border-radius: var(--sui-radius-xl);
-  background-color: var(--sui-color-surface-container-high);
+  background-color: var(--sui-color-surface);
 }
 
 .sui-composer__side { display: flex; align-items: center; margin-inline-start: -12px; }
@@ -25,5 +26,9 @@
   font-size: var(--sui-type-body-large-size);
   line-height: 24px;
 }
+
+.sui-composer:has(.sui-composer__input:focus) { border-color: var(--sui-color-primary); outline: 2px solid var(--sui-color-primary); outline-offset: -2px; }
+
+.sui-composer__input:focus-visible { outline: none; }
 
 .sui-composer__input::placeholder { color: var(--sui-color-on-surface-variant); }

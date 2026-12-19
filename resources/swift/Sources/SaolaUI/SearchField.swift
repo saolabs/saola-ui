@@ -5,6 +5,7 @@ public struct SUISearchField: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
     @State private var text = ""
+    @FocusState private var focused: Bool
 
     public let placeholder: String
     public let disabled: Bool
@@ -28,6 +29,7 @@ public struct SUISearchField: View {
                 .textFieldStyle(.plain)
                 .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
                 .foregroundStyle(colors.onSurface)
+                .focused($focused)
                 .submitLabel(.search)
                 .onSubmit { onSubmit(text.trimmingCharacters(in: .whitespaces)) }
                 .onChange(of: text) { _, v in onInput(v) }
@@ -35,7 +37,8 @@ public struct SUISearchField: View {
         }
         .padding(.horizontal, 12)
         .frame(height: 44)
-        .background(colors.surfaceContainerHigh, in: RoundedRectangle(cornerRadius: 12))
+        .background(colors.surface, in: RoundedRectangle(cornerRadius: 12))
+        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(focused ? colors.primary : colors.outlineVariant, lineWidth: focused ? 2 : 1) }
         .suiLayout(layout)
     }
 }

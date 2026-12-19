@@ -1,4 +1,4 @@
-use super::{LayoutProps, Node, current_theme, set_role_color};
+use super::{LayoutProps, Node, current_theme, set_field_border, set_role_color};
 
 #[derive(Clone, Debug, Default)]
 pub struct Props {
@@ -17,7 +17,12 @@ pub fn render(props: &Props, key: impl Into<String>, bind: &'static str) -> Node
     node.disabled = props.disabled;
     node.style.set("min-height", "48px");
     node.style.set("padding", "12px 16px");
-    set_role_color(&mut node.style, &theme, "background-color", "surfaceContainerHighest");
+    set_role_color(&mut node.style, &theme, "background-color", "surface");
+    set_field_border(&mut node.style, &theme);
+    node.style.set("border-top-left-radius", "8px");
+    node.style.set("border-top-right-radius", "8px");
+    node.style.set("border-bottom-right-radius", "8px");
+    node.style.set("border-bottom-left-radius", "8px");
     props.layout.apply(&mut node.style);
     node
 }

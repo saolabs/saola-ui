@@ -48,10 +48,12 @@ fun SUISearchField(
 ) {
     val colors = LocalSUITheme.current.colors
     var text by remember { mutableStateOf("") }
+    var focused by remember { mutableStateOf(false) }
     val style = suiTextStyle(16f, 24f, 400, colors.onSurface)
     Row(
         modifier.suiComponentLayout(layout).fillMaxWidth().height(44.dp)
-            .background(colors.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .background(colors.surface, RoundedCornerShape(12.dp))
+            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -66,7 +68,7 @@ fun SUISearchField(
             cursorBrush = SolidColor(colors.primary),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSubmit(text.trim()) }),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
             decorationBox = { inner ->
                 Box(contentAlignment = Alignment.CenterStart) {
                     if (text.isEmpty()) Text(placeholder, style = suiTextStyle(16f, 24f, 400, colors.onSurfaceVariant))

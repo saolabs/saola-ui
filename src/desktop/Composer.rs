@@ -1,4 +1,4 @@
-use super::{Handler, LayoutProps, Node, current_theme, icon_button, set_role_color, styled};
+use super::{Handler, LayoutProps, Node, current_theme, set_field_border, icon_button, set_role_color, styled};
 
 #[derive(Clone, Debug, Default)]
 pub struct Props {
@@ -17,8 +17,13 @@ pub fn render(props: &Props, key: impl Into<String>, bind: &'static str, on_send
     input.disabled = props.disabled;
     input.style.set("flex-grow", "1");
     let send = icon_button::render(&icon_button::Props { icon: "send".into(), label: "Gửi".into(), variant: "filled".into(), disabled: props.disabled, ..Default::default() }, format!("{key}-send"), on_send);
-    let mut node = styled("div", key, &[("display", "flex"), ("flex-direction", "row"), ("align-items", "flex-end"), ("gap", "8px"), ("padding", "8px 8px 8px 20px"), ("border-radius", "28px")], vec![input, send]);
-    set_role_color(&mut node.style, &theme, "background-color", "surfaceContainerHigh");
+    let mut node = styled("div", key, &[("display", "flex"), ("flex-direction", "row"), ("align-items", "flex-end"), ("gap", "8px"), ("padding", "8px 8px 8px 20px")], vec![input, send]);
+    set_role_color(&mut node.style, &theme, "background-color", "surface");
+    set_field_border(&mut node.style, &theme);
+    node.style.set("border-top-left-radius", "28px");
+    node.style.set("border-top-right-radius", "28px");
+    node.style.set("border-bottom-right-radius", "28px");
+    node.style.set("border-bottom-left-radius", "28px");
     props.layout.apply(&mut node.style);
     node
 }

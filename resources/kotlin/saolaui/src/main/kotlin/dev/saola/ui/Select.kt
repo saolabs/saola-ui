@@ -60,14 +60,15 @@ fun SUISelect(
             androidx.compose.foundation.layout.Column(
                 Modifier.fillMaxWidth()
                     .onSizeChanged { fieldW = it.width }
-                    .background(colors.surfaceContainerHighest, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                    .background(colors.surface, RoundedCornerShape(8.dp))
+                    .border(1.dp, colors.outlineVariant, RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable(enabled = !disabled) { expanded = true }
             ) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(current ?: placeholder, style = suiTextStyle(16f, 24f, 400, if (current == null) colors.onSurfaceVariant else colors.onSurface), maxLines = 1, modifier = Modifier.weight(1f))
                     CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 20.0, color = "inherit") }
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(colors.onSurfaceVariant))
             }
             androidx.compose.material3.DropdownMenu(
                 expanded = expanded,
