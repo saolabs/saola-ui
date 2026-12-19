@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-19
 
 - Inputs (`TextField`, `SearchField`, `Select`, `DatePicker`, `Composer`) are outlined on a surface background instead of grey filled (they read as disabled), and focus draws a single ring even when the app styles `:focus-visible` globally.
 - New components on all four targets: `Tabs`, `TabItem`, `Pagination`, `Banner`, `EmptyState`, `Stat` (67 in total).
