@@ -39,7 +39,15 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
                 #if os(iOS)
                 // thanh này thay thanh điều hướng của hệ thống (đã ẩn): nút back vẽ ở đây
                 if backButton && canGoBack {
-                    SUIIconButton(icon: "arrow-left", label: "Quay lại", onClick: { SaolaRouter.back() })
+                    // mũi tên quay lại mặc định của iOS (chevron), vùng chạm 44pt
+                    Button(action: { SaolaRouter.back() }) {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 20, weight: .semibold))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Quay lại")
                 }
                 #endif
                 leading()

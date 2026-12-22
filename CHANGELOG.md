@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.2 - 2026-12-22
+
+- `WebView` (`url`, `title`; sự kiện `load`, `error`): hiện một trang web trong màn (WKWebView / Android WebView / iframe; desktop chưa có). Dùng cho trang của chính site (đăng nhập đã chuyển sang vé một lần), không dùng cho đăng nhập Google vì Google chặn WebView nhúng.
+- `Banner tone="success"` (nền sáng): màu nền xanh nhạt `#d4eedd` thay xanh lá gắt `#b1ffcc`/`#92f7b8`.
+- Android: nút bị khoá (`disabled`) hiện chữ mờ ở mọi biến thể (trước đây `variant="text"` vẫn giữ màu nhấn như bấm được).
+- Android: `Menu` — nhãn nút giữ một dòng (cắt bằng «…»), không đẩy mất mũi tên; `TextField` không còn ghi đè chữ đang gõ bằng giá trị cũ (con trỏ nhảy).
+- `Chip closable` (+ `closeLabel`, sự kiện `close`): chip gỡ được cho tệp đính kèm, bộ lọc (web, iOS, Android; desktop chưa có nút ✕).
+- Web: `TextField multiline` cao dần theo nội dung như iOS/Android (`rows` là chiều cao tối thiểu, tối đa 40vh; trình duyệt chưa hỗ trợ `field-sizing` giữ nguyên).
+- `Theme gradient="…"`: dải màu 135° cho `Button`/`IconButton` kiểu filled (web, iOS, Android).
+- `Theme surface="neutral"`: xám ánh xanh (slate) thay cho xám không sắc độ.
+- `Shortcut`: `tone="plain"` (icon không vòng tròn, cho menu lưới).
+- `Banner`: `compact` (một dòng nhỏ), `closable` + `closeLabel` + sự kiện `close`.
+- `Menu`: `ariaLabel` cho nút chỉ có icon.
+- Native `TextField` tên đăng nhập / email: không tự sửa chữ, bàn phím Latinh/email.
+
 ## 0.2.1 - 2026-12-20
 
 - Native: chữ gợi ý của `Composer` một dòng (Android), `Icon` không bị kéo giãn (Android), nhãn `Menu` không xuống dòng từng chữ (iOS).

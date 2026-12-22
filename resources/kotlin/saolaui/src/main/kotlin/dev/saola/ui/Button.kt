@@ -83,7 +83,10 @@ fun SUIButton(
         .minimumInteractiveComponentSize()
         .height(hDp)
 
-    val labelRow: @Composable (Color) -> Unit = { fg ->
+    val muted = LocalSUITheme.current.colors.onSurface.copy(alpha = 0.38f)
+    val labelRow: @Composable (Color) -> Unit = { tint ->
+        // nút bị khoá phải trông bị khoá: chữ/biểu tượng tô mờ, không giữ màu nhấn của biến thể
+        val fg = if (enabled) tint else muted
         androidx.compose.runtime.CompositionLocalProvider(
             androidx.compose.material3.LocalContentColor provides fg
         ) {
@@ -181,16 +184,19 @@ fun SUIButton(
             }
         }
 
-        else -> androidx.compose.material3.Button(
+        else -> {
+        val fill = LocalSUITheme.current.fill?.takeIf { enabled }
+        androidx.compose.material3.Button(
             onClick = onClick,
             enabled = enabled,
             shape = shape,
             contentPadding = contentPad,
             colors = ButtonDefaults.buttonColors(
-                containerColor = colors.primary,
+                containerColor = if (fill != null) androidx.compose.ui.graphics.Color.Transparent else colors.primary,
                 contentColor = colors.onPrimary,
             ),
-            modifier = btnMod,
+            modifier = if (fill != null) btnMod.background(fill, shape) else btnMod,
         ) { labelRow(colors.onPrimary) }
+        }
     }
 }

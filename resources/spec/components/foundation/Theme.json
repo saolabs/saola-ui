@@ -10,9 +10,10 @@
     "mode": { "type": "enum", "values": ["system", "light", "dark", "contrast"], "default": "system" },
     "density": { "type": "enum", "values": ["comfortable", "compact"], "default": "comfortable" },
     "style": { "type": "enum", "values": ["saola", "glass", "cupertino"], "default": "saola" },
-    "surface": { "type": "enum", "values": ["tinted", "neutral"], "default": "tinted", "note": "neutral: nền, chữ và viền không ám màu seed (trắng/xám); seed chỉ còn ở các vai nhấn" },
     "fontScale": { "type": "number", "default": 1.0, "min": 0.5, "max": 2.5 },
-    "press": { "type": "enum", "values": ["ripple", "fade", "none"], "default": "ripple" }
+    "press": { "type": "enum", "values": ["ripple", "fade", "none"], "default": "ripple" },
+    "surface": { "type": "enum", "values": ["tinted", "neutral"], "default": "tinted", "note": "neutral: nền, chữ và viền trắng/xám ánh xanh (slate), không ám màu seed; seed chỉ còn ở các vai nhấn" },
+    "gradient": { "type": "string", "default": "", "note": "dải màu 135° cho nút đặc (filled): danh sách màu hex, có thể kèm vị trí %, vd \"#ff6e4a, #ff5a36 60%, #e11d48\"; rỗng: màu primary" }
   },
   "events": {},
   "slots": {

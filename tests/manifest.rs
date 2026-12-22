@@ -51,3 +51,23 @@ fn manifest_and_four_targets_stay_in_sync() {
     }
     assert!(spec_names.len() >= 14, "expected >=14 specs, found {}", spec_names.len());
 }
+
+/// Mã Swift sinh ra truyền tham số theo thứ tự prop trong spec; Swift bắt buộc đúng thứ tự khai báo của `init`.
+#[test]
+fn swift_init_order_follows_spec_prop_order() {
+    let manifest: Value = serde_json::from_str(&fs::read_to_string(manifest_path()).unwrap()).unwrap();
+    for (name, entry) in manifest["components"].as_object().unwrap() {
+        let (group, component) = name.split_once("::").unwrap();
+        let spec = resources_dir().join(format!("spec/components/{group}/{component}.json"));
+        let spec: Value = serde_json::from_str(&fs::read_to_string(spec).unwrap()).unwrap();
+        let swift = fs::read_to_string(resources_dir().join(entry["targets"]["swift"]["file"].as_str().unwrap())).unwrap();
+        let symbol = entry["targets"]["swift"]["symbol"].as_str().unwrap();
+        let Some(start) = swift.find(&format!("struct {symbol}")) else { continue };
+        let Some(init) = swift[start..].find("public init(") else { continue };
+        let params = &swift[start + init..];
+        let params = &params[..params.find(") {").unwrap_or(params.len())];
+        let Some(props) = spec["props"].as_object() else { continue };
+        let found: Vec<usize> = props.keys().filter_map(|p| params.find(&format!("{p}: "))).collect();
+        assert!(found.is_sorted(), "{name}: thứ tự prop trong spec khác thứ tự `init` Swift ({symbol})");
+    }
+}

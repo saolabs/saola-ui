@@ -54,7 +54,7 @@
 }
 
 .sui-btn--filled {
-  background-color: var(--sui-color-primary);
+  background: var(--sui-fill-primary, var(--sui-color-primary));
   color: var(--sui-color-on-primary);
 }
 

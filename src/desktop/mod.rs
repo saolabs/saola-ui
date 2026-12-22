@@ -158,6 +158,8 @@ pub mod theme;
 pub mod toast;
 #[path = "TopAppBar.rs"]
 pub mod top_app_bar;
+#[path = "WebView.rs"]
+pub mod webview;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ThemeState {

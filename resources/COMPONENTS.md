@@ -8,7 +8,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | Component | Props (default; `*` required) | Events | Slots |
 |---|---|---|---|
 | `Button` | `variant` (filled\|tonal\|outlined\|text\|elevated\|glass), `size` (sm\|md\|lg), `disabled` = false, `loading` = false, `icon`, `trailingIcon`, `fullWidth` = false, `type` (button\|submit), `press` (inherit\|ripple\|fade\|none) | `click` | `default` |
-| `Chip` | `label`*, `icon`, `selected` = false, `disabled` = false | `click` | — |
+| `Chip` | `label`*, `icon`, `selected` = false, `disabled` = false, `closable` = false, `closeLabel` = "Gỡ" | `click`, `close` | — |
 | `Fab` | `icon`*, `label`, `size` (sm\|md\|lg) | `click` | — |
 | `IconButton` | `icon`*, `label`*, `variant` (standard\|filled\|tonal\|outlined), `size` (sm\|md\|lg), `selected` = false, `disabled` = false | `click` | — |
 | `Link` | `to`*, `params`, `external` = false, `underline` (hover\|always\|none), `disabled` = false | `click` | `default` |
@@ -46,7 +46,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 
 | Component | Props (default; `*` required) | Events | Slots |
 |---|---|---|---|
-| `Banner` | `title`, `message`, `tone` (info\|success\|warning\|error) | — | `default` |
+| `Banner` | `title`, `message`, `tone` (info\|success\|warning\|error), `compact` = false, `closable` = false, `closeLabel` = "Đóng" | `close` | `default` |
 | `EmptyState` | `title`*, `message`, `icon` = "archive" | — | `default` |
 | `ProgressBar` | `value` = 0, `indeterminate` = false | — | — |
 | `Skeleton` | `shape` (text\|rect\|circle) | — | — |
@@ -63,7 +63,8 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Strong` | — | — | `default` |
 | `Surface` | `material` (solid\|tonal\|glass), `elevation` (0\|1\|2\|3\|4\|5), `shape` (none\|xs\|sm\|md\|lg\|xl\|full), `border` = false, `tone` (surface\|surfaceContainerLowest\|surfaceContainerLow\|surfaceContainer\|surfaceContainerHigh\|surfaceContainerHighest\|primaryContainer\|secondaryContainer\|tertiaryContainer\|errorContainer), `padding` = "0" | — | `default`, `header`, `footer` |
 | `Text` | `variant` (displayLarge\|displayMedium\|displaySmall\|headlineLarge\|headlineMedium\|headlineSmall\|titleLarge\|titleMedium\|titleSmall\|bodyLarge\|bodyMedium\|bodySmall\|labelLarge\|labelMedium\|labelSmall), `color` (onSurface\|onSurfaceVariant\|primary\|onPrimary\|secondary\|tertiary\|error\|success\|warning\|info\|inherit), `weight` (400\|500\|600\|700\|regular\|medium\|semibold\|bold), `align` (start\|center\|end\|justify), `maxLines`, `ellipsis` = false, `selectable` = false, `tabularNums` = false | — | `default` |
-| `Theme` | `seed` = "#1f6feb", `mode` (system\|light\|dark\|contrast), `density` (comfortable\|compact), `style` (saola\|glass\|cupertino), `surface` (tinted\|neutral), `fontScale` = 1.0, `press` (ripple\|fade\|none) | — | `default` |
+| `Theme` | `seed` = "#1f6feb", `mode` (system\|light\|dark\|contrast), `density` (comfortable\|compact), `style` (saola\|glass\|cupertino), `fontScale` = 1.0, `press` (ripple\|fade\|none), `surface` (tinted\|neutral), `gradient` | — | `default` |
+| `WebView` | `url`*, `title` | `load`, `error` | — |
 
 ## inputs
 
@@ -79,7 +80,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `SelectOption` | `value`*, `label`*, `selected` = false | — | — |
 | `Slider` | `value` = 0, `min` = 0, `max` = 100, `step` = 1, `disabled` = false | `change` (number) | — |
 | `Switch` | `checked` = false, `label`, `disabled` = false | `change` (boolean) | — |
-| `TextField` | `value`, `label`, `placeholder`, `type` (text\|password\|email\|number\|tel\|url), `multiline` = false, `rows` = 3, `error`, `disabled` = false | `input` (string), `submit` (string) | — |
+| `TextField` | `value`, `label`, `placeholder`, `type` (text\|password\|email\|number\|tel\|url), `multiline` = false, `rows` = 3, `error`, `name`, `autocomplete`, `disabled` = false | `input` (string), `submit` (string) | — |
 
 ## layout
 
@@ -106,10 +107,10 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Breadcrumb` | `label`*, `current` = false | `click` | — |
 | `Breadcrumbs` | — | — | `default` |
 | `NavBar` | `variant` (standard\|floating) | — | `default` |
-| `NavItem` | `icon`*, `label`*, `active` = false, `badge`, `to`, `params`, `compact` = false | `click` | — |
+| `NavItem` | `icon`*, `label`*, `active` = false, `badge`, `compact` = false, `to`, `params` | `click` | — |
 | `NavRail` | `compact` = false | — | `header`, `default`, `footer` |
 | `Pagination` | `page` = 1, `pages` = 1, `previousLabel` = "Trang trước", `nextLabel` = "Trang sau" | `change` (number) | — |
-| `Shortcut` | `icon`*, `label`*, `tone` (default\|accent\|muted) | `click` | — |
+| `Shortcut` | `icon`*, `label`*, `tone` (default\|accent\|muted\|plain) | `click` | — |
 | `TabItem` | `label`*, `icon`, `selected` = false, `count` | `click` | — |
 | `Tabs` | — | — | `default` |
 | `TopAppBar` | `title`, `size` (small\|large), `backButton` = false | — | `leading`, `trailing`, `default` |
@@ -120,7 +121,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 |---|---|---|---|
 | `Alert` | `open` = false, `title`, `message`, `confirm` = "OK", `cancel`, `destructive` = false | `confirm`, `cancel` | — |
 | `Loading` | `open` = false, `message`, `duration` = 0 | `close` | — |
-| `Menu` | `icon` = "more-vertical", `label`, `caret` = false, `placement` (bottom\|top) | — | `default` |
+| `Menu` | `icon` = "more-vertical", `label`, `caret` = false, `placement` (bottom\|top), `ariaLabel` | — | `default` |
 | `MenuItem` | `label`*, `icon`, `destructive` = false, `disabled` = false, `href`, `selected` = false | `click` | — |
 | `Modal` | `open` = false, `title`, `variant` (sheet\|dialog) | `close` | `default` |
 | `Toast` | `open` = false, `message`, `action`, `duration` = 3000 | `close`, `action` | — |

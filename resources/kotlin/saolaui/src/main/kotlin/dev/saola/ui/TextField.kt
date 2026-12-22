@@ -46,6 +46,8 @@ fun SUITextField(
     multiline: Boolean = false,
     rows: Double = 3.0,
     error: String = "",
+    name: String = "",
+    autocomplete: String = "", // ponytail: chưa nối Android Autofill
     disabled: Boolean = false,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
@@ -54,7 +56,12 @@ fun SUITextField(
 ) {
     val colors = LocalSUITheme.current.colors
     var text by remember { mutableStateOf(value) }
-    androidx.compose.runtime.LaunchedEffect(value) { if (value != text) text = value }
+    // chỉ nhận `value` khi nó đổi, ngay trong lượt vẽ: hiệu ứng chạy trễ ghi giá trị cũ đè chữ vừa gõ (con trỏ nhảy)
+    var seen by remember { mutableStateOf(value) }
+    if (value != seen) {
+        seen = value
+        text = value
+    }
     var focused by remember { mutableStateOf(false) }
     val accent = when {
         error.isNotEmpty() -> colors.error
@@ -67,7 +74,7 @@ fun SUITextField(
         "tel" -> androidx.compose.ui.text.input.KeyboardType.Phone
         "url" -> androidx.compose.ui.text.input.KeyboardType.Uri
         "password" -> androidx.compose.ui.text.input.KeyboardType.Password
-        else -> androidx.compose.ui.text.input.KeyboardType.Text
+        else -> if (autocomplete == "username") androidx.compose.ui.text.input.KeyboardType.Email else androidx.compose.ui.text.input.KeyboardType.Text
     }
     androidx.compose.foundation.layout.Column(
         modifier.suiComponentLayout(layout).fillMaxWidth().alpha(if (disabled) 0.38f else 1f),

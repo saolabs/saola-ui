@@ -14,3 +14,6 @@
 .sui-field__error { font-size: 12px; line-height: 16px; }
 
 .sui-field--disabled { opacity: 0.38; }
+
+/* cao dần theo nội dung như SwiftUI/Compose; trình duyệt chưa hỗ trợ giữ `rows` */
+textarea.sui-field__input { field-sizing: content; max-height: 40vh; }

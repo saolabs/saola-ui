@@ -20,12 +20,25 @@
     "disabled": {
       "type": "boolean",
       "default": false
+    },
+    "closable": {
+      "type": "boolean",
+      "default": false,
+      "note": "chip gỡ được (tệp đính kèm, bộ lọc): thêm nút ✕ bên phải"
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Gỡ"
     }
   },
   "events": {
     "click": {
       "payload": null,
       "when": "chạm/nhấp rồi nhả trong vùng; Enter/Space khi có focus; không phát khi disabled"
+    },
+    "close": {
+      "payload": null,
+      "when": "bấm nút ✕ (closable); không phát click"
     }
   },
   "slots": {},

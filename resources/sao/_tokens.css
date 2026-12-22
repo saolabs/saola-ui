@@ -18,7 +18,7 @@
   --sui-color-on-error-container: #420008;
   --sui-color-success: #00673a;
   --sui-color-on-success: #ffffff;
-  --sui-color-success-container: #92f7b8;
+  --sui-color-success-container: #d4eedd;
   --sui-color-on-success-container: #00210d;
   --sui-color-warning: #755400;
   --sui-color-on-warning: #ffffff;
@@ -437,66 +437,66 @@
 }
 
 .sui-theme[data-surface="neutral"][data-mode="light"], .sui-theme[data-surface="neutral"][data-mode="system"] {
-  --sui-color-surface: oklch(0.9828 0 0);
-  --sui-color-surface-dim: oklch(0.8879 0 0);
-  --sui-color-surface-bright: oklch(0.9828 0 0);
-  --sui-color-surface-container-lowest: oklch(1 0 0);
-  --sui-color-surface-container-low: oklch(0.9655 0 0);
-  --sui-color-surface-container: oklch(0.9483 0 0);
-  --sui-color-surface-container-high: oklch(0.931 0 0);
-  --sui-color-surface-container-highest: oklch(0.9138 0 0);
-  --sui-color-on-surface: oklch(0.2241 0 0);
-  --sui-color-on-surface-variant: oklch(0.3966 0 0);
-  --sui-color-outline: oklch(0.569 0 0);
-  --sui-color-outline-variant: oklch(0.8276 0 0);
-  --sui-color-inverse-surface: oklch(0.3103 0 0);
-  --sui-color-inverse-on-surface: oklch(0.9569 0 0);
+  --sui-color-surface: oklch(0.9828 0.006 255);
+  --sui-color-surface-dim: oklch(0.8879 0.015 255);
+  --sui-color-surface-bright: oklch(0.9828 0.006 255);
+  --sui-color-surface-container-lowest: oklch(1 0 255);
+  --sui-color-surface-container-low: oklch(0.9655 0.006 255);
+  --sui-color-surface-container: oklch(0.9483 0.006 255);
+  --sui-color-surface-container-high: oklch(0.931 0.006 255);
+  --sui-color-surface-container-highest: oklch(0.9138 0.006 255);
+  --sui-color-on-surface: oklch(0.2241 0.028 255);
+  --sui-color-on-surface-variant: oklch(0.3966 0.035 255);
+  --sui-color-outline: oklch(0.569 0.035 255);
+  --sui-color-outline-variant: oklch(0.8276 0.015 255);
+  --sui-color-inverse-surface: oklch(0.3103 0.035 255);
+  --sui-color-inverse-on-surface: oklch(0.9569 0.006 255);
 }
 
 @media (prefers-color-scheme: dark) {
   .sui-theme[data-surface="neutral"][data-mode="system"] {
-    --sui-color-surface: oklch(0.188 0 0);
-    --sui-color-surface-dim: oklch(0.188 0 0);
-    --sui-color-surface-bright: oklch(0.3448 0 0);
-    --sui-color-surface-container-lowest: oklch(0.1642 0 0);
-    --sui-color-surface-container-low: oklch(0.2241 0 0);
-    --sui-color-surface-container: oklch(0.2414 0 0);
-    --sui-color-surface-container-high: oklch(0.2845 0 0);
-    --sui-color-surface-container-highest: oklch(0.3276 0 0);
-    --sui-color-on-surface: oklch(0.9138 0 0);
-    --sui-color-on-surface-variant: oklch(0.8276 0 0);
-    --sui-color-outline: oklch(0.6552 0 0);
-    --sui-color-outline-variant: oklch(0.3966 0 0);
-    --sui-color-inverse-surface: oklch(0.9138 0 0);
-    --sui-color-inverse-on-surface: oklch(0.3103 0 0);
+    --sui-color-surface: oklch(0.188 0.028 255);
+    --sui-color-surface-dim: oklch(0.188 0.028 255);
+    --sui-color-surface-bright: oklch(0.3448 0.035 255);
+    --sui-color-surface-container-lowest: oklch(0.1642 0.028 255);
+    --sui-color-surface-container-low: oklch(0.2241 0.028 255);
+    --sui-color-surface-container: oklch(0.2414 0.028 255);
+    --sui-color-surface-container-high: oklch(0.2845 0.028 255);
+    --sui-color-surface-container-highest: oklch(0.3276 0.035 255);
+    --sui-color-on-surface: oklch(0.9138 0.006 255);
+    --sui-color-on-surface-variant: oklch(0.8276 0.015 255);
+    --sui-color-outline: oklch(0.6552 0.035 255);
+    --sui-color-outline-variant: oklch(0.3966 0.035 255);
+    --sui-color-inverse-surface: oklch(0.9138 0.006 255);
+    --sui-color-inverse-on-surface: oklch(0.3103 0.035 255);
   }
 }
 
 .sui-theme[data-surface="neutral"][data-mode="dark"] {
-  --sui-color-surface: oklch(0.188 0 0);
-  --sui-color-surface-dim: oklch(0.188 0 0);
-  --sui-color-surface-bright: oklch(0.3448 0 0);
-  --sui-color-surface-container-lowest: oklch(0.1642 0 0);
-  --sui-color-surface-container-low: oklch(0.2241 0 0);
-  --sui-color-surface-container: oklch(0.2414 0 0);
-  --sui-color-surface-container-high: oklch(0.2845 0 0);
-  --sui-color-surface-container-highest: oklch(0.3276 0 0);
-  --sui-color-on-surface: oklch(0.9138 0 0);
-  --sui-color-on-surface-variant: oklch(0.8276 0 0);
-  --sui-color-outline: oklch(0.6552 0 0);
-  --sui-color-outline-variant: oklch(0.3966 0 0);
-  --sui-color-inverse-surface: oklch(0.9138 0 0);
-  --sui-color-inverse-on-surface: oklch(0.3103 0 0);
+  --sui-color-surface: oklch(0.188 0.028 255);
+  --sui-color-surface-dim: oklch(0.188 0.028 255);
+  --sui-color-surface-bright: oklch(0.3448 0.035 255);
+  --sui-color-surface-container-lowest: oklch(0.1642 0.028 255);
+  --sui-color-surface-container-low: oklch(0.2241 0.028 255);
+  --sui-color-surface-container: oklch(0.2414 0.028 255);
+  --sui-color-surface-container-high: oklch(0.2845 0.028 255);
+  --sui-color-surface-container-highest: oklch(0.3276 0.035 255);
+  --sui-color-on-surface: oklch(0.9138 0.006 255);
+  --sui-color-on-surface-variant: oklch(0.8276 0.015 255);
+  --sui-color-outline: oklch(0.6552 0.035 255);
+  --sui-color-outline-variant: oklch(0.3966 0.035 255);
+  --sui-color-inverse-surface: oklch(0.9138 0.006 255);
+  --sui-color-inverse-on-surface: oklch(0.3103 0.035 255);
 }
 
 .sui-theme[data-surface="neutral"][data-mode="contrast"] {
-  --sui-color-surface-dim: oklch(0.8793 0 0);
-  --sui-color-surface-container-low: oklch(0.9655 0 0);
-  --sui-color-surface-container: oklch(0.931 0 0);
-  --sui-color-surface-container-high: oklch(0.8966 0 0);
-  --sui-color-surface-container-highest: oklch(0.8621 0 0);
-  --sui-color-on-surface-variant: oklch(0.2672 0 0);
-  --sui-color-outline: oklch(0.3966 0 0);
-  --sui-color-outline-variant: oklch(0.4828 0 0);
-  --sui-color-inverse-surface: oklch(0.2241 0 0);
+  --sui-color-surface-dim: oklch(0.8793 0.015 255);
+  --sui-color-surface-container-low: oklch(0.9655 0.006 255);
+  --sui-color-surface-container: oklch(0.931 0.006 255);
+  --sui-color-surface-container-high: oklch(0.8966 0.015 255);
+  --sui-color-surface-container-highest: oklch(0.8621 0.015 255);
+  --sui-color-on-surface-variant: oklch(0.2672 0.028 255);
+  --sui-color-outline: oklch(0.3966 0.035 255);
+  --sui-color-outline-variant: oklch(0.4828 0.035 255);
+  --sui-color-inverse-surface: oklch(0.2241 0.028 255);
 }

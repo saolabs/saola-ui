@@ -965,6 +965,29 @@
         }
       }
     },
+    "foundation::WebView": {
+      "name": "WebView",
+      "group": "foundation",
+      "saoView": "saolaui.foundation.WebView",
+      "spec": "spec/components/foundation/WebView.json",
+      "targets": {
+        "web": {
+          "sao": "sao/foundation/WebView.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/WebView.swift",
+          "symbol": "SUIWebView"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/WebView.kt",
+          "symbol": "SUIWebView"
+        },
+        "rust": {
+          "file": "src/desktop/WebView.rs",
+          "symbol": "saola_ui::desktop::web_view"
+        }
+      }
+    },
     "inputs::Checkbox": {
       "name": "Checkbox",
       "group": "inputs",
@@ -1924,6 +1947,7 @@
     "Surface": "foundation::Surface",
     "Text": "foundation::Text",
     "Theme": "foundation::Theme",
+    "WebView": "foundation::WebView",
     "Checkbox": "inputs::Checkbox",
     "DatePicker": "inputs::DatePicker",
     "Radio": "inputs::Radio",

@@ -42,6 +42,14 @@
       "type": "string",
       "default": ""
     },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "autocomplete": {
+      "type": "string",
+      "default": ""
+    },
     "disabled": {
       "type": "boolean",
       "default": false

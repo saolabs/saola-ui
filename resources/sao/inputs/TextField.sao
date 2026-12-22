@@ -8,6 +8,8 @@
         rows: number = 3,
         error: string = '',
         disabled: boolean = false,
+        name: string = '',
+        autocomplete: string = '',
         suiLayoutStyle: string = '',
         suiHidden: boolean = false,
         suiClass: string = '',
@@ -29,9 +31,9 @@
             <span class="sui-field__label">{{ label }}</span>
         @endif
         @if(multiline)
-            <textarea class="sui-field__input" :rows="rows" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value))>{{ value }}</textarea>
+            <textarea class="sui-field__input" :rows="rows" :style="'min-height:' + (rows * 1.5 + 1.6) + 'em'" :name="name || null" :autocomplete="autocomplete || null" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value))>{{ value }}</textarea>
         @else
-            <input class="sui-field__input" :type="type" :value="value" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value)) @keydown(onKey($event))>
+            <input class="sui-field__input" :type="type" :name="name || null" :autocomplete="autocomplete || null" :value="value" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value)) @keydown(onKey($event))>
         @endif
         @if(error)
             <span class="sui-field__error">{{ error }}</span>

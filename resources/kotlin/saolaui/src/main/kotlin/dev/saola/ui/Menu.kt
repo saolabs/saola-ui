@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -46,6 +47,7 @@ fun SUIMenu(
     label: String = "",
     caret: Boolean = false,
     placement: String = "bottom",
+    ariaLabel: String = "",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
@@ -54,7 +56,7 @@ fun SUIMenu(
     var expanded by remember { mutableStateOf(false) }
     Box(modifier.suiComponentLayout(layout)) {
         if (label.isEmpty()) {
-            SUIIconButton(icon = icon, label = "Thêm", onClick = { expanded = true })
+            SUIIconButton(icon = icon, label = ariaLabel.ifEmpty { "Thêm" }, onClick = { expanded = true })
         } else {
             Row(
                 Modifier.clickable { expanded = true }.padding(horizontal = 4.dp, vertical = 4.dp),
@@ -62,7 +64,8 @@ fun SUIMenu(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (icon != "more-vertical") CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = icon, size = 18.0, color = "inherit") }
-                Text(label, style = suiTextStyle(14f, 20f, 600, colors.onSurfaceVariant))
+                // một dòng như bản SwiftUI; weight để mũi tên không bị nhãn dài đẩy mất
+                Text(label, modifier = Modifier.weight(1f, fill = false), style = suiTextStyle(14f, 20f, 600, colors.onSurfaceVariant), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (caret) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 15.0, color = "inherit") }
             }
         }

@@ -5,6 +5,7 @@
         label: string = '',
         caret: boolean = false,
         placement: string = 'bottom',
+        ariaLabel: string = '',
         suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -17,9 +18,9 @@
 <template>
     <div class="sui-menu {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
         @if(label)
-            <button type="button" class="sui-menu__trigger sui-menu__trigger--text" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon #if="icon !== 'more-vertical'" :name="icon" :size="18" /> {{ label }}<Icon #if="caret" name="chevron-down" :size="15" /></button>
+            <button type="button" class="sui-menu__trigger sui-menu__trigger--text" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon #if="icon !== 'more-vertical'" :name="icon" :size="18" /><span class="sui-menu__text">{{ label }}</span><Icon #if="caret" name="chevron-down" :size="15" /></button>
         @else
-            <button type="button" class="sui-menu__trigger" aria-haspopup="menu" aria-label="Thêm" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon :name="icon" :size="24" /></button>
+            <button type="button" class="sui-menu__trigger" aria-haspopup="menu" :aria-label="ariaLabel || 'Thêm'" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon :name="icon" :size="24" /></button>
         @endif
         @if(open)
             <div class="sui-menu__scrim" @click(setOpen(false))></div>

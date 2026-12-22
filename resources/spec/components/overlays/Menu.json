@@ -24,6 +24,11 @@
       "values": ["bottom", "top"],
       "default": "bottom",
       "note": "hướng mở danh sách menu (top khi đặt ở footer hoặc đáy màn hình)"
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": "",
+      "note": "tên đọc cho nút chỉ có icon"
     }
   },
   "events": {},

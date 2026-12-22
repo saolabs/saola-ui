@@ -13,7 +13,7 @@ final class TokensTests: XCTestCase {
         _ = SUIColorScheme.contrast
     }
 
-    /// `<Theme surface="neutral">`: nền không ám màu seed (r = g = b), màu nhấn vẫn theo seed.
+    /// `<Theme surface="neutral">`: nền xám ánh xanh cố định (b ≥ r), không ám màu seed; màu nhấn vẫn theo seed.
     func testNeutralSurfaceDropsTheSeedTintOnly() throws {
         let tinted = try XCTUnwrap(SUIColorScheme.seeded("#e5482a", mode: 0))
         let neutral = SUIThemeContext(seed: "#e5482a", mode: .light, surface: "neutral").colors(systemScheme: .light)
@@ -22,7 +22,7 @@ final class TokensTests: XCTestCase {
             return [Double(r.red), Double(r.green), Double(r.blue)]
         }
         let s = rgb(neutral.surface)
-        XCTAssertEqual(s[0], s[2], accuracy: 0.002)
+        XCTAssertGreaterThanOrEqual(s[2], s[0])
         XCTAssertNotEqual(rgb(tinted.surface)[0], rgb(tinted.surface)[2], accuracy: 0.002)
         XCTAssertEqual(rgb(neutral.primary), rgb(tinted.primary))
     }

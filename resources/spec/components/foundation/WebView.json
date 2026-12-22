@@ -1,0 +1,25 @@
+{
+  "name": "WebView",
+  "path": "saolaui::foundation::WebView",
+  "exportRoot": true,
+  "phase": "U7",
+  "role": "document",
+  "layoutProps": true,
+  "props": {
+    "url": { "type": "string", "required": true },
+    "title": { "type": "string", "default": "" }
+  },
+  "events": {
+    "load": { "payload": null, "when": "trang tải xong" },
+    "error": { "payload": null, "when": "tải trang thất bại" }
+  },
+  "slots": {},
+  "states": ["enabled", "loading", "error"],
+  "tokens": {
+    "background": "color.surface"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "title"
+  }
+}

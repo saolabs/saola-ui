@@ -111,4 +111,10 @@ final class LayoutPropsTests: XCTestCase {
         XCTAssertEqual(sol.frames[1].minX, 160, accuracy: 0.5)
         XCTAssertEqual(sol.frames[2].minY, 10, accuracy: 0.5)
     }
+
+    func testAColumnHugsItsContentUnlessSomethingGrows() {
+        XCTAssertTrue(SUIFlexLayout.hugsContent(axis: .vertical, justify: .start, children: [.default]))
+        XCTAssertFalse(SUIFlexLayout.hugsContent(axis: .vertical, justify: .center, children: [.default]))
+        XCTAssertFalse(SUIFlexLayout.hugsContent(axis: .vertical, justify: .start, children: [SUILayoutProps(grow: 1)]))
+    }
 }

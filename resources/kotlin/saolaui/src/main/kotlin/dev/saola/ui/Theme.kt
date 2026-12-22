@@ -27,7 +27,20 @@ data class SUIThemeState(
     val seed: String? = null,
     /** `neutral`: vai trung tính không ám màu seed (nền trắng/xám); Theme lồng không đặt thì kế thừa. */
     val surface: String = "tinted",
+    /** Dải màu 135° cho nút đặc (`""`: dùng màu primary); Theme lồng không đặt thì kế thừa. */
+    val gradient: String = "",
 ) {
+    /** Nền dải màu của nút đặc, `null` khi không đặt. */
+    val fill: androidx.compose.ui.graphics.Brush? get() {
+        val parts = gradient.split(',').map { it.trim().split(' ') }
+        val stops = parts.mapIndexedNotNull { i, p ->
+            val hex = p[0].removePrefix("#").takeIf { it.length == 6 }?.toLongOrNull(16) ?: return@mapIndexedNotNull null
+            val at = p.getOrNull(1)?.removeSuffix("%")?.toFloatOrNull()?.div(100f)
+            (at ?: (i.toFloat() / maxOf(parts.size - 1, 1))) to Color(0xFF000000 or hex)
+        }
+        return if (stops.size < 2) null else androidx.compose.ui.graphics.Brush.linearGradient(*stops.toTypedArray())
+    }
+
     val densityDeltaDp: Float get() = if (density == SUIDensity.COMPACT) -4f else 0f
 
     fun resolveColor(role: String, fallback: Color = colors.onSurface): Color {
@@ -102,6 +115,7 @@ fun SUITheme(
     motion: String? = null,
     press: String? = null,
     surface: String? = null,
+    gradient: String? = null,
     content: @Composable () -> Unit,
 ) {
     val parent = LocalSUITheme.current
@@ -138,6 +152,7 @@ fun SUITheme(
         colors = colors,
         seed = nextSeed,
         surface = nextSurface,
+        gradient = gradient ?: parent.gradient,
     )
     val material = remember(colors, isDark) { colors.toMaterial(isDark) }
     // thành phần Material3 dùng thẳng (bộ chọn ngày/giờ, DropdownMenu, AlertDialog) theo màu theme

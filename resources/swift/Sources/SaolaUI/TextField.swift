@@ -14,12 +14,14 @@ public struct SUITextField: View {
     public let multiline: Bool
     public let rows: Double
     public let error: String
+    public let name: String
+    public let autocomplete: String
     public let disabled: Bool
     public let layout: SUILayoutProps
     public let onInput: (String) -> Void
     public let onSubmit: (String) -> Void
 
-    public init(value: String = "", label: String = "", placeholder: String = "", type: String = "text", multiline: Bool = false, rows: Double = 3, error: String = "", disabled: Bool = false, layout: SUILayoutProps = .default, onInput: @escaping (String) -> Void = { _ in }, onSubmit: @escaping (String) -> Void = { _ in }) {
+    public init(value: String = "", label: String = "", placeholder: String = "", type: String = "text", multiline: Bool = false, rows: Double = 3, error: String = "", name: String = "", autocomplete: String = "", disabled: Bool = false, layout: SUILayoutProps = .default, onInput: @escaping (String) -> Void = { _ in }, onSubmit: @escaping (String) -> Void = { _ in }) {
         self._text = State(initialValue: value)
         self.value = value
         self.label = label
@@ -28,6 +30,8 @@ public struct SUITextField: View {
         self.multiline = multiline
         self.rows = rows
         self.error = error
+        self.name = name
+        self.autocomplete = autocomplete
         self.disabled = disabled
         self.layout = layout
         self.onInput = onInput
@@ -59,8 +63,10 @@ public struct SUITextField: View {
             .onChange(of: text) { _, v in onInput(v) }
             .onChange(of: value) { _, v in if v != text { text = v } }
             #if os(iOS)
-            .keyboardType(type == "email" ? .emailAddress : type == "number" ? .decimalPad : type == "tel" ? .phonePad : type == "url" ? .URL : .default)
-            .textInputAutocapitalization(type == "text" ? .sentences : .never)
+            .keyboardType(type == "email" ? .emailAddress : type == "number" ? .decimalPad : type == "tel" ? .phonePad : type == "url" ? .URL : autocomplete == "username" ? .asciiCapable : .default)
+            .textInputAutocapitalization(type == "text" && autocomplete != "username" ? .sentences : .never)
+            .autocorrectionDisabled(autocomplete == "username" || type == "email")
+            .textContentType(autocomplete == "username" ? .username : autocomplete == "current-password" ? .password : autocomplete == "new-password" ? .newPassword : autocomplete == "email" ? .emailAddress : autocomplete == "name" ? .name : nil)
             #endif
             .padding(.horizontal, 16)
             .padding(.vertical, 12)

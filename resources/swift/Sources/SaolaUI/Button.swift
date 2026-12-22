@@ -123,7 +123,7 @@ public struct SUIButton<Label: View>: View {
                         shape.fill(style.bg)
                     }
                 } else {
-                    shape.fill(style.bg)
+                    shape.fill(variant == "filled" ? theme.fill(colors) : AnyShapeStyle(style.bg))
                 }
             }
             .clipShape(shape)

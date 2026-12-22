@@ -49,25 +49,32 @@ fun SUIChip(
     icon: String = "",
     selected: Boolean = false,
     disabled: Boolean = false,
+    closable: Boolean = false,
+    closeLabel: String = "Gỡ",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
+    onClose: () -> Unit = {},
 ) {
     val colors = LocalSUITheme.current.colors
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
-    val lead = if (selected) "check" else icon
+    val lead = if (selected && !closable) "check" else icon
     val fg = if (selected) colors.onSecondaryContainer else colors.onSurface
     var mod = modifier.suiComponentLayout(layout).height(32.dp).clip(shape)
         .background(if (selected) colors.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent, shape)
     if (!selected) mod = mod.border(1.dp, colors.outlineVariant, shape)
     androidx.compose.foundation.layout.Row(
         mod.clickable(enabled = !disabled, onClick = onClick)
-            .padding(start = if (lead.isEmpty()) 16.dp else 8.dp, end = 16.dp)
+            .padding(start = if (lead.isEmpty()) 16.dp else 8.dp, end = if (closable) 0.dp else 16.dp)
             .alpha(if (disabled) 0.38f else 1f),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (lead.isNotEmpty()) CompositionLocalProvider(LocalContentColor provides fg) { SUIIcon(name = lead, size = 18.0, color = "inherit") }
         Text(label, style = suiTextStyle(14f, 20f, 500, fg), maxLines = 1)
+        if (closable) androidx.compose.foundation.layout.Box(
+            Modifier.size(32.dp).clickable(enabled = !disabled, onClick = onClose).semantics { contentDescription = "$closeLabel $label" },
+            contentAlignment = Alignment.Center,
+        ) { CompositionLocalProvider(LocalContentColor provides fg) { SUIIcon(name = "close", size = 16.0, color = "inherit") } }
     }
 }

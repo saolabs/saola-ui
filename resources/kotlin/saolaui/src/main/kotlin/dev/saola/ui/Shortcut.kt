@@ -32,6 +32,7 @@ fun SUIShortcut(
     val colors = LocalSUITheme.current.colors
     val fill = when (tone) {
         "accent" -> colors.primaryContainer
+        "plain" -> androidx.compose.ui.graphics.Color.Transparent
         "muted" -> colors.surfaceContainer
         else -> colors.surfaceContainerLowest
     }
@@ -40,8 +41,8 @@ fun SUIShortcut(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(fill).border(1.dp, colors.outlineVariant, CircleShape), contentAlignment = Alignment.Center) {
-            CompositionLocalProvider(LocalContentColor provides if (tone == "accent") colors.primary else colors.onSurface) {
+        Box(Modifier.size(44.dp, if (tone == "plain") 28.dp else 44.dp).clip(CircleShape).background(fill).border(1.dp, if (tone == "plain") fill else colors.outlineVariant, CircleShape), contentAlignment = Alignment.Center) {
+            CompositionLocalProvider(LocalContentColor provides if (tone == "accent") colors.primary else if (tone == "plain") colors.onSurfaceVariant else colors.onSurface) {
                 SUIIcon(name = icon, size = 20.0, color = "inherit")
             }
         }

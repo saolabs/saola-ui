@@ -7,19 +7,27 @@ public struct SUIBanner<Content: View>: View {
     public let title: String
     public let message: String
     public let tone: String
+    public let compact: Bool
+    public let closable: Bool
+    public let closeLabel: String
+    public let onClose: () -> Void
     private let content: () -> Content
     public let layout: SUILayoutProps
 
-    public init(title: String = "", message: String = "", tone: String = "info", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+    public init(title: String = "", message: String = "", tone: String = "info", compact: Bool = false, closable: Bool = false, closeLabel: String = "Đóng", layout: SUILayoutProps = .default, onClose: @escaping () -> Void = {}, @ViewBuilder content: @escaping () -> Content) {
         self.title = title
         self.message = message
         self.tone = tone
+        self.compact = compact
+        self.closable = closable
+        self.closeLabel = closeLabel
+        self.onClose = onClose
         self.layout = layout
         self.content = content
     }
 
-    public init(title: String = "", message: String = "", tone: String = "info", layout: SUILayoutProps = .default) where Content == EmptyView {
-        self.init(title: title, message: message, tone: tone, layout: layout, content: { EmptyView() })
+    public init(title: String = "", message: String = "", tone: String = "info", compact: Bool = false, closable: Bool = false, closeLabel: String = "Đóng", layout: SUILayoutProps = .default, onClose: @escaping () -> Void = {}) where Content == EmptyView {
+        self.init(title: title, message: message, tone: tone, compact: compact, closable: closable, closeLabel: closeLabel, layout: layout, onClose: onClose, content: { EmptyView() })
     }
 
     public var body: some View {
@@ -30,17 +38,22 @@ public struct SUIBanner<Content: View>: View {
         case "error": (colors.errorContainer, colors.onErrorContainer, "error")
         default: (colors.infoContainer, colors.onInfoContainer, "info")
         }
-        return HStack(alignment: .top, spacing: 12) {
-            SUIIcon(name: icon, size: 20, color: "inherit")
+        return HStack(alignment: compact ? .center : .top, spacing: compact ? 4 : 12) {
+            if !compact { SUIIcon(name: icon, size: 20, color: "inherit") }
             VStack(alignment: .leading, spacing: 4) {
                 if !title.isEmpty { Text(title).font(SUIFont.font(size: 14, weight: 600, scale: theme.fontScale)) }
-                if !message.isEmpty { Text(message).font(SUIFont.font(size: 14, weight: 400, scale: theme.fontScale)).fixedSize(horizontal: false, vertical: true) }
+                if !message.isEmpty { Text(message).font(SUIFont.font(size: compact ? 13 : 14, weight: 400, scale: theme.fontScale)).fixedSize(horizontal: false, vertical: true) }
                 content()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            if closable {
+                Button(action: onClose) { SUIIcon(name: "close", size: 18, color: "inherit").frame(width: 32, height: 32).contentShape(Rectangle()) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(closeLabel)
+            }
         }
         .foregroundStyle(ink)
-        .padding(.horizontal, 16).padding(.vertical, 12)
+        .padding(.leading, compact ? 12 : 16).padding(.trailing, compact ? 4 : 16).padding(.vertical, compact ? 4 : 12)
         .background(back, in: RoundedRectangle(cornerRadius: 12))
         .suiLayout(layout)
     }

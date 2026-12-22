@@ -48,36 +48,50 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
         let fg = selected ? colors.onSecondaryContainer : colors.onSurface
         let outlined = variant == "outlined"
         let shape = RoundedRectangle(cornerRadius: outlined ? SUIShape.radius("lg") : 999, style: .continuous)
-        return Button(action: { if !disabled { onClick() } }) {
-            HStack(alignment: outlined ? .top : .center, spacing: 12) {
-                if Leading.self != EmptyView.self {
-                    leading().foregroundStyle(colors.onSurfaceVariant)
-                } else if !icon.isEmpty {
-                    SUIIcon(name: icon, size: 20, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
-                }
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(headline)
-                        .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
-                        .lineLimit(min(lines, 2))
-                    if !supporting.isEmpty {
-                        Text(supporting)
-                            .font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale))
-                            .foregroundStyle(colors.onSurfaceVariant)
-                            .lineLimit(lines)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                trailing().foregroundStyle(colors.onSurfaceVariant)
+        let hasTrailing = Trailing.self != EmptyView.self
+        let label = HStack(alignment: outlined ? .top : .center, spacing: 12) {
+            if Leading.self != EmptyView.self {
+                leading().foregroundStyle(colors.onSurfaceVariant)
+            } else if !icon.isEmpty {
+                SUIIcon(name: icon, size: 20, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
             }
-            .foregroundStyle(fg)
-            .padding(.horizontal, outlined ? 12 : 16)
-            .padding(.vertical, outlined ? 14 : 8)
-            .frame(minHeight: 48)
-            .background(shape.fill(selected ? colors.secondaryContainer : (outlined ? colors.surfaceContainerLowest : Color.clear)))
-            .overlay { if outlined { shape.strokeBorder(colors.outlineVariant, lineWidth: 1) } }
-            .contentShape(shape)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(headline)
+                    .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
+                    .lineLimit(min(lines, 2))
+                if !supporting.isEmpty {
+                    Text(supporting)
+                        .font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale))
+                        .foregroundStyle(colors.onSurfaceVariant)
+                        .lineLimit(lines)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .buttonStyle(.plain)
+        // a trailing control (button, switch) sits beside the row's own button, not inside it: nested, VoiceOver and
+        // UI tests only saw the row and the control could not be reached
+        let row = HStack(alignment: outlined ? .top : .center, spacing: 12) {
+            if hasTrailing {
+                Button(action: { if !disabled { onClick() } }) { label }.buttonStyle(.plain)
+                trailing().foregroundStyle(colors.onSurfaceVariant)
+            } else {
+                label
+            }
+        }
+        .foregroundStyle(fg)
+        .padding(.horizontal, outlined ? 12 : 16)
+        .padding(.vertical, outlined ? 14 : 8)
+        .frame(minHeight: 48)
+        .background(shape.fill(selected ? colors.secondaryContainer : (outlined ? colors.surfaceContainerLowest : Color.clear)))
+        .overlay { if outlined { shape.strokeBorder(colors.outlineVariant, lineWidth: 1) } }
+        .contentShape(shape)
+        return Group {
+            if hasTrailing {
+                row.accessibilityElement(children: .contain)
+            } else {
+                Button(action: { if !disabled { onClick() } }) { row }.buttonStyle(.plain)
+            }
+        }
         .disabled(disabled)
         .opacity(disabled ? 0.38 : 1)
         .suiLayout(layout)

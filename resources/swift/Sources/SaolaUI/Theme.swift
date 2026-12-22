@@ -10,6 +10,18 @@ public struct SUIThemeContext: Sendable {
     public var press: SUIPressMode
     /// `neutral`: vai trung tính không ám màu seed (nền trắng/xám); Theme lồng không đặt thì kế thừa.
     public let surface: String
+    /// Dải màu 135° cho nút đặc (`""`: dùng màu primary); Theme lồng không đặt thì kế thừa.
+    public let gradient: String
+    /// Nền của nút đặc.
+    public func fill(_ colors: SUIColorScheme) -> AnyShapeStyle {
+        let parts = gradient.split(separator: ",").map { $0.split(separator: " ") }
+        let stops: [Gradient.Stop] = parts.enumerated().compactMap { i, p in
+            guard let hex = p.first, let c = SUIOklch.fromHex(String(hex)) else { return nil }
+            let at = p.count > 1 ? Double(p[1].dropLast()).map { $0 / 100 } : nil
+            return .init(color: SUIOklch.color(c.l, c.c, c.h), location: at ?? Double(i) / Double(max(parts.count - 1, 1)))
+        }
+        return stops.count < 2 ? AnyShapeStyle(colors.primary) : AnyShapeStyle(LinearGradient(stops: stops, startPoint: .topLeading, endPoint: .bottomTrailing))
+    }
     /// Seed của bảng màu (`nil` = bảng sinh sẵn); Theme lồng không đặt `seed` thì kế thừa.
     public let seed: String?
     /// Bảng màu của ba chế độ (light, dark, contrast), tính một lần khi tạo context.
@@ -24,7 +36,8 @@ public struct SUIThemeContext: Sendable {
         radiusScale: CGFloat = 1.0,
         motion: String = "normal",
         press: SUIPressMode = .fade,
-        surface: String = "tinted"
+        surface: String = "tinted",
+        gradient: String = ""
     ) {
         self.mode = mode
         self.density = density
@@ -35,6 +48,7 @@ public struct SUIThemeContext: Sendable {
         self.press = press
         self.seed = seed
         self.surface = surface
+        self.gradient = gradient
         // seed khác seed mặc định: bảng suy từ seed (cùng công thức với web); seed hỏng thì giữ bảng sinh sẵn
         var s = (light: SUIColorScheme.light, dark: SUIColorScheme.dark, contrast: SUIColorScheme.contrast)
         if let seed, seed.lowercased() != suiDefaultSeed,
@@ -110,6 +124,7 @@ public struct SUITheme<Content: View>: View {
     public let motion: String?
     public let press: SUIPressMode?
     public let surface: String?
+    public let gradient: String?
     private let content: () -> Content
 
     public init(
@@ -122,6 +137,7 @@ public struct SUITheme<Content: View>: View {
         motion: String? = nil,
         press: String? = nil,
         surface: String? = nil,
+        gradient: String? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.seed = seed
@@ -133,6 +149,7 @@ public struct SUITheme<Content: View>: View {
         self.motion = motion
         self.press = press.flatMap { SUIPressMode(rawValue: $0) }
         self.surface = surface
+        self.gradient = gradient
         self.content = content
     }
 
@@ -146,7 +163,8 @@ public struct SUITheme<Content: View>: View {
             radiusScale: radiusScale ?? parentTheme.radiusScale,
             motion: motion ?? parentTheme.motion,
             press: press ?? parentTheme.press,
-            surface: surface ?? parentTheme.surface
+            surface: surface ?? parentTheme.surface,
+            gradient: gradient ?? parentTheme.gradient
         )
     }
 

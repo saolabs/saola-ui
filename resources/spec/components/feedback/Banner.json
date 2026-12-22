@@ -23,9 +23,27 @@
         "error"
       ],
       "default": "info"
+    },
+    "compact": {
+      "type": "boolean",
+      "default": false,
+      "note": "một dòng nhỏ, không icon: nhắc việc ngay trên ô nhập"
+    },
+    "closable": {
+      "type": "boolean",
+      "default": false
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Đóng"
     }
   },
-  "events": {},
+  "events": {
+    "close": {
+      "payload": null,
+      "when": "bấm nút đóng (closable)"
+    }
+  },
   "slots": {
     "default": {
       "content": "block",

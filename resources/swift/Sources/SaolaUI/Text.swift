@@ -210,7 +210,7 @@ public struct SUIText<Content: View>: View {
 
 private struct SUITextHugKey: EnvironmentKey { static let defaultValue = false }
 
-extension EnvironmentValues {
+public extension EnvironmentValues {
     /// Chữ ôm nội dung thay vì giãn hết bề ngang (bong bóng tin nhắn: `width: fit-content` của web).
     var suiTextHug: Bool {
         get { self[SUITextHugKey.self] }

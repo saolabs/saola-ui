@@ -1,5 +1,8 @@
 package dev.saola.ui
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -93,6 +96,10 @@ fun SUIImage(
 
     var boxMod = modifier
         .suiComponentLayout(layout)
+    // cha có thể là Row/Column thường do compiler sinh (không đọc parent data của flex): cỡ cố định phải áp tại chỗ
+    (layout.width as? SUIDimension.Px)?.let { boxMod = boxMod.width(it.value.dp) }
+    (layout.height as? SUIDimension.Px)?.let { boxMod = boxMod.height(it.value.dp) }
+    boxMod = boxMod
         .clip(RoundedCornerShape(radius))
         .background(bg)
     if (ratio > 0.0) {

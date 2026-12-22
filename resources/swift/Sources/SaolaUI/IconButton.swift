@@ -48,7 +48,7 @@ public struct SUIIconButton: View {
             SUIIcon(name: icon, size: size == "sm" ? 18 : 24, color: "inherit")
                 .foregroundStyle(fg)
                 .frame(width: d, height: d)
-                .background(Circle().fill(bg))
+                .background(Circle().fill(variant == "filled" ? theme.fill(colors) : AnyShapeStyle(bg)))
                 .overlay {
                     if variant == "outlined" { Circle().strokeBorder(colors.outline, lineWidth: 1) }
                 }

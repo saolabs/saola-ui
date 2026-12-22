@@ -3,6 +3,9 @@
     title: string = '',
     message: string = '',
     tone: string = 'info',
+    compact: boolean = false,
+    closable: boolean = false,
+    closeLabel: string = 'Đóng',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -10,8 +13,8 @@
 )
 
 <template>
-    <div role="status" class="sui-banner sui-banner--{{ tone }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
-        <Icon :name="tone === 'success' ? 'check-circle' : (tone === 'warning' ? 'warning' : (tone === 'error' ? 'error' : 'info'))" :size="20" />
+    <div :role="tone === 'error' ? 'alert' : 'status'" class="sui-banner sui-banner--{{ tone }} {{ suiClass }}" @class({ 'sui-banner--compact': compact, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <Icon #if="!compact" :name="tone === 'success' ? 'check-circle' : (tone === 'warning' ? 'warning' : (tone === 'error' ? 'error' : 'info'))" :size="20" />
         <div class="sui-banner__body">
             @if(title)
                 <p class="sui-banner__title">{{ title }}</p>
@@ -21,5 +24,8 @@
             @endif
             @children
         </div>
+        @if(closable)
+            <button type="button" class="sui-banner__close" :aria-label="closeLabel" @click($view.emit('close'))><Icon name="close" :size="18" /></button>
+        @endif
     </div>
 </template>

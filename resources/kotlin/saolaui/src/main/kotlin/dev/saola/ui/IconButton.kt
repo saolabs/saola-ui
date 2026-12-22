@@ -57,6 +57,7 @@ fun SUIIconButton(
 ) {
     val colors = LocalSUITheme.current.colors
     val d = when (size) { "sm" -> 32.dp; "lg" -> 48.dp; else -> 40.dp }
+    val fill = if (variant == "filled") LocalSUITheme.current.fill else null
     val (bg, fg) = when (variant) {
         "filled" -> colors.primary to colors.onPrimary
         "tonal" -> colors.secondaryContainer to colors.onSecondaryContainer
@@ -69,7 +70,7 @@ fun SUIIconButton(
             .size(d)
             .alpha(if (disabled) 0.38f else 1f)
             .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(bg)
+            .then(if (fill != null) Modifier.background(fill) else Modifier.background(bg))
             .let { if (variant == "outlined") it.border(1.dp, colors.outline, androidx.compose.foundation.shape.CircleShape) else it }
             .clickable(enabled = !disabled, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },

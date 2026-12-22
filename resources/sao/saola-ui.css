@@ -193,7 +193,7 @@
 }
 
 .sui-btn--filled {
-  background-color: var(--sui-color-primary);
+  background: var(--sui-fill-primary, var(--sui-color-primary));
   color: var(--sui-color-on-primary);
 }
 
@@ -516,6 +516,8 @@
 .sui-shortcut--accent .sui-shortcut__tile { border-color: var(--sui-color-outline-variant); background-color: var(--sui-color-primary-container); color: var(--sui-color-primary); }
 .sui-shortcut--muted .sui-shortcut__tile { border-style: dashed; background-color: var(--sui-color-surface-container); }
 .sui-shortcut__label { font-size: var(--sui-type-label-medium-size); line-height: var(--sui-type-label-medium-line); }
+.sui-shortcut--plain .sui-shortcut__tile { height: 28px; border: 0; background: none; color: var(--sui-color-on-surface-variant); }
+.sui-shortcut--plain:hover .sui-shortcut__tile { background: none; color: var(--sui-color-on-surface); }
 
 /* NavRail */
 .sui-nav-rail {
@@ -838,6 +840,16 @@
 
 .sui-chip:disabled { opacity: 0.38; cursor: default; }
 
+.sui-chip--closable { gap: 0; padding: 0; max-width: 100%; cursor: default; }
+
+.sui-chip__body, .sui-chip__close { display: inline-flex; align-items: center; gap: 8px; height: 100%; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+.sui-chip__body { min-width: 0; padding: 0 4px 0 12px; }
+
+.sui-chip__label { overflow: hidden; text-overflow: ellipsis; }
+
+.sui-chip__close { padding: 0 8px; }
+
 /* Fab */
 .sui-fab { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 56px; height: 56px; border: 0; border-radius: 16px; background-color: var(--sui-color-primary-container); color: var(--sui-color-on-primary-container); font-family: var(--sui-font-sans); font-size: 16px; font-weight: 500; box-shadow: 0 3px 8px rgb(0 0 0 / 0.18); cursor: pointer; }
 
@@ -888,6 +900,9 @@
 .sui-field__error { font-size: 12px; line-height: 16px; }
 
 .sui-field--disabled { opacity: 0.38; }
+
+/* cao dần theo nội dung như SwiftUI/Compose; trình duyệt chưa hỗ trợ giữ `rows` */
+textarea.sui-field__input { field-sizing: content; max-height: 40vh; }
 
 /* Slider */
 .sui-slider { width: 100%; height: 20px; margin: 14px 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
@@ -1001,11 +1016,12 @@
 @keyframes sui-toast-life { from { opacity: 1; } to { opacity: 1; } }
 
 /* Menu */
-.sui-menu { position: relative; display: inline-flex; }
+.sui-menu { position: relative; display: inline-flex; min-width: 0; }
 
 .sui-menu__trigger { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: var(--sui-color-on-surface-variant); cursor: pointer; }
 
-.sui-menu__trigger--text { width: auto; height: auto; padding: 4px 6px; border-radius: 6px; color: var(--sui-color-on-surface-variant); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 600; }
+.sui-menu__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sui-menu__trigger--text { min-width: 0; max-width: 100%; width: auto; height: auto; padding: 4px 6px; border-radius: 6px; color: var(--sui-color-on-surface-variant); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 600; }
 .sui-menu__trigger--text:hover { color: var(--sui-color-on-surface); }
 
 .sui-menu__scrim { position: fixed; inset: 0; z-index: 999; }
@@ -1094,6 +1110,10 @@ a.sui-menu__item { text-decoration: none; }
 .sui-banner--warning { background-color: var(--sui-color-warning-container); color: var(--sui-color-on-warning-container); }
 
 .sui-banner--error { background-color: var(--sui-color-error-container); color: var(--sui-color-on-error-container); }
+
+.sui-banner--compact { align-items: center; gap: 4px; padding: 4px 4px 4px 12px; font-size: 13px; line-height: 18px; }
+
+.sui-banner__close { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 
 /* Stat */
 .sui-stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px; border: 1px solid var(--sui-color-outline-variant); border-radius: var(--sui-radius-md, 12px); box-sizing: border-box; font-family: var(--sui-font-sans); color: var(--sui-color-on-surface); }

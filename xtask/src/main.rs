@@ -105,7 +105,7 @@ const COLOR_ROLES: &[(&str, [Cell; 3])] = &[
     ("onErrorContainer", [Tone(E, 10.0), Tone(E, 90.0), Hex("#ffffff")]),
     ("success", [Tone(Su, 38.0), Tone(Su, 80.0), Tone(Su, 20.0)]),
     ("onSuccess", [Tone(Su, 100.0), Tone(Su, 20.0), Hex("#ffffff")]),
-    ("successContainer", [Tone(Su, 90.0), Tone(Su, 30.0), Tone(Su, 30.0)]),
+    ("successContainer", [Hex("#d4eedd"), Tone(Su, 30.0), Tone(Su, 30.0)]),
     ("onSuccessContainer", [Tone(Su, 10.0), Tone(Su, 90.0), Hex("#ffffff")]),
     ("warning", [Tone(W, 38.0), Tone(W, 80.0), Tone(W, 20.0)]),
     ("onWarning", [Tone(W, 100.0), Tone(W, 20.0), Hex("#ffffff")]),
@@ -230,20 +230,27 @@ fn seed_scheme_css(m: usize, indent: &str) -> String {
     out
 }
 
-/// Độ sáng của vai trung tính (bảng N/NV) ở chế độ `m`: `<Theme surface="neutral">` vẽ chúng không sắc độ (trắng/xám),
-/// màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
-fn neutral_role(cell: Cell) -> Option<f64> {
+/// Vai trung tính (bảng N/NV) ở chế độ `m` → `(l, chroma, hue)`: `<Theme surface="neutral">` vẽ chúng trắng/xám
+/// ánh xanh (slate) cố định, không theo seed; màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
+fn neutral_role(cell: Cell) -> Option<(f64, f64, f64)> {
     match cell {
-        Tone(N | Nv, _) => seed_role(cell).map(|s| s.l),
+        Tone(N | Nv, _) => seed_role(cell).map(|s| (s.l, slate_chroma(s.l), SLATE_HUE)),
         _ => None,
     }
+}
+
+const SLATE_HUE: f64 = 255.0;
+
+/// Độ đậm của bảng slate theo độ sáng: trắng và đen tuyền không màu, giữa thang rõ nhất.
+fn slate_chroma(l: f64) -> f64 {
+    if l >= 0.99 { 0.0 } else if l > 0.9 { 0.006 } else if l > 0.7 { 0.015 } else if l > 0.3 { 0.035 } else { 0.028 }
 }
 
 fn neutral_scheme_css(m: usize, indent: &str) -> String {
     let mut out = String::new();
     for (name, cells) in COLOR_ROLES {
-        if let Some(l) = neutral_role(cells[m]) {
-            out.push_str(&format!("{indent}--sui-color-{}: oklch({l} 0 0);\n", kebab(name)));
+        if let Some((l, c, h)) = neutral_role(cells[m]) {
+            out.push_str(&format!("{indent}--sui-color-{}: oklch({l} {c} {h});\n", kebab(name)));
         }
     }
     out
@@ -257,7 +264,7 @@ fn neutral_scheme_native(kotlin: bool) -> String {
         for (i, (name, cells)) in COLOR_ROLES.iter().enumerate() {
             let comma = if i + 1 < COLOR_ROLES.len() { "," } else { "" };
             let v = match neutral_role(cells[m]) {
-                Some(l) => format!("SUIOklch.color({l:?}, 0.0, 0.0)"),
+                Some((l, c, h)) => format!("SUIOklch.color({l:?}, {c:?}, {h:?})"),
                 None => if kotlin { name.to_string() } else { format!("self.{name}") },
             };
             out.push_str(&format!("            {name}{}{v}{comma}\n", if kotlin { " = " } else { ": " }));
@@ -766,15 +773,23 @@ fn gen_icons_kotlin(icons: &[IconDef]) -> String {
     out
 }
 
-fn oklch_neutral_hex(l: f64) -> String {
-    let lin = (l * l * l).clamp(0.0, 1.0);
-    let enc = if lin <= 0.0031308 {
-        12.92 * lin
-    } else {
-        1.055 * lin.powf(1.0 / 2.4) - 0.055
+/// OKLCH → sRGB `#rrggbb`, cùng phép đổi với `SUIOklch.color` bản native.
+fn oklch_hex((l, c, h): (f64, f64, f64)) -> String {
+    let (a, b) = (c * h.to_radians().cos(), c * h.to_radians().sin());
+    let l1 = (l + 0.3963377774 * a + 0.2158037573 * b).powi(3);
+    let m1 = (l - 0.1055613458 * a - 0.0638541728 * b).powi(3);
+    let s1 = (l - 0.0894841775 * a - 1.2914855480 * b).powi(3);
+    let enc = |x: f64| {
+        let x = x.clamp(0.0, 1.0);
+        let v = if x <= 0.0031308 { 12.92 * x } else { 1.055 * x.powf(1.0 / 2.4) - 0.055 };
+        (v * 255.0).round() as u8
     };
-    let c = (enc * 255.0).round().clamp(0.0, 255.0) as u8;
-    format!("#{c:02x}{c:02x}{c:02x}")
+    format!(
+        "#{:02x}{:02x}{:02x}",
+        enc(4.0767416621 * l1 - 3.3077115913 * m1 + 0.2309699292 * s1),
+        enc(-1.2684380046 * l1 + 2.6097574011 * m1 - 0.3413193965 * s1),
+        enc(-0.0041960863 * l1 - 0.7034186147 * m1 + 1.7076147010 * s1)
+    )
 }
 
 fn gen_tokens_rust(tokens: &BTreeMap<String, Value>) -> String {
@@ -812,8 +827,8 @@ fn gen_tokens_rust(tokens: &BTreeMap<String, Value>) -> String {
     out.push_str("pub fn neutral_color(mode: &str, role: &str) -> Option<&'static str> {\n    match (mode, role) {\n");
     for (m, scheme) in MODES.iter().enumerate() {
         for (name, cells) in COLOR_ROLES {
-            if let Some(l) = neutral_role(cells[m]) {
-                out.push_str(&format!("        ({scheme:?}, {name:?}) => Some({:?}),\n", oklch_neutral_hex(l)));
+            if let Some(lch) = neutral_role(cells[m]) {
+                out.push_str(&format!("        ({scheme:?}, {name:?}) => Some({:?}),\n", oklch_hex(lch)));
             }
         }
     }

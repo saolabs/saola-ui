@@ -5,7 +5,8 @@
     style: string = 'saola',
     surface: string = 'tinted',
     fontScale: number = 1,
-    press: string = 'ripple'
+    press: string = 'ripple',
+    gradient: string = ''
 )
 
 <template>
@@ -17,7 +18,7 @@
         :data-press="press"
         :data-surface="surface == 'neutral' ? 'neutral' : null"
         :data-seed="seed && seed != '#1f6feb' ? 'true' : null"
-        :style="'--sui-font-scale: ' + fontScale + (seed && seed != '#1f6feb' ? '; --sui-seed: ' + seed : '')"
+        :style="'--sui-font-scale: ' + fontScale + (seed && seed != '#1f6feb' ? '; --sui-seed: ' + seed : '') + (gradient ? '; --sui-fill-primary: linear-gradient(135deg, ' + gradient + ')' : '')"
     >
         @children
     </div>

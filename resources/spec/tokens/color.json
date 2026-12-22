@@ -30,7 +30,7 @@
       "onErrorContainer": "#420008",
       "success": "#00673a",
       "onSuccess": "#ffffff",
-      "successContainer": "#92f7b8",
+      "successContainer": "#d4eedd",
       "onSuccessContainer": "#00210d",
       "warning": "#755400",
       "onWarning": "#ffffff",

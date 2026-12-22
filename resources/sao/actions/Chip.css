@@ -5,3 +5,13 @@
 .sui-chip--selected { border-color: transparent; background-color: var(--sui-color-secondary-container); color: var(--sui-color-on-secondary-container); }
 
 .sui-chip:disabled { opacity: 0.38; cursor: default; }
+
+.sui-chip--closable { gap: 0; padding: 0; max-width: 100%; cursor: default; }
+
+.sui-chip__body, .sui-chip__close { display: inline-flex; align-items: center; gap: 8px; height: 100%; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+.sui-chip__body { min-width: 0; padding: 0 4px 0 12px; }
+
+.sui-chip__label { overflow: hidden; text-overflow: ellipsis; }
+
+.sui-chip__close { padding: 0 8px; }

@@ -4,3 +4,5 @@
 .sui-shortcut--accent .sui-shortcut__tile { border-color: var(--sui-color-outline-variant); background-color: var(--sui-color-primary-container); color: var(--sui-color-primary); }
 .sui-shortcut--muted .sui-shortcut__tile { border-style: dashed; background-color: var(--sui-color-surface-container); }
 .sui-shortcut__label { font-size: var(--sui-type-label-medium-size); line-height: var(--sui-type-label-medium-line); }
+.sui-shortcut--plain .sui-shortcut__tile { height: 28px; border: 0; background: none; color: var(--sui-color-on-surface-variant); }
+.sui-shortcut--plain:hover .sui-shortcut__tile { background: none; color: var(--sui-color-on-surface); }

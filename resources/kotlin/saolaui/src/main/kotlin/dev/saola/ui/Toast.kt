@@ -54,7 +54,8 @@ fun SUIToast(
     if (!open) return
     val colors = LocalSUITheme.current.colors
     if (duration > 0) LaunchedEffect(Unit) { kotlinx.coroutines.delay(duration.toLong()); onClose() }
-    val lift = with(LocalDensity.current) { 24.dp.roundToPx() }
+    // ở đầu màn, dưới thanh trạng thái
+    val lift = with(LocalDensity.current) { 56.dp.roundToPx() }
     // Popup chỉ chiếm chỗ của thanh báo: phía sau vẫn chạm được
     // ô neo 0×0 không chiếm gap của Stack cha (như web: lớp phủ không nằm trong luồng)
     Box(Modifier.suiComponentLayout(SUILayoutProps(hidden = true))) {
@@ -62,7 +63,7 @@ fun SUIToast(
     val bottom = remember(lift) {
         object : androidx.compose.ui.window.PopupPositionProvider {
             override fun calculatePosition(anchorBounds: androidx.compose.ui.unit.IntRect, windowSize: androidx.compose.ui.unit.IntSize, layoutDirection: androidx.compose.ui.unit.LayoutDirection, popupContentSize: androidx.compose.ui.unit.IntSize) =
-                IntOffset((windowSize.width - popupContentSize.width) / 2, windowSize.height - popupContentSize.height - lift)
+                IntOffset((windowSize.width - popupContentSize.width) / 2, lift)
         }
     }
     Popup(popupPositionProvider = bottom) {

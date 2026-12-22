@@ -1,0 +1,12 @@
+@props(
+    url: string = '',
+    title: string = '',
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <iframe class="sui-webview {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :src="url" :title="title" :style="suiLayoutStyle + suiStyle" @load($view.emit('load')) @error($view.emit('error'))></iframe>
+</template>

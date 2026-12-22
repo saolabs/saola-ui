@@ -21,14 +21,15 @@ public struct SUIShortcut: View {
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        let fill = tone == "accent" ? colors.primaryContainer : (tone == "muted" ? colors.surfaceContainer : colors.surfaceContainerLowest)
+        let plain = tone == "plain"
+        let fill = plain ? Color.clear : tone == "accent" ? colors.primaryContainer : (tone == "muted" ? colors.surfaceContainer : colors.surfaceContainerLowest)
         Button(action: onClick) {
             VStack(spacing: 8) {
                 SUIIcon(name: icon, size: 20, color: "inherit")
-                    .foregroundStyle(tone == "accent" ? colors.primary : colors.onSurface)
-                    .frame(width: 44, height: 44)
+                    .foregroundStyle(tone == "accent" ? colors.primary : plain ? colors.onSurfaceVariant : colors.onSurface)
+                    .frame(width: 44, height: plain ? 28 : 44)
                     .background(Circle().fill(fill))
-                    .overlay { Circle().strokeBorder(colors.outlineVariant, style: StrokeStyle(lineWidth: 1, dash: tone == "muted" ? [3, 3] : [])) }
+                    .overlay { Circle().strokeBorder(plain ? Color.clear : colors.outlineVariant, style: StrokeStyle(lineWidth: 1, dash: tone == "muted" ? [3, 3] : [])) }
                 Text(label)
                     .font(SUIFont.font(size: 12, weight: 500, scale: theme.fontScale))
                     .foregroundStyle(colors.onSurfaceVariant)

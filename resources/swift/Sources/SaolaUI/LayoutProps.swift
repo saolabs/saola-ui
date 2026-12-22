@@ -187,10 +187,16 @@ private struct SUILayoutViewModifier: ViewModifier {
             content.frame(width: 0, height: 0).hidden().accessibilityHidden(true)
         } else if inFlex {
             // Inside SUIFlexLayout, the layout container already solves margin/dimensions/order.
+            // The mark reaches through plain SwiftUI stacks too (a component inside a plain `<a>`), where nothing
+            // solves it: cap explicit pixel sizes so they still hold.
+            let capped = content.frame(
+                maxWidth: { if case .px(let v) = props.width { return v }; return nil }(),
+                maxHeight: { if case .px(let v) = props.height { return v }; return nil }()
+            )
             if let off = props.offset {
-                content.offset(x: off.x, y: off.y)
+                capped.offset(x: off.x, y: off.y)
             } else {
-                content
+                capped
             }
         } else {
             let m = props.resolvedMargins
@@ -592,16 +598,35 @@ public struct SUIFlexLayout: Layout {
         }
         let availMain = axis == .horizontal ? proposal.width : proposal.height
         let availCross = axis == .horizontal ? proposal.height : proposal.width
-        return SUILayoutSolver.solve(
-            axis: axis,
-            availableMain: availMain,
-            availableCross: availCross,
-            padding: padding,
-            gap: gap,
-            align: align,
-            justify: justify,
-            children: inputs
-        ).totalSize
+        func size(_ main: CGFloat?) -> CGSize {
+            SUILayoutSolver.solve(
+                axis: axis,
+                availableMain: main,
+                availableCross: availCross,
+                padding: padding,
+                gap: gap,
+                align: align,
+                justify: justify,
+                children: inputs
+            ).totalSize
+        }
+        // Cột của web cao bằng nội dung (`height: auto`): chỉ nhận trọn chiều cao được đề xuất khi có mục giãn hoặc
+        // cần chỗ trống để căn; không thì khung cha (`min-height` + `justify-content: center`) không căn được.
+        if SUIFlexLayout.hugsContent(axis: axis, justify: justify, children: inputs.map(\.props)) {
+            let natural = size(nil)
+            if natural.height <= (availMain ?? .infinity) { return natural }
+        }
+        return size(availMain)
+    }
+
+    static func hugsContent(axis: Axis, justify: SUIJustify, children: [SUILayoutProps]) -> Bool {
+        axis == .vertical && justify == .start && !children.contains { p in
+            if p.grow > 0 { return true }
+            switch p.effectiveHeightSpec() {
+            case .percent, .fill: return true
+            default: return false
+            }
+        }
     }
 
     public func placeSubviews(

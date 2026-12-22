@@ -30,8 +30,12 @@ fun SUIBanner(
     title: String = "",
     message: String = "",
     tone: String = "info",
+    compact: Boolean = false,
+    closable: Boolean = false,
+    closeLabel: String = "Đóng",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
+    onClose: () -> Unit = {},
     content: @Composable () -> Unit = {},
 ) {
     val colors = LocalSUITheme.current.colors
@@ -42,16 +46,18 @@ fun SUIBanner(
         else -> Triple(colors.infoContainer, colors.onInfoContainer, "info")
     }
     Row(
-        modifier.suiComponentLayout(layout).fillMaxWidth().background(back, RoundedCornerShape(12.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier.suiComponentLayout(layout).fillMaxWidth().background(back, RoundedCornerShape(12.dp)).padding(start = if (compact) 12.dp else 16.dp, end = if (compact) 4.dp else 16.dp, top = if (compact) 4.dp else 12.dp, bottom = if (compact) 4.dp else 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 12.dp),
+        verticalAlignment = if (compact) Alignment.CenterVertically else Alignment.Top,
     ) {
         CompositionLocalProvider(LocalContentColor provides ink) {
-            SUIIcon(name = icon, size = 20.0, color = "inherit")
+            if (!compact) SUIIcon(name = icon, size = 20.0, color = "inherit")
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (title.isNotEmpty()) Text(title, style = suiTextStyle(14f, 20f, 600, ink))
                 if (message.isNotEmpty()) Text(message, style = suiTextStyle(14f, 20f, 400, ink))
                 content()
             }
+            if (closable) SUIIconButton(icon = "close", label = closeLabel, onClick = onClose)
         }
     }
 }
