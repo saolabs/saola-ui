@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.0 - 2026-12-24
 
 - **Đổi cấu trúc:** bỏ `resources/`. Font và icon ở `assets/`; `spec/`, `sao/`, `swift/`, `kotlin/`, `saola-ui.json`, `COMPONENTS.md` ở gốc crate (`[package.metadata.saola] resources = "."`). Script tự ghép `<crate>/resources` phải đọc khoá `resources` trong metadata. `@import '@saolaui/saola-ui.css'` không đổi.
 - `saola_ui::resources_dir()` đổi thành `library_dir()`.
