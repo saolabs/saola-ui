@@ -10,10 +10,18 @@ jobs:
     # Linux phân biệt hoa/thường: bắt được tên tệp lệch mà máy macOS/Windows để lọt
     runs-on: ubuntu-latest
     steps:
+      # xtask đọc `cargo metadata`, mà Cargo.toml trỏ `../saola-native`: đặt hai repo cạnh nhau
       - uses: actions/checkout@v5
+        with:
+          path: saola-ui
+      - uses: actions/checkout@v5
+        with:
+          repository: saolabs/saola-native
+          path: saola-native
       - uses: dtolnay/rust-toolchain@stable
       # tệp sinh ra (CSS, token, icon, manifest) khớp nguồn; mỗi spec đủ bốn bản cài đặt; không trùng hoa/thường trong git
       - run: cargo xtask check
+        working-directory: saola-ui
 
   test:
     runs-on: ubuntu-latest

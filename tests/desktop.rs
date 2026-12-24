@@ -53,8 +53,8 @@ fn desktop_builders_render_all_14_components() {
 #[test]
 fn desktop_sync_props_neutral_scaffold_and_menus() {
     use saola_ui::desktop::*;
-    assert_eq!(saola_ui::tokens::color_with_surface("light", "neutral", "surface"), "#f9f9f9");
-    assert_ne!(saola_ui::tokens::color("light", "surface"), "#f9f9f9");
+    assert_eq!(saola_ui::tokens::color_with_surface("light", "neutral", "surface"), "#f7fafd");
+    assert_ne!(saola_ui::tokens::color("light", "surface"), "#f7fafd");
     let tree = theme::render(
         &theme::Props { mode: "light".into(), surface: "neutral".into(), ..Default::default() },
         "root",
