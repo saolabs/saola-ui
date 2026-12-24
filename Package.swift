@@ -19,12 +19,12 @@ let package = Package(
             dependencies: [
                 .product(name: "SaolaNative", package: "swift"),
             ],
-            path: "resources/swift/Sources/SaolaUI"
+            path: "swift/Sources/SaolaUI"
         ),
         .testTarget(
             name: "SaolaUITests",
             dependencies: ["SaolaUI"],
-            path: "resources/swift/Tests/SaolaUITests"
+            path: "swift/Tests/SaolaUITests"
         ),
     ]
 )

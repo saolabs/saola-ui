@@ -1,5 +1,15 @@
 # Changelog
 
+## Chưa phát hành
+
+- **Đổi cấu trúc:** bỏ `resources/`. Font và icon ở `assets/`; `spec/`, `sao/`, `swift/`, `kotlin/`, `saola-ui.json`, `COMPONENTS.md` ở gốc crate (`[package.metadata.saola] resources = "."`). Script tự ghép `<crate>/resources` phải đọc khoá `resources` trong metadata. `@import '@saolaui/saola-ui.css'` không đổi.
+- `saola_ui::resources_dir()` đổi thành `library_dir()`.
+- Chuẩn thư viện UI cho bên thứ ba: `docs/UI_LIBRARY_STANDARD.md`; `cargo xtask gen|check [thư mục]` chạy được cho thư viện khác, tên module/package/tiền tố và thứ tự CSS khai trong `Cargo.toml`.
+- `cargo xtask check` so `@props` với spec (tên, thứ tự, mặc định) và bắt khai báo nằm trong `<script>`; chín component đã chuyển khai báo lên đầu file.
+- Android: `Theme` đưa font của thư viện và `fontScale` vào bảng chữ Material3, nên chữ trong `Button`, hộp chọn ngày/giờ và chữ trần trong view dùng Be Vietnam Pro thay vì font hệ thống.
+- Android: `Composer` không còn bị vùng cuộn phía trên ép thấp lại, làm cắt chữ gợi ý và méo nút gửi.
+- Manifest ghi đúng phiên bản của crate (trước đây luôn là 0.1.0).
+
 ## 0.2.2 - 2026-12-22
 
 - `WebView` (`url`, `title`; sự kiện `load`, `error`): hiện một trang web trong màn (WKWebView / Android WebView / iframe; desktop chưa có). Dùng cho trang của chính site (đăng nhập đã chuyển sang vé một lần), không dùng cho đăng nhập Google vì Google chặn WebView nhúng.

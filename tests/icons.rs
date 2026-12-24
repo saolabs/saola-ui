@@ -1,4 +1,4 @@
-use saola_ui::{manifest_path, resources_dir};
+use saola_ui::{library_dir, manifest_path};
 use serde_json::Value;
 use std::fs;
 
@@ -11,7 +11,7 @@ fn all_bundled_icons_and_fonts_exist() {
     for icon in icons {
         let name = icon.as_str().unwrap();
         assert!(
-            resources_dir().join(format!("icons/svg/{name}.svg")).exists(),
+            library_dir().join(format!("assets/icons/svg/{name}.svg")).exists(),
             "missing svg for {name}"
         );
         assert!(
@@ -22,6 +22,6 @@ fn all_bundled_icons_and_fonts_exist() {
     let fonts = manifest["fonts"].as_array().unwrap();
     assert_eq!(fonts.len(), 8);
     for font in fonts {
-        assert!(resources_dir().join(font.as_str().unwrap()).exists());
+        assert!(library_dir().join(font.as_str().unwrap()).exists());
     }
 }

@@ -1,12 +1,7 @@
-use saola_ui::{SPEC_VERSION, manifest_path, resources_dir};
+use saola_ui::{SPEC_VERSION, library_dir, manifest_path};
 use serde_json::Value;
 use std::collections::BTreeSet;
 use std::fs;
-use std::path::PathBuf;
-
-fn root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-}
 
 #[test]
 fn manifest_and_four_targets_stay_in_sync() {
@@ -16,9 +11,10 @@ fn manifest_and_four_targets_stay_in_sync() {
     let manifest: Value = serde_json::from_str(&fs::read_to_string(&mpath).unwrap()).unwrap();
     assert_eq!(manifest["specVersion"], 1);
     assert_eq!(manifest["library"], "saolaui");
+    assert_eq!(manifest["version"], env!("CARGO_PKG_VERSION"), "chạy `cargo xtask gen` sau khi đổi phiên bản");
 
     let components = manifest["components"].as_object().unwrap();
-    let spec_dir = resources_dir().join("spec/components");
+    let spec_dir = library_dir().join("spec/components");
     let mut spec_names = BTreeSet::new();
     for group_entry in fs::read_dir(&spec_dir).unwrap() {
         let group = group_entry.unwrap().path();
@@ -37,12 +33,12 @@ fn manifest_and_four_targets_stay_in_sync() {
             let entry = &components[&qual];
             assert!(
                 entry.is_object(),
-                "component `{qual}` missing from resources/saola-ui.json"
+                "component `{qual}` missing from saola-ui.json"
             );
-            let web_sao = resources_dir().join(entry["targets"]["web"]["sao"].as_str().unwrap());
-            let swift_file = resources_dir().join(entry["targets"]["swift"]["file"].as_str().unwrap());
-            let kotlin_file = resources_dir().join(entry["targets"]["kotlin"]["file"].as_str().unwrap());
-            let rust_file = root().join(entry["targets"]["rust"]["file"].as_str().unwrap());
+            let web_sao = library_dir().join(entry["targets"]["web"]["sao"].as_str().unwrap());
+            let swift_file = library_dir().join(entry["targets"]["swift"]["file"].as_str().unwrap());
+            let kotlin_file = library_dir().join(entry["targets"]["kotlin"]["file"].as_str().unwrap());
+            let rust_file = library_dir().join(entry["targets"]["rust"]["file"].as_str().unwrap());
             assert!(web_sao.exists(), "missing web impl {}", web_sao.display());
             assert!(swift_file.exists(), "missing swift impl {}", swift_file.display());
             assert!(kotlin_file.exists(), "missing kotlin impl {}", kotlin_file.display());
@@ -58,9 +54,9 @@ fn swift_init_order_follows_spec_prop_order() {
     let manifest: Value = serde_json::from_str(&fs::read_to_string(manifest_path()).unwrap()).unwrap();
     for (name, entry) in manifest["components"].as_object().unwrap() {
         let (group, component) = name.split_once("::").unwrap();
-        let spec = resources_dir().join(format!("spec/components/{group}/{component}.json"));
+        let spec = library_dir().join(format!("spec/components/{group}/{component}.json"));
         let spec: Value = serde_json::from_str(&fs::read_to_string(spec).unwrap()).unwrap();
-        let swift = fs::read_to_string(resources_dir().join(entry["targets"]["swift"]["file"].as_str().unwrap())).unwrap();
+        let swift = fs::read_to_string(library_dir().join(entry["targets"]["swift"]["file"].as_str().unwrap())).unwrap();
         let symbol = entry["targets"]["swift"]["symbol"].as_str().unwrap();
         let Some(start) = swift.find(&format!("struct {symbol}")) else { continue };
         let Some(init) = swift[start..].find("public init(") else { continue };

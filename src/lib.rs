@@ -9,16 +9,13 @@ pub mod tokens;
 #[cfg(feature = "desktop")]
 pub mod desktop;
 
-/// Returns the `resources/` directory shipped with this crate (both in workspace and from `.crate` cache).
-pub fn resources_dir() -> PathBuf {
-    let compiled = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources");
-    if compiled.exists() {
-        return compiled;
-    }
-    PathBuf::from("resources")
+/// The library directory: holds `saola-ui.json`, `spec/`, `sao/`, `swift/`, `kotlin/` and `assets/` (workspace and `.crate` cache alike).
+pub fn library_dir() -> PathBuf {
+    let compiled = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    if compiled.exists() { compiled } else { PathBuf::from(".") }
 }
 
-/// Returns the path to `resources/saola-ui.json`.
+/// Path to the generated manifest `saola-ui.json`.
 pub fn manifest_path() -> PathBuf {
-    resources_dir().join("saola-ui.json")
+    library_dir().join("saola-ui.json")
 }

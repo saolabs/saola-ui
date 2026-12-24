@@ -11,7 +11,13 @@ keywords = ["saola", "ui", "components", "design-system", "cross-platform"]
 categories = ["gui", "web-programming"]
 include = [
     "src/**",
-    "resources/**",
+    "assets/**",
+    "kotlin/**",
+    "sao/**",
+    "spec/**",
+    "swift/**",
+    "saola-ui.json",
+    "COMPONENTS.md",
     "Cargo.toml",
     "Package.swift",
     "README.md",
@@ -22,7 +28,7 @@ include = [
     "!**/.gradle/**",
     "!**/.swiftpm/**",
     "!**/.kotlin/**",
-    "!resources/kotlin/**/build/**",
+    "!kotlin/**/build/**",
 ]
 
 [workspace]
@@ -31,8 +37,25 @@ exclude = ["xtask", "gallery"]
 
 [package.metadata.saola]
 ui = "saolaui"
-resources = "resources"
-manifest = "resources/saola-ui.json"
+resources = "."
+manifest = "saola-ui.json"
+
+# Danh tính cho `cargo xtask gen`; chuẩn: docs/UI_LIBRARY_STANDARD.md
+[package.metadata.saola.library]
+symbol-prefix = "SUI"
+swift-module = "SaolaUI"
+kotlin-package = "dev.saola.ui"
+# Thứ tự ghép CSS = thứ tự cascade: rule cùng độ ưu tiên ở component sau thắng (`.sui-select` sau `.sui-field` của TextField).
+css-order = [
+    "Theme", "Text", "Strong", "Em", "Icon", "Image", "Surface", "Box", "Stack", "Row", "Divider", "Spacer",
+    "Button", "Link", "IconButton", "Avatar", "ListItem", "ScrollView", "Scaffold", "NavItem", "Shortcut",
+    "NavRail", "NavBar", "TopAppBar", "Message", "Composer", "Carousel", "Grid", "SectionHeader", "Cover",
+    "Rating", "Badge", "SearchField", "Card", "Accordion", "Chip", "Fab", "Checkbox", "Switch", "Radio",
+    "TextField", "Slider", "Segment", "ProgressBar", "Spinner", "Skeleton", "Breadcrumbs", "Breadcrumb",
+    "Modal", "Alert", "Loading", "Toast", "Menu", "Select", "SwipeItem", "ReorderList", "Tabs", "EmptyState",
+    "Banner", "Stat", "Pagination", "MediaCard", "MiniPlayer", "Hero", "Footer", "Table", "TableRow",
+    "TableCell", "CodeBlock", "TypingIndicator",
+]
 
 [features]
 default = []

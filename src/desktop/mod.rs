@@ -345,7 +345,7 @@ pub fn set_role_color(style: &mut Style, theme: &ThemeState, prop: &'static str,
 }
 
 pub fn font_dir_css() -> &'static str {
-    intern(crate::resources_dir().join("fonts").to_string_lossy().to_string())
+    intern(crate::library_dir().join("assets/fonts").to_string_lossy().to_string())
 }
 
 pub fn elevation_shadow_css(level: u8) -> &'static str {
