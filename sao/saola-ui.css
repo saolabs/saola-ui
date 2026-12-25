@@ -340,7 +340,7 @@
   min-height: 48px;
   padding: 8px 16px;
   border: 0;
-  border-radius: var(--sui-radius-full);
+  border-radius: var(--sui-radius-md);
   background: transparent;
   color: var(--sui-color-on-surface);
   font-family: var(--sui-font-sans);
