@@ -11,6 +11,9 @@
 
 .sui-nav-bar > * { flex: 1; }
 
+/* nhãn một dòng (như iOS/Android): ô chia đều đã có khe, bỏ lề để đủ chỗ ở máy hẹp 320px */
+.sui-nav-bar .sui-nav-item { padding-inline: 0; }
+
 /* trong thanh viên thuốc, ô active cũng là viên thuốc cho đồng tâm */
 .sui-nav-bar--floating .sui-nav-item { border-radius: var(--sui-radius-full); }
 

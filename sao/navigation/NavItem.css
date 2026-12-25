@@ -28,7 +28,7 @@
 
 .sui-nav-item--active { background-color: var(--sui-color-secondary-container); color: var(--sui-color-on-secondary-container); }
 
-.sui-nav-item__label { font-size: var(--sui-type-label-medium-size); line-height: var(--sui-type-label-medium-line); font-weight: var(--sui-type-label-medium-weight); }
+.sui-nav-item__label { font-size: var(--sui-type-label-medium-size); line-height: var(--sui-type-label-medium-line); font-weight: var(--sui-type-label-medium-weight); max-width: 100%; white-space: nowrap; overflow-x: clip; text-overflow: ellipsis; }
 
 .sui-nav-item--active .sui-nav-item__label { font-weight: 700; }
 

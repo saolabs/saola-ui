@@ -2,7 +2,7 @@
   "specVersion": 1,
   "library": "saolaui",
   "crate": "saola-ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "swiftModule": "SaolaUI",
   "swiftSources": "swift/Sources/SaolaUI",
   "kotlinPackage": "dev.saola.ui",

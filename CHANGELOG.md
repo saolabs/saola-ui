@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-12-26
+
+- Web: nhãn `NavItem` giữ một dòng (quá dài thì «…») như iOS/Android; trong `NavBar` ô bỏ lề ngang để nhãn vừa màn 320px.
+- Web: `ListItem` bo góc cỡ `md` thay vì tròn hẳn, để nền khi rê chuột khớp với khung.
+
 ## 0.3.0 - 2026-12-24
 
 - **Đổi cấu trúc:** bỏ `resources/`. Font và icon ở `assets/`; `spec/`, `sao/`, `swift/`, `kotlin/`, `saola-ui.json`, `COMPONENTS.md` ở gốc crate (`[package.metadata.saola] resources = "."`). Script tự ghép `<crate>/resources` phải đọc khoá `resources` trong metadata. `@import '@saolaui/saola-ui.css'` không đổi.
