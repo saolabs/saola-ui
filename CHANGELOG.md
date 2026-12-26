@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.2 - 2026-12-26
 
 - iOS/macOS: `TextField`, `SearchField`, `Composer` không còn mất ký tự cuối khi gõ nhanh. SwiftUI bỏ sót phím tới giữa lúc đang vẽ: `onInput` nay gọi ngay lúc gõ thay vì qua `onChange` (và không gọi khi `value` được đặt từ ngoài); trên iOS ô còn đối chiếu với chữ thật trong ô.
 
