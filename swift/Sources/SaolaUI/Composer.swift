@@ -50,6 +50,7 @@ public struct SUIComposer<Leading: View, Trailing: View>: View {
             TextField(placeholder, text: $text, axis: .vertical)
                 .textFieldStyle(.plain)
                 .focused($focused)
+                .catchesMissedKeys($text, focused: focused)
                 .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
                 .foregroundStyle(colors.onSurface)
                 .lineLimit(1...maxRows)
