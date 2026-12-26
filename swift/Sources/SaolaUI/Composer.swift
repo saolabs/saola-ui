@@ -1,4 +1,5 @@
 import SwiftUI
+import SaolaNative
 
 public struct SUIComposer<Leading: View, Trailing: View>: View {
     @Environment(\.colorScheme) private var systemScheme
@@ -47,10 +48,9 @@ public struct SUIComposer<Leading: View, Trailing: View>: View {
         let hasLeading = Leading.self != EmptyView.self
         HStack(alignment: .bottom, spacing: 8) {
             if hasLeading { leading() }
-            TextField(placeholder, text: $text, axis: .vertical)
+            SaolaTextInput($text) { TextField(placeholder, text: $0, axis: .vertical) }
                 .textFieldStyle(.plain)
                 .focused($focused)
-                .catchesMissedKeys($text, focused: focused)
                 .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
                 .foregroundStyle(colors.onSurface)
                 .lineLimit(1...maxRows)

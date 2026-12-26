@@ -23,15 +23,13 @@ public struct SUISearchField: View {
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        let input = $text.reporting(onInput)
         HStack(spacing: 8) {
             SUIIcon(name: "search", size: 20, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
-            TextField(placeholder, text: input)
+            SaolaTextInput($text.reporting(onInput)) { TextField(placeholder, text: $0) }
                 .textFieldStyle(.plain)
                 .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
                 .foregroundStyle(colors.onSurface)
                 .focused($focused)
-                .catchesMissedKeys(input, focused: focused)
                 .submitLabel(.search)
                 .onSubmit { onSubmit(text.trimmingCharacters(in: .whitespaces)) }
                 .disabled(disabled)

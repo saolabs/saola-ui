@@ -13,25 +13,6 @@ extension Binding where Value == String {
     }
 }
 
-extension View {
-    /// iOS: phím tới giữa lúc SwiftUI đang vẽ thì vào được ô nhưng `text` không được gán; là phím cuối thì mất khi rời ô.
-    /// UIKit vẫn báo đủ, nên đối chiếu lại sau lượt vẽ (ngay trong lượt vẽ thì `value` cũ từ cha còn đè lên).
-    @ViewBuilder func catchesMissedKeys(_ text: Binding<String>, focused: Bool) -> some View {
-        #if os(iOS)
-        onReceive(NotificationCenter.default.publisher(for: UITextField.textDidChangeNotification)
-            .merge(with: NotificationCenter.default.publisher(for: UITextView.textDidChangeNotification))) { note in
-            guard focused else { return }
-            DispatchQueue.main.async {
-                guard let shown = (note.object as? UITextField)?.text ?? (note.object as? UITextView)?.text, shown != text.wrappedValue else { return }
-                text.wrappedValue = shown
-            }
-        }
-        #else
-        self
-        #endif
-    }
-}
-
 public struct SUITextField: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
@@ -72,12 +53,11 @@ public struct SUITextField: View {
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
         let accent = !error.isEmpty ? colors.error : focused ? colors.primary : colors.outlineVariant
-        let input = $text.reporting(onInput)
         VStack(alignment: .leading, spacing: 4) {
             if !label.isEmpty {
                 Text(label).font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale)).foregroundStyle(error.isEmpty ? colors.onSurfaceVariant : colors.error)
             }
-            Group {
+            SaolaTextInput($text.reporting(onInput)) { input in
                 if multiline {
                     TextField(placeholder, text: input, axis: .vertical).lineLimit(max(1, Int(rows))...)
                 } else if type == "password" {
@@ -90,7 +70,6 @@ public struct SUITextField: View {
             .font(SUIFont.font(size: 16, weight: 400, scale: theme.fontScale))
             .foregroundStyle(colors.onSurface)
             .focused($focused)
-            .catchesMissedKeys(input, focused: focused)
             .disabled(disabled)
             .onSubmit { onSubmit(text) }
             .onChange(of: value) { _, v in if v != text { text = v } }

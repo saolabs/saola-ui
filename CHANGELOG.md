@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 - 2026-12-26
+
+- Sửa (iOS): `TextField`, `SearchField`, `Composer` còn có thể mất một chữ ở giữa khi gõ rất nhanh lúc máy bận. Ba ô nay dùng chung `SaolaTextInput` của saola-native thay cho lớp vá riêng. Cần `saola-native` 0.4.6.
+
 ## 0.3.2 - 2026-12-26
 
 - iOS/macOS: `TextField`, `SearchField`, `Composer` không còn mất ký tự cuối khi gõ nhanh. SwiftUI bỏ sót phím tới giữa lúc đang vẽ: `onInput` nay gọi ngay lúc gõ thay vì qua `onChange` (và không gọi khi `value` được đặt từ ngoài); trên iOS ô còn đối chiếu với chữ thật trong ô.
