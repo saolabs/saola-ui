@@ -51,6 +51,9 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
         GeometryReader { geo in
             let wide = geo.size.width >= 900
             let drawerW = min(sidebarWidth, geo.size.width * 0.85)
+            // bàn phím phủ lên thanh đáy như web; để thanh đi lên theo thì nó nổi che nội dung cuộn (nút gửi của ô chat).
+            // Vùng an toàn đáy gồm cả bàn phím: thanh Home 34pt, hàng phím tắt của bàn phím rời trên iPad 55pt, bàn phím từ 200pt.
+            let keyboard = geo.safeAreaInsets.bottom > 120
             ZStack(alignment: .leading) {
                 HStack(spacing: 0) {
                     if wide {
@@ -69,7 +72,9 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                         VStack(spacing: 0) { content() }
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             // thanh dưới nổi trên nội dung: danh sách cuộn luồn qua sau nó (kính), vẫn cuộn hết được tới dòng cuối
-                            .safeAreaInset(edge: .bottom, spacing: 0) { if !wide { bottomBar() } }
+                            .safeAreaInset(edge: .bottom, spacing: 0) { if !wide && !keyboard { bottomBar() } }
+                            // kéo nội dung xuống thì đóng bàn phím như trang cuộn của `NativeShell`, để lấy lại thanh đáy
+                            .scrollDismissesKeyboard(.interactively)
                     }
                 }
                 if !wide && hasSidebar {
