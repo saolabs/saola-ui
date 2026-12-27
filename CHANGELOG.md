@@ -1,5 +1,10 @@
 # Changelog
 
+## Chưa phát hành
+
+- Sửa (web): danh sách của `Menu` không còn tràn ra ngoài mép trái màn hình khi nút mở nằm sát mép đó (nút «+» của ô chat trên điện thoại): danh sách được đẩy vào, cách mép 8px. Menu đủ chỗ giữ nguyên vị trí; iOS, Android và desktop không đổi.
+- Sửa (iOS): `Scaffold`: thanh bên dài hơn màn hình không còn kéo giãn cả trang. Trước đây lịch sử đủ dài thì mở bàn phím là ô chat bị che, dù ngăn kéo đang đóng.
+
 ## 0.3.4 - 2026-12-27
 
 - Sửa (iOS): `Scaffold`: bàn phím mở thì `bottomBar` ẩn đi như bị bàn phím phủ trên web, thay vì theo bàn phím lên che nội dung (nút gửi của ô chat). Kéo nội dung xuống thì đóng bàn phím.

@@ -1,0 +1,18 @@
+use saola_ui::library_dir;
+use std::fs;
+
+/// Nút ở sát mép trái màn hình thì danh sách `Menu` phải được đẩy vào trong. `Menu.sao` đo mép phải của nút lúc mở,
+/// CSS dùng số đó; hai bên chỉ nối nhau qua tên biến, lệch một bên là danh sách tràn ra ngoài mà không báo lỗi.
+#[test]
+fn web_menu_list_is_kept_inside_the_screen() {
+    let read = |file: &str| fs::read_to_string(library_dir().join("sao").join(file)).unwrap();
+    let sao = read("overlays/Menu.sao");
+    let triggers = sao.lines().filter(|l| l.contains("aria-haspopup=\"menu\"")).collect::<Vec<_>>();
+    assert_eq!(triggers.len(), 2);
+    assert!(triggers.iter().all(|l| l.contains("@click(toggle(event))")), "nút mở nào cũng phải đo vị trí trước khi mở");
+    assert!(sao.contains(":style=\"'--sui-menu-edge: ' + edge + 'px'\""));
+
+    let css = read("saola-ui.css");
+    let list = css.lines().find(|l| l.starts_with(".sui-menu__list {")).unwrap();
+    assert!(list.contains("right: 0; translate: max(0px, 100% + 8px - var(--sui-menu-edge, 100vw));"), "{list}");
+}

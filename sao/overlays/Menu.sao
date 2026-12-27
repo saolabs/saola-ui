@@ -11,19 +11,27 @@
     suiClass: string = '',
     suiStyle: string = ''
 )
-@state(open: boolean = false)
+@state(open: boolean = false, edge: number = 0)
+
+<script setup lang="ts">
+    // Danh sách neo theo mép phải của nút. CSS cần vị trí mép đó trên màn hình để đẩy danh sách vào khi nút nằm sát mép trái.
+    function toggle(e: MouseEvent) {
+        setEdge(((e.currentTarget as HTMLElement).closest('.sui-menu') as HTMLElement).getBoundingClientRect().right);
+        setOpen(!open);
+    }
+</script>
 
 {{-- Bấm một mục: sự kiện click của mục nổi lên khung danh sách, khung đóng menu. --}}
 <template>
     <div class="sui-menu {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
         @if(label)
-            <button type="button" class="sui-menu__trigger sui-menu__trigger--text" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon #if="icon !== 'more-vertical'" :name="icon" :size="18" /><span class="sui-menu__text">{{ label }}</span><Icon #if="caret" name="chevron-down" :size="15" /></button>
+            <button type="button" class="sui-menu__trigger sui-menu__trigger--text" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" @click(toggle(event))><Icon #if="icon !== 'more-vertical'" :name="icon" :size="18" /><span class="sui-menu__text">{{ label }}</span><Icon #if="caret" name="chevron-down" :size="15" /></button>
         @else
-            <button type="button" class="sui-menu__trigger" aria-haspopup="menu" :aria-label="ariaLabel || 'Thêm'" :aria-expanded="open ? 'true' : 'false'" @click(setOpen(!open))><Icon :name="icon" :size="24" /></button>
+            <button type="button" class="sui-menu__trigger" aria-haspopup="menu" :aria-label="ariaLabel || 'Thêm'" :aria-expanded="open ? 'true' : 'false'" @click(toggle(event))><Icon :name="icon" :size="24" /></button>
         @endif
         @if(open)
             <div class="sui-menu__scrim" @click(setOpen(false))></div>
-            <div role="menu" class="sui-menu__list" @class({ 'sui-menu__list--top': placement === 'top' }) @click(setOpen(false))>@children</div>
+            <div role="menu" class="sui-menu__list" @class({ 'sui-menu__list--top': placement === 'top' }) :style="'--sui-menu-edge: ' + edge + 'px'" @click(setOpen(false))>@children</div>
         @endif
     </div>
 </template>
