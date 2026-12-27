@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 - 2026-12-27
+
+- Sửa (iOS): `Scaffold`: bàn phím mở thì `bottomBar` ẩn đi như bị bàn phím phủ trên web, thay vì theo bàn phím lên che nội dung (nút gửi của ô chat). Kéo nội dung xuống thì đóng bàn phím.
+
 ## 0.3.3 - 2026-12-26
 
 - Sửa (iOS): `TextField`, `SearchField`, `Composer` còn có thể mất một chữ ở giữa khi gõ rất nhanh lúc máy bận. Ba ô nay dùng chung `SaolaTextInput` của saola-native thay cho lớp vá riêng. Cần `saola-native` 0.4.6.
