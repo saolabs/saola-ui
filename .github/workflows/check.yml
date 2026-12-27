@@ -48,6 +48,8 @@ jobs:
     env:
       # `glassEffect` cần SDK 26; mặc định của máy này là Xcode 16.4
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      # GPU ảo của máy này thiếu bản shader dựng sẵn, Metal dừng cả tiến trình khi vẽ bóng đổ: ghi log rồi vẽ tiếp (actions/runner-images#14751, #15251)
+      MTL_ERROR_MODE: nslog
     steps:
       # Package.swift trỏ ../saola-native/swift
       - uses: actions/checkout@v5
