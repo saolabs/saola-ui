@@ -43,7 +43,11 @@ jobs:
         working-directory: saola-ui
 
   swift:
-    runs-on: macos-latest
+    # máy arm64 (`macos-15`, `macos-latest`) của GitHub hay thiếu, job bị huỷ sau 15 phút: actions/runner-images#15291
+    runs-on: macos-15-intel
+    env:
+      # `glassEffect` cần SDK 26; mặc định của máy này là Xcode 16.4
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       # Package.swift trỏ ../saola-native/swift
       - uses: actions/checkout@v5
