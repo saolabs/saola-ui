@@ -60,8 +60,7 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                         rail()
                         if hasSidebar && !drawerOnly {
                             sidebar()
-                                .frame(width: sidebarWidth)
-                                .frame(maxHeight: .infinity, alignment: .top)
+                                .frame(width: sidebarWidth, height: geo.size.height, alignment: .top)
                                 .background(colors.surfaceContainerLow)
                                 .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant).frame(width: 1) }
                         }
@@ -85,8 +84,8 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                         .onTapGesture { onDrawerClose() }
                     // nền phủ cả chiều cao màn hình (dưới tai thỏ, thanh home) như ngăn kéo của hệ thống; nội dung vẫn trong vùng an toàn
                     sidebar()
-                        .frame(width: drawerW)
-                        .frame(maxHeight: .infinity, alignment: .top)
+                        // cao đúng bằng khung: nội dung dài hơn (danh sách không tự cuộn) không được kéo giãn cả trang, đẩy ô chat xuống dưới bàn phím
+                        .frame(width: drawerW, height: geo.size.height, alignment: .top)
                         .background {
                             Rectangle()
                                 .fill(colors.surfaceContainerLow)

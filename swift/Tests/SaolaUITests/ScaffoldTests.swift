@@ -21,4 +21,23 @@ final class ScaffoldTests: XCTestCase {
         XCTAssertFalse(showsBottomBar(inset: 300))
         XCTAssertFalse(showsBottomBar(inset: 0, width: 1000))
     }
+
+    /// Chiều cao phần nội dung khi thanh bên (đang ẩn ở màn hẹp) cao `sidebar` trong khung cao 400pt.
+    private func contentHeight(sidebar: CGFloat, width: CGFloat) -> CGFloat {
+        var height: CGFloat = 0
+        let view = SUIScaffold(sidebar: { Color.blue.frame(height: sidebar) }) {
+            GeometryReader { geo in let _ = height = geo.size.height; Color.white }
+        }
+        .frame(width: width, height: 400)
+        _ = ImageRenderer(content: view).cgImage
+        return height
+    }
+
+    /// Thanh bên dài hơn màn hình không kéo giãn nội dung: ô chat phải nằm trên bàn phím.
+    func testThanhBenDaiKhongKeoGianNoiDung() {
+        for width in [390, 1000] as [CGFloat] {
+            XCTAssertEqual(contentHeight(sidebar: 100, width: width), 400)
+            XCTAssertEqual(contentHeight(sidebar: 2000, width: width), 400)
+        }
+    }
 }
