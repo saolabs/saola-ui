@@ -29,3 +29,11 @@ fn web_menu_collapses_to_its_icon_and_keeps_its_name() {
     let label = narrow.lines().find(|l| l.contains("--collapse > .sui-menu__text {")).unwrap();
     assert!(label.contains("clip-path: inset(50%)") && !label.contains("display: none"), "{label}");
 }
+
+/// Nút có nhãn: icon, nhãn và mũi tên cách đều nhau 4px như bản iOS, Android và desktop.
+#[test]
+fn web_menu_button_spaces_its_icon_from_its_label() {
+    let css = fs::read_to_string(library_dir().join("sao/saola-ui.css")).unwrap();
+    let button = css.lines().find(|l| l.starts_with(".sui-menu__trigger--text {")).unwrap();
+    assert!(button.contains("gap: 4px;"), "{button}");
+}

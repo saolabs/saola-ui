@@ -1,5 +1,9 @@
 # Changelog
 
+## Chưa phát hành
+
+- Sửa (web): nút mở của `Menu` có cả `icon` và `label` thì biểu tượng không còn dính vào chữ: cách 4px như iOS, Android và desktop. Bề rộng nút không đổi.
+
 ## 0.3.6 - 2026-12-28
 
 - Mới: `Menu` có prop `collapse`: ở màn hẹp (≤ 480px) nút mở chỉ còn biểu tượng, trình đọc màn hình vẫn đọc đủ nhãn. Dùng cho hàng nút không đủ chỗ cho mọi nhãn, như ô chat trên điện thoại. Có trên web, iOS và Android; desktop bỏ qua. Mặc định tắt, menu đang có giữ nguyên.
