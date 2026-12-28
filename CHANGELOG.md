@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.7 - 2026-12-29
 
 - Sửa (web): nút mở của `Menu` có cả `icon` và `label` thì biểu tượng không còn dính vào chữ: cách 4px như iOS, Android và desktop. Bề rộng nút không đổi.
 
