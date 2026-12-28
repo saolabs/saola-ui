@@ -302,3 +302,31 @@ public struct SUIIcon: View {
         .suiLayout(layout)
     }
 }
+
+extension SUIIcon {
+    @MainActor private static var images: [String: Image] = [:]
+
+    /// Icon thành ảnh, cho menu hệ thống: mục menu chỉ nhận `Image`, không nhận view tự vẽ. Ảnh `template` nên hệ thống tô màu theo mục
+    /// (đỏ khi `destructive`). Giữ lại sau lần vẽ đầu vì menu được dựng lại mỗi lần màn vẽ. Tên không có trong danh mục thì `nil`.
+    @MainActor static func image(_ name: String) -> Image? {
+        if let ready = images[name] { return ready }
+        let (points, scale) = (20.0, 3.0)
+        let pixels = Int(points * scale)
+        guard let paths = SUIIconCatalog.paths[name],
+              let context = CGContext(data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return nil }
+        // gốc toạ độ của CGContext ở góc dưới, của SVG ở góc trên
+        context.translateBy(x: 0, y: CGFloat(pixels))
+        context.scaleBy(x: CGFloat(pixels) / 24, y: -CGFloat(pixels) / 24)
+        context.setLineWidth(2)
+        context.setLineCap(.round)
+        context.setLineJoin(.round)
+        for d in paths { context.addPath(SUISvgPathParser.parse(d).cgPath) }
+        context.strokePath()
+        guard let drawn = context.makeImage() else { return nil }
+        // không dùng `Image(decorative:)`: menu hệ thống ẩn luôn cả mục đó khỏi VoiceOver
+        let image = Image(drawn, scale: scale, label: Text(verbatim: "")).renderingMode(.template)
+        images[name] = image
+        return image
+    }
+}

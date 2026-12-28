@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -46,6 +47,7 @@ fun SUIMenu(
     icon: String = "more-vertical",
     label: String = "",
     caret: Boolean = false,
+    collapse: Boolean = false,
     placement: String = "bottom",
     ariaLabel: String = "",
     layout: SUILayoutProps = SUILayoutProps.Default,
@@ -55,8 +57,9 @@ fun SUIMenu(
     val colors = LocalSUITheme.current.colors
     var expanded by remember { mutableStateOf(false) }
     Box(modifier.suiComponentLayout(layout)) {
-        if (label.isEmpty()) {
-            SUIIconButton(icon = icon, label = ariaLabel.ifEmpty { "Thêm" }, onClick = { expanded = true })
+        val iconOnly = collapse && icon != "more-vertical" && LocalConfiguration.current.screenWidthDp <= 480
+        if (label.isEmpty() || iconOnly) {
+            SUIIconButton(icon = icon, label = ariaLabel.ifEmpty { label.ifEmpty { "Thêm" } }, onClick = { expanded = true })
         } else {
             Row(
                 Modifier.clickable { expanded = true }.padding(horizontal = 4.dp, vertical = 4.dp),

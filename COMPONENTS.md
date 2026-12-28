@@ -121,7 +121,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 |---|---|---|---|
 | `Alert` | `open` = false, `title`, `message`, `confirm` = "OK", `cancel`, `destructive` = false | `confirm`, `cancel` | — |
 | `Loading` | `open` = false, `message`, `duration` = 0 | `close` | — |
-| `Menu` | `icon` = "more-vertical", `label`, `caret` = false, `placement` (bottom\|top), `ariaLabel` | — | `default` |
+| `Menu` | `icon` = "more-vertical", `label`, `caret` = false, `collapse` = false, `placement` (bottom\|top), `ariaLabel` | — | `default` |
 | `MenuItem` | `label`*, `icon`, `destructive` = false, `disabled` = false, `href`, `selected` = false | `click` | — |
 | `Modal` | `open` = false, `title`, `variant` (sheet\|dialog) | `close` | `default` |
 | `Toast` | `open` = false, `message`, `action`, `duration` = 3000 | `close`, `action` | — |

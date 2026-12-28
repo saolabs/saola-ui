@@ -19,6 +19,11 @@
       "default": false,
       "note": "nút có nhãn chữ thêm mũi tên xuống: menu chọn một giá trị (ngôn ngữ, đơn vị) thay vì menu hành động"
     },
+    "collapse": {
+      "type": "boolean",
+      "default": false,
+      "note": "màn từ 480px trở xuống: nút có icon và nhãn chỉ còn icon, trình đọc màn hình vẫn đọc nhãn; dùng khi hàng nút không đủ chỗ cho mọi nhãn. Desktop bỏ qua"
+    },
     "placement": {
       "type": "enum",
       "values": ["bottom", "top"],

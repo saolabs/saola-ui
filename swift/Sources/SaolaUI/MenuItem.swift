@@ -23,14 +23,24 @@ public struct SUIMenuItem: View {
     }
 
     public var body: some View {
-        Button(role: destructive ? .destructive : nil, action: {
-            onClick()
-            if !href.isEmpty { SaolaRouter.open(href) }
-        }) {
-            // menu hệ thống: dấu tích đứng trước nhãn của mục đang chọn
-            if selected { Label(label, systemImage: "checkmark") } else { Text(label) }
+        Group {
+            if selected {
+                // menu hệ thống: `Toggle` bật là mục đang chọn, dấu tích đứng riêng nên icon của mục vẫn còn
+                Toggle(isOn: Binding(get: { true }, set: { _ in open() })) { title }
+            } else {
+                Button(role: destructive ? .destructive : nil, action: open) { title }
+            }
         }
         .disabled(disabled)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func open() {
+        onClick()
+        if !href.isEmpty { SaolaRouter.open(href) }
+    }
+
+    @ViewBuilder private var title: some View {
+        if let image = SUIIcon.image(icon) { Label { Text(label) } icon: { image } } else { Text(label) }
     }
 }

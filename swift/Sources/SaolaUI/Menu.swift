@@ -1,21 +1,24 @@
 import SwiftUI
+import SaolaNative
 
-/// Menu của hệ thống. ponytail: mục trong menu iOS chỉ hiện chữ (Menu không vẽ icon tự vẽ); cần icon thì ánh xạ sang SF Symbols.
+/// Menu của hệ thống.
 public struct SUIMenu<Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
     public let icon: String
     public let label: String
     public let caret: Bool
+    public let collapse: Bool
     public let placement: String
     public let ariaLabel: String
     public let layout: SUILayoutProps
     private let content: () -> Content
 
-    public init(icon: String = "more-vertical", label: String = "", caret: Bool = false, placement: String = "bottom", ariaLabel: String = "", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
+    public init(icon: String = "more-vertical", label: String = "", caret: Bool = false, collapse: Bool = false, placement: String = "bottom", ariaLabel: String = "", layout: SUILayoutProps = .default, @ViewBuilder content: @escaping () -> Content) {
         self.icon = icon
         self.label = label
         self.caret = caret
+        self.collapse = collapse
         self.placement = placement
         self.ariaLabel = ariaLabel
         self.layout = layout
@@ -27,16 +30,18 @@ public struct SUIMenu<Content: View>: View {
         Menu {
             content()
         } label: {
-            if label.isEmpty {
-                SUIIcon(name: icon, size: 24, color: "inherit").foregroundStyle(colors.onSurfaceVariant).frame(width: 48, height: 48)
-            } else {
-                HStack(spacing: 4) {
-                    if icon != "more-vertical" { SUIIcon(name: icon, size: 18, color: "inherit") }
-                    Text(label).font(SUIFont.font(size: 14, weight: 600, scale: theme.fontScale)).lineLimit(1).truncationMode(.tail)
-                    if caret { SUIIcon(name: "chevron-down", size: 15, color: "inherit") }
+            SaolaAdaptive { width in
+                if label.isEmpty || iconOnly(width: width) {
+                    SUIIcon(name: icon, size: 24, color: "inherit").foregroundStyle(colors.onSurfaceVariant).frame(width: 48, height: 48)
+                } else {
+                    HStack(spacing: 4) {
+                        if icon != "more-vertical" { SUIIcon(name: icon, size: 18, color: "inherit") }
+                        Text(label).font(SUIFont.font(size: 14, weight: 600, scale: theme.fontScale)).lineLimit(1).truncationMode(.tail)
+                        if caret { SUIIcon(name: "chevron-down", size: 15, color: "inherit") }
+                    }
+                    .foregroundStyle(colors.onSurfaceVariant)
+                    .padding(.horizontal, 4).padding(.vertical, 4)
                 }
-                .foregroundStyle(colors.onSurfaceVariant)
-                .padding(.horizontal, 4).padding(.vertical, 4)
             }
         }
         .menuStyle(.button)
@@ -45,5 +50,10 @@ public struct SUIMenu<Content: View>: View {
         .suiLayout(layout)
         // nút có chữ lấy đủ bề ngang trước khoảng trống; chỉ cắt `…` khi hàng thật sự chật
         .layoutPriority(label.isEmpty ? 0 : 1)
+    }
+
+    /// Bề ngang 0 là chưa biết (view đứng ngoài `NativeShell`): giữ nhãn.
+    func iconOnly(width: CGFloat) -> Bool {
+        collapse && icon != "more-vertical" && width > 0 && width <= 480
     }
 }

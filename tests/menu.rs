@@ -16,3 +16,16 @@ fn web_menu_list_is_kept_inside_the_screen() {
     let list = css.lines().find(|l| l.starts_with(".sui-menu__list {")).unwrap();
     assert!(list.contains("right: 0; translate: max(0px, 100% + 8px - var(--sui-menu-edge, 100vw));"), "{list}");
 }
+
+/// `collapse`: ở màn hẹp nhãn chỉ ẩn khỏi mắt (`display: none` thì trình đọc màn hình không còn tên nút), và nút không có icon
+/// thì không được thu, vì thu xong là nút trống.
+#[test]
+fn web_menu_collapses_to_its_icon_and_keeps_its_name() {
+    let read = |file: &str| fs::read_to_string(library_dir().join("sao").join(file)).unwrap();
+    assert!(read("overlays/Menu.sao").contains("'sui-menu__trigger--collapse': collapse && icon !== 'more-vertical'"));
+
+    let css = read("saola-ui.css");
+    let (_, narrow) = css.split_once("@media (max-width: 480px) {").unwrap();
+    let label = narrow.lines().find(|l| l.contains("--collapse > .sui-menu__text {")).unwrap();
+    assert!(label.contains("clip-path: inset(50%)") && !label.contains("display: none"), "{label}");
+}

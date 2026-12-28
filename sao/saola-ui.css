@@ -1045,6 +1045,14 @@ textarea.sui-field__input { field-sizing: content; max-height: 40vh; }
 
 .sui-menu__trigger--text .sui-icon { margin-inline-start: 4px; }
 
+/* `collapse`: màn hẹp chỉ còn icon; nhãn ẩn khỏi mắt nhưng trình đọc màn hình vẫn đọc */
+@media (max-width: 480px) {
+  .sui-menu__trigger--collapse { position: relative; min-width: 36px; min-height: 36px; }
+  .sui-menu__trigger--collapse > .sui-icon { margin: 0; }
+  .sui-menu__trigger--collapse > .sui-menu__text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .sui-menu__trigger--collapse > .sui-menu__text + .sui-icon { display: none; }
+}
+
 a.sui-menu__item { text-decoration: none; }
 
 .sui-menu__label { flex: 1; }
