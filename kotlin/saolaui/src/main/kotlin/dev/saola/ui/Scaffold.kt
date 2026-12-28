@@ -57,7 +57,8 @@ fun SUIScaffold(
         val drawerW = minOf(sidebarWidth.dp, maxWidth * 0.85f)
         androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
             if (wide) {
-                rail?.invoke()
+                // component của app giãn hết bề ngang cha (khối CSS): rail chỉ được rộng theo nội dung, không thì cột bên và trang còn 0
+                if (rail != null) Box(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Min)) { rail() }
                 if (sidebar != null && !drawerOnly) {
                     androidx.compose.foundation.layout.Column(Modifier.width(sidebarWidth.dp).fillMaxHeight().background(colors.surfaceContainerLow)) { sidebar() }
                     Box(Modifier.width(1.dp).fillMaxHeight().background(colors.outlineVariant))

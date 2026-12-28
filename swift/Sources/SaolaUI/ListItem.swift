@@ -63,6 +63,7 @@ public struct SUIListItem<Leading: View, Trailing: View>: View {
                     Text(supporting)
                         .font(SUIFont.font(size: 12, weight: 400, scale: theme.fontScale))
                         .foregroundStyle(colors.onSurfaceVariant)
+                        .lineSpacing(1) // khoảng dòng của trang (chữ 15–16) thừa hưởng xuống làm hai dòng phụ rời nhau
                         .lineLimit(lines)
                 }
             }

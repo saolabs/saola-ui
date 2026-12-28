@@ -1,5 +1,10 @@
 # Changelog
 
+## Chưa phát hành
+
+- Sửa (Android): `Scaffold` ở màn rộng (≥ 900dp, máy tính bảng) không còn để trống cột bên và nội dung khi `rail` là một component của app: component đó giãn hết bề ngang nên phần còn lại rộng 0. `rail` nay chỉ rộng theo nội dung của nó.
+- Sửa (iOS/macOS): dòng phụ của `ListItem` dài hai dòng không còn giãn cách theo khoảng dòng của trang.
+
 ## 0.3.7 - 2026-12-29
 
 - Sửa (web): nút mở của `Menu` có cả `icon` và `label` thì biểu tượng không còn dính vào chữ: cách 4px như iOS, Android và desktop. Bề rộng nút không đổi.
