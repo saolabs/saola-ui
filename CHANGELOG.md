@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.5 - 2026-12-28
 
 - Sửa (web): danh sách của `Menu` không còn tràn ra ngoài mép trái màn hình khi nút mở nằm sát mép đó (nút «+» của ô chat trên điện thoại): danh sách được đẩy vào, cách mép 8px. Menu đủ chỗ giữ nguyên vị trí; iOS, Android và desktop không đổi.
 - Sửa (iOS): `Scaffold`: thanh bên dài hơn màn hình không còn kéo giãn cả trang. Trước đây lịch sử đủ dài thì mở bàn phím là ô chat bị che, dù ngăn kéo đang đóng.
