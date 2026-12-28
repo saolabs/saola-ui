@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6 - 2026-12-28
+
+- Mới: `Menu` có prop `collapse`: ở màn hẹp (≤ 480px) nút mở chỉ còn biểu tượng, trình đọc màn hình vẫn đọc đủ nhãn. Dùng cho hàng nút không đủ chỗ cho mọi nhãn, như ô chat trên điện thoại. Có trên web, iOS và Android; desktop bỏ qua. Mặc định tắt, menu đang có giữ nguyên.
+- Sửa (iOS): mục của `Menu` hiện biểu tượng `icon` như web và Android, trước đây chỉ có chữ. Mục đang chọn (`selected`) dùng dấu tích của hệ thống nên vẫn giữ được biểu tượng.
+
 ## 0.3.5 - 2026-12-28
 
 - Sửa (web): danh sách của `Menu` không còn tràn ra ngoài mép trái màn hình khi nút mở nằm sát mép đó (nút «+» của ô chat trên điện thoại): danh sách được đẩy vào, cách mép 8px. Menu đủ chỗ giữ nguyên vị trí; iOS, Android và desktop không đổi.
