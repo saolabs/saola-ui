@@ -59,7 +59,11 @@ fun SUIMenu(
     Box(modifier.suiComponentLayout(layout)) {
         val iconOnly = collapse && icon != "more-vertical" && LocalConfiguration.current.screenWidthDp <= 480
         if (label.isEmpty() || iconOnly) {
-            SUIIconButton(icon = icon, label = ariaLabel.ifEmpty { label.ifEmpty { "Thêm" } }, onClick = { expanded = true })
+            // như web: nút chỉ có icon rộng 48; `collapse` bỏ nhãn thì icon giữ cỡ 18 của nút có nhãn
+            SUIIconButton(
+                icon = icon, label = ariaLabel.ifEmpty { label.ifEmpty { "Thêm" } }, size = if (label.isEmpty()) "md" else "sm",
+                modifier = if (label.isEmpty()) Modifier.size(48.dp) else Modifier, onClick = { expanded = true },
+            )
         } else {
             Row(
                 Modifier.clickable { expanded = true }.padding(horizontal = 4.dp, vertical = 4.dp),

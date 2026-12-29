@@ -32,7 +32,9 @@ public struct SUIMenu<Content: View>: View {
         } label: {
             SaolaAdaptive { width in
                 if label.isEmpty || iconOnly(width: width) {
-                    SUIIcon(name: icon, size: 24, color: "inherit").foregroundStyle(colors.onSurfaceVariant).frame(width: 48, height: 48)
+                    // `collapse` bỏ nhãn: icon giữ cỡ 18 của nút có nhãn, như web
+                    SUIIcon(name: icon, size: label.isEmpty ? 24 : 18, color: "inherit").foregroundStyle(colors.onSurfaceVariant)
+                        .frame(width: label.isEmpty ? 48 : 36, height: 48).contentShape(Rectangle())
                 } else {
                     HStack(spacing: 4) {
                         if icon != "more-vertical" { SUIIcon(name: icon, size: 18, color: "inherit") }
