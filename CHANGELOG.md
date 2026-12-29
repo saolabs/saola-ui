@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.11 - 2026-12-29
 
 - Sửa (iOS, Android): `Menu collapse` ở màn hẹp giữ icon cỡ 18 như web; trước đây icon to thành 24 và lấn các nút bên cạnh.
 - Sửa (Android): nút `Menu` chỉ có icon rộng 48dp như web và iOS; trước đây là 40dp nên lệch hàng với nội dung cạnh nó.
