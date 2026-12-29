@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.10 - 2026-12-29
+
+- Đổi (web, iOS, Android): `SearchField` bo tròn hẳn như `Button`, lề ngang 16px (trước là bo 12px, lề 12px), nên ô tìm đặt cạnh nút trông cùng một bộ. Cao 44px như cũ. Desktop giữ nguyên vì `Button` ở đó bo 12px.
+- Sửa (web): `TopAppBar` luôn cao 64px như iOS, Android và desktop. Trước đây nội dung dài hơn cửa sổ là thanh bị ép thấp dần, tới 40px, nên các nút trên thanh nhảy chỗ theo chiều cao cửa sổ.
+
 ## 0.3.9 - 2026-12-29
 
 - Sửa (web): `Image` không khai `placeholder` thì nền trong suốt như iOS, Android và desktop. Trước đây ảnh nền trong (logo PNG/SVG) hiện một ô xám phía sau. Cần màu nền khi ảnh đang tải thì đặt `placeholder`.
