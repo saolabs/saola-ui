@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.8 - 2026-12-29
 
 - Sửa (Android): `Scaffold` ở màn rộng (≥ 900dp, máy tính bảng) không còn để trống cột bên và nội dung khi `rail` là một component của app: component đó giãn hết bề ngang nên phần còn lại rộng 0. `rail` nay chỉ rộng theo nội dung của nó.
 - Sửa (iOS/macOS): dòng phụ của `ListItem` dài hai dòng không còn giãn cách theo khoảng dòng của trang.
