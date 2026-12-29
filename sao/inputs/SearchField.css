@@ -4,9 +4,9 @@
   gap: 8px;
   box-sizing: border-box;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 1px solid var(--sui-color-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--sui-radius-full);
   background-color: var(--sui-color-surface-container-lowest);
   color: var(--sui-color-on-surface-variant);
 }

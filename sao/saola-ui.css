@@ -578,6 +578,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
   height: 64px;
   padding: 0 4px;
   background-color: var(--sui-color-surface);
@@ -782,9 +783,9 @@
   gap: 8px;
   box-sizing: border-box;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 1px solid var(--sui-color-outline-variant);
-  border-radius: 12px;
+  border-radius: var(--sui-radius-full);
   background-color: var(--sui-color-surface-container-lowest);
   color: var(--sui-color-on-surface-variant);
 }

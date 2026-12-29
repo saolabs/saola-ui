@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -52,9 +51,9 @@ fun SUISearchField(
     val style = suiTextStyle(16f, 24f, 400, colors.onSurface)
     Row(
         modifier.suiComponentLayout(layout).fillMaxWidth().height(44.dp)
-            .background(colors.surfaceContainerLowest, RoundedCornerShape(12.dp))
-            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp),
+            .background(colors.surfaceContainerLowest, CircleShape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, CircleShape)
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

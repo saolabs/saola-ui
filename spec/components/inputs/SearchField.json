@@ -32,7 +32,7 @@
   ],
   "tokens": {
     "container": "color.surfaceContainerHigh",
-    "shape": "shape.radius.md",
+    "shape": "shape.radius.full",
     "height": 44
   },
   "a11y": {

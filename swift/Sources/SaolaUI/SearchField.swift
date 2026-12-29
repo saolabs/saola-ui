@@ -34,10 +34,10 @@ public struct SUISearchField: View {
                 .onSubmit { onSubmit(text.trimmingCharacters(in: .whitespaces)) }
                 .disabled(disabled)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 16)
         .frame(height: 44)
-        .background(colors.surfaceContainerLowest, in: RoundedRectangle(cornerRadius: 12))
-        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(focused ? colors.primary : colors.outlineVariant, lineWidth: focused ? 2 : 1) }
+        .background(colors.surfaceContainerLowest, in: Capsule(style: .continuous))
+        .overlay { Capsule(style: .continuous).strokeBorder(focused ? colors.primary : colors.outlineVariant, lineWidth: focused ? 2 : 1) }
         .suiLayout(layout)
     }
 }
