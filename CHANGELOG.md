@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.9 - 2026-12-29
 
 - Sửa (web): `Image` không khai `placeholder` thì nền trong suốt như iOS, Android và desktop. Trước đây ảnh nền trong (logo PNG/SVG) hiện một ô xám phía sau. Cần màu nền khi ảnh đang tải thì đặt `placeholder`.
 - Sửa (web): liên kết mang lớp `sui-btn` (`<a class="sui-btn sui-btn--outlined">`) cao bằng `Button` cỡ `md`. Trước đây nó chỉ cao bằng dòng chữ. `Button` giữ nguyên.
