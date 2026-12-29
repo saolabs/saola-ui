@@ -1,5 +1,10 @@
 # Changelog
 
+## Chưa phát hành
+
+- Sửa (web): `Image` không khai `placeholder` thì nền trong suốt như iOS, Android và desktop. Trước đây ảnh nền trong (logo PNG/SVG) hiện một ô xám phía sau. Cần màu nền khi ảnh đang tải thì đặt `placeholder`.
+- Sửa (web): liên kết mang lớp `sui-btn` (`<a class="sui-btn sui-btn--outlined">`) cao bằng `Button` cỡ `md`. Trước đây nó chỉ cao bằng dòng chữ. `Button` giữ nguyên.
+
 ## 0.3.8 - 2026-12-29
 
 - Sửa (Android): `Scaffold` ở màn rộng (≥ 900dp, máy tính bảng) không còn để trống cột bên và nội dung khi `rail` là một component của app: component đó giãn hết bề ngang nên phần còn lại rộng 0. `rail` nay chỉ rộng theo nội dung của nó.

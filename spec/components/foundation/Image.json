@@ -21,8 +21,7 @@
   "slots": {},
   "states": ["enabled", "loading", "error"],
   "tokens": {
-    "shape": "shape.radius",
-    "placeholder": "color.surfaceContainerHighest"
+    "shape": "shape.radius"
   },
   "a11y": {
     "minTarget": 0,

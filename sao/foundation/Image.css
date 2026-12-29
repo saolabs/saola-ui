@@ -2,7 +2,6 @@
   position: relative;
   display: block;
   overflow: hidden;
-  background-color: var(--sui-color-surface-container-highest);
 }
 
 .sui-image {

@@ -3,6 +3,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--sui-control-md);
   gap: 8px;
   border: 0;
   border-radius: var(--sui-radius-full);
