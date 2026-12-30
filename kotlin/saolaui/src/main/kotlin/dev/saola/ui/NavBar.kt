@@ -28,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -52,7 +54,7 @@ fun SUINavBar(
                 // NavItem Compose cao ~60dp (chỉ báo 32 + nhãn): viên thuốc 64dp, chỉ chừa lề ngang
                 Modifier.fillMaxWidth().height(64.dp)
                     .shadow(8.dp, androidx.compose.foundation.shape.CircleShape)
-                    .background(colors.surfaceContainer, androidx.compose.foundation.shape.CircleShape)
+                    .background(colors.surface, androidx.compose.foundation.shape.CircleShape)
                     .padding(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
@@ -60,7 +62,12 @@ fun SUINavBar(
         }
         return
     }
-    Box(modifier.suiComponentLayout(layout).fillMaxWidth().background(colors.surfaceContainer).windowInsetsPadding(WindowInsets.navigationBars)) {
+    val line = colors.outlineVariant.copy(alpha = 0.5f)
+    Box(
+        modifier.suiComponentLayout(layout).fillMaxWidth().background(colors.surface)
+            .drawBehind { drawRect(line, size = Size(size.width, 1.dp.toPx())) }
+            .windowInsetsPadding(WindowInsets.navigationBars),
+    ) {
         // như `flex: 1` + `gap: 8px` + lề 8px của web: các ô chia đều bề ngang, nền active phủ cả ô
         androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 8.dp)) { items, c ->
             val gap = 8.dp.roundToPx()

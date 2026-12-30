@@ -176,10 +176,10 @@ fn seed_scheme_css(m: usize, indent: &str) -> String {
 
 /// Vai trung tính (bảng N/NV) ở chế độ `m` → `(l, chroma, hue)`: `<Theme surface="neutral">` vẽ chúng trắng/xám
 /// ánh xanh (slate) cố định, không theo seed; màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
-/// Ở chế độ sáng `surfaceContainerLow` (sidebar, sheet, thẻ nổi) là trắng: các mảng lớn chỉ tách nhau bằng viền, không chồng các bậc xám.
+/// Ở chế độ sáng nền trang (`surface`) và `surfaceContainerLow` (sidebar, sheet, thẻ nổi) là trắng: các mảng lớn chỉ tách nhau bằng viền, không chồng các bậc xám.
 fn neutral_role(m: usize, name: &str, cell: Cell) -> Option<(f64, f64, f64)> {
     match cell {
-        _ if m == 0 && name == "surfaceContainerLow" => Some((1.0, 0.0, SLATE_HUE)),
+        _ if m == 0 && matches!(name, "surface" | "surfaceBright" | "surfaceContainerLow") => Some((1.0, 0.0, SLATE_HUE)),
         Tone(N | Nv, _) => seed_role(cell).map(|s| (s.l, slate_chroma(s.l), SLATE_HUE)),
         _ => None,
     }

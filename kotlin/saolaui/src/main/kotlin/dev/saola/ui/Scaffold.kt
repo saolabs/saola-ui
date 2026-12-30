@@ -61,7 +61,7 @@ fun SUIScaffold(
                 if (rail != null) Box(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Min)) { rail() }
                 if (sidebar != null && !drawerOnly) {
                     androidx.compose.foundation.layout.Column(Modifier.width(sidebarWidth.dp).fillMaxHeight().background(colors.surfaceContainerLow)) { sidebar() }
-                    Box(Modifier.width(1.dp).fillMaxHeight().background(colors.outlineVariant))
+                    Box(Modifier.width(1.dp).fillMaxHeight().background(colors.outlineVariant.copy(alpha = 0.5f)))
                 }
             }
             androidx.compose.foundation.layout.Column(Modifier.weight(1f).fillMaxHeight()) {

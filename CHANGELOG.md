@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.13 - 2026-12-30
+
+- Đổi (mọi nền tảng): `Theme surface="neutral"` nền sáng có nền trang (`surface`) màu trắng, không còn ngả xám xanh.
+- Đổi (web, iOS, Android): vạch chia giữa cột bên của `Scaffold` và trang nhạt đi một nửa; `NavRail` có vạch cùng độ đậm ở mép trong, vì rail, cột bên và trang nay cùng màu trắng. Viền thẻ và ô nhập giữ nguyên.
+- Đổi (mọi nền tảng): `NavBar` dùng nền `surface` thay cho `surfaceContainer`; thanh thường trên web, Android và macOS có vạch chia mảnh ở mép trên. iOS vẫn là kính nổi.
+
 ## 0.3.12 - 2026-12-30
 
 - Đổi (web, iOS, Android, nền sáng có `seed`): nền mục đang chọn (`secondaryContainer`: `NavItem`, `ListItem`, `Chip`, `TableRow`, nút `tonal`) mang rõ màu của seed. Trước đây gần như không màu, đặt trên rail xám trông như một ô xám.

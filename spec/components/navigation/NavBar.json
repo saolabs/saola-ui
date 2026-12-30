@@ -28,7 +28,7 @@
   ],
   "tokens": {
     "height": 64,
-    "container": "color.surfaceContainer"
+    "container": "color.surface"
   },
   "a11y": {
     "minTarget": 0,

@@ -13,7 +13,8 @@
   width: var(--sui-sidebar-w, 280px);
   overflow: hidden;
   background-color: var(--sui-color-surface-container-low);
-  border-inline-end: 1px solid var(--sui-color-outline-variant);
+  /* vạch chia mảng lớn: nhạt hơn viền thẻ và ô nhập */
+  border-inline-end: 1px solid color-mix(in srgb, var(--sui-color-outline-variant) 50%, transparent);
 }
 
 .sui-scaffold__scrim { display: none; }

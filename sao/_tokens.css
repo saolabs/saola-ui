@@ -437,9 +437,9 @@
 }
 
 .sui-theme[data-surface="neutral"][data-mode="light"], .sui-theme[data-surface="neutral"][data-mode="system"] {
-  --sui-color-surface: oklch(0.9828 0.006 255);
+  --sui-color-surface: oklch(1 0 255);
   --sui-color-surface-dim: oklch(0.8879 0.015 255);
-  --sui-color-surface-bright: oklch(0.9828 0.006 255);
+  --sui-color-surface-bright: oklch(1 0 255);
   --sui-color-surface-container-lowest: oklch(1 0 255);
   --sui-color-surface-container-low: oklch(1 0 255);
   --sui-color-surface-container: oklch(0.9483 0.006 255);

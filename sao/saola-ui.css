@@ -395,7 +395,8 @@
   width: var(--sui-sidebar-w, 280px);
   overflow: hidden;
   background-color: var(--sui-color-surface-container-low);
-  border-inline-end: 1px solid var(--sui-color-outline-variant);
+  /* vạch chia mảng lớn: nhạt hơn viền thẻ và ô nhập */
+  border-inline-end: 1px solid color-mix(in srgb, var(--sui-color-outline-variant) 50%, transparent);
 }
 
 .sui-scaffold__scrim { display: none; }
@@ -530,6 +531,7 @@
   height: 100%;
   padding: 12px 0;
   background-color: var(--sui-color-surface);
+  border-inline-end: 1px solid color-mix(in srgb, var(--sui-color-outline-variant) 50%, transparent);
 }
 
 .sui-nav-rail__items { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: 1; }
@@ -547,10 +549,10 @@
   height: 64px;
   padding-bottom: env(safe-area-inset-bottom);
   box-sizing: content-box;
-  background-color: var(--sui-color-surface-container);
+  background-color: var(--sui-color-surface);
 }
 
-.sui-nav-bar:not(.sui-nav-bar--floating) { gap: 8px; padding-inline: 8px; }
+.sui-nav-bar:not(.sui-nav-bar--floating) { gap: 8px; padding-inline: 8px; border-top: 1px solid color-mix(in srgb, var(--sui-color-outline-variant) 50%, transparent); }
 
 .sui-nav-bar > * { flex: 1; }
 
@@ -567,7 +569,7 @@
   padding: 4px;
   box-sizing: border-box;
   border-radius: 9999px;
-  background-color: color-mix(in srgb, var(--sui-color-surface-container) 88%, transparent);
+  background-color: color-mix(in srgb, var(--sui-color-surface) 88%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
