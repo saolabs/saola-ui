@@ -73,3 +73,17 @@ fn wcag_contrast_pairs_and_glass_tint_hold() {
         }
     }
 }
+
+/// Mục đang chọn (`secondaryContainer`) phải mang màu seed, không được nhạt tới mức thành xám trên rail/sidebar.
+#[test]
+fn selected_container_keeps_the_seed_colour_and_neutral_sidebar_is_white() {
+    let css = include_str!("../sao/_tokens.css");
+    let chroma: f64 = css
+        .lines()
+        .find_map(|l| l.trim().strip_prefix("--sui-color-secondary-container: oklch(from var(--sui-seed) "))
+        .and_then(|v| v.split(' ').nth(1))
+        .and_then(|c| c.parse().ok())
+        .expect("light seeded secondary-container");
+    assert!(chroma >= 0.03, "secondary-container chroma {chroma} reads as grey");
+    assert_eq!(saola_ui::tokens::color_with_surface("light", "neutral", "surfaceContainerLow"), "#ffffff");
+}

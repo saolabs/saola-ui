@@ -202,7 +202,7 @@ pub fn neutral_color(mode: &str, role: &str) -> Option<&'static str> {
         ("light", "surfaceDim") => Some("#d4dbe4"),
         ("light", "surfaceBright") => Some("#f7fafd"),
         ("light", "surfaceContainerLowest") => Some("#ffffff"),
-        ("light", "surfaceContainerLow") => Some("#f1f4f8"),
+        ("light", "surfaceContainerLow") => Some("#ffffff"),
         ("light", "surfaceContainer") => Some("#ebeef2"),
         ("light", "surfaceContainerHigh") => Some("#e5e8ec"),
         ("light", "surfaceContainerHighest") => Some("#e0e3e6"),

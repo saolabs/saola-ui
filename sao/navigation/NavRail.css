@@ -6,7 +6,7 @@
   width: 80px;
   height: 100%;
   padding: 12px 0;
-  background-color: var(--sui-color-surface-container);
+  background-color: var(--sui-color-surface);
 }
 
 .sui-nav-rail__items { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: 1; }

@@ -49,7 +49,7 @@ fun SUINavRail(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.suiComponentLayout(layout).width(if (compact) 56.dp else 80.dp).fillMaxHeight().background(colors.surfaceContainer).padding(vertical = 12.dp),
+        modifier = modifier.suiComponentLayout(layout).width(if (compact) 56.dp else 80.dp).fillMaxHeight().background(colors.surface).padding(vertical = 12.dp),
     ) {
         if (header != null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { header() }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }

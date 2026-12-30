@@ -141,6 +141,16 @@ fn seed_role(cell: Cell) -> Option<SeedRole> {
     })
 }
 
+/// Nền nhấn ở chế độ sáng `(l, chroma)`. `secondaryContainer` là nền mục đang chọn (NavItem, ListItem, Chip, TableRow): phải
+/// đủ sắc độ để nhận ra là màu của seed; gần như không màu (0.008) thì trên rail/sidebar xám nó thành một ô xám bẩn.
+fn light_container(name: &str) -> Option<(f64, f64)> {
+    match name {
+        "primaryContainer" => Some((0.955, 0.008)),
+        "secondaryContainer" => Some((0.93, 0.035)),
+        _ => None,
+    }
+}
+
 fn seed_scheme_css(m: usize, indent: &str) -> String {
     let mut out = String::new();
     for (name, cells) in COLOR_ROLES {
@@ -149,8 +159,8 @@ fn seed_scheme_css(m: usize, indent: &str) -> String {
             out.push_str(&format!("{indent}--sui-color-primary: oklch(from var(--sui-seed) clamp(0.45, l, 0.64) clamp(0.12, c, 0.25) h);\n"));
             continue;
         }
-        if m == 0 && matches!(*name, "primaryContainer" | "secondaryContainer") {
-            out.push_str(&format!("{indent}--sui-color-{}: oklch(from var(--sui-seed) 0.955 0.008 h);\n", kebab(name)));
+        if m == 0 && let Some((l, c)) = light_container(name) {
+            out.push_str(&format!("{indent}--sui-color-{}: oklch(from var(--sui-seed) {l} {c} h);\n", kebab(name)));
             continue;
         }
         let Some(s) = seed_role(cells[m]) else { continue };
@@ -166,8 +176,10 @@ fn seed_scheme_css(m: usize, indent: &str) -> String {
 
 /// Vai trung tính (bảng N/NV) ở chế độ `m` → `(l, chroma, hue)`: `<Theme surface="neutral">` vẽ chúng trắng/xám
 /// ánh xanh (slate) cố định, không theo seed; màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
-fn neutral_role(cell: Cell) -> Option<(f64, f64, f64)> {
+/// Ở chế độ sáng `surfaceContainerLow` (sidebar, sheet, thẻ nổi) là trắng: các mảng lớn chỉ tách nhau bằng viền, không chồng các bậc xám.
+fn neutral_role(m: usize, name: &str, cell: Cell) -> Option<(f64, f64, f64)> {
     match cell {
+        _ if m == 0 && name == "surfaceContainerLow" => Some((1.0, 0.0, SLATE_HUE)),
         Tone(N | Nv, _) => seed_role(cell).map(|s| (s.l, slate_chroma(s.l), SLATE_HUE)),
         _ => None,
     }
@@ -183,7 +195,7 @@ fn slate_chroma(l: f64) -> f64 {
 fn neutral_scheme_css(m: usize, indent: &str) -> String {
     let mut out = String::new();
     for (name, cells) in COLOR_ROLES {
-        if let Some((l, c, h)) = neutral_role(cells[m]) {
+        if let Some((l, c, h)) = neutral_role(m, name, cells[m]) {
             out.push_str(&format!("{indent}--sui-color-{}: oklch({l} {c} {h});\n", kebab(name)));
         }
     }
@@ -197,7 +209,7 @@ fn neutral_scheme_native(kotlin: bool) -> String {
         out.push_str(&if kotlin { format!("        {m} -> SUIColorScheme(\n") } else { format!("        case {m}:\n            return SUIColorScheme(\n") });
         for (i, (name, cells)) in COLOR_ROLES.iter().enumerate() {
             let comma = if i + 1 < COLOR_ROLES.len() { "," } else { "" };
-            let v = match neutral_role(cells[m]) {
+            let v = match neutral_role(m, name, cells[m]) {
                 Some((l, c, h)) => format!("SUIOklch.color({l:?}, {c:?}, {h:?})"),
                 None => if kotlin { name.to_string() } else { format!("self.{name}") },
             };
@@ -321,8 +333,8 @@ fn seed_scheme_native(kotlin: bool) -> String {
                 } else {
                     "o(min(max(s.l, 0.45), 0.64), min(max(seedC, 0.12), 0.25), 0.0)".to_string()
                 }
-            } else if m == 0 && matches!(*name, "primaryContainer" | "secondaryContainer") {
-                "o(0.955, 0.008, 0.0)".to_string()
+            } else if m == 0 && let Some((l, c)) = light_container(name) {
+                format!("o({l:?}, {c:?}, 0.0)")
             } else {
                 match seed_role(cells[m]) {
                     Some(s) => {
@@ -698,7 +710,7 @@ pub fn gen_tokens_rust(tokens: &BTreeMap<String, Value>) -> String {
     out.push_str("pub fn neutral_color(mode: &str, role: &str) -> Option<&'static str> {\n    match (mode, role) {\n");
     for (m, scheme) in MODES.iter().enumerate() {
         for (name, cells) in COLOR_ROLES {
-            if let Some(lch) = neutral_role(cells[m]) {
+            if let Some(lch) = neutral_role(m, name, cells[m]) {
                 out.push_str(&format!("        ({scheme:?}, {name:?}) => Some({:?}),\n", oklch_hex(lch)));
             }
         }
