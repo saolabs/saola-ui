@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.12 - 2026-12-30
 
 - Đổi (web, iOS, Android, nền sáng có `seed`): nền mục đang chọn (`secondaryContainer`: `NavItem`, `ListItem`, `Chip`, `TableRow`, nút `tonal`) mang rõ màu của seed. Trước đây gần như không màu, đặt trên rail xám trông như một ô xám.
 - Đổi (mọi nền tảng): `Theme surface="neutral"` nền sáng có `surfaceContainerLow` màu trắng, nên cột bên của `Scaffold`, sheet, `Footer` và khối mã không còn xám.
