@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.15 - 2026-12-31
+
+- Sửa (Android): `Select` đặt trong `Row` rộng theo nội dung như web và iOS. Trước đây nó giãn hết hàng, nên với `shrink="0"` các ô bên cạnh mất chỗ hoặc tràn khỏi màn hình.
+- Sửa (Android): `Link external` với đường dẫn của site (`href('web.home.terms')`) nay mở được; trước đây bấm vào không có gì xảy ra. Cần saola-native 0.4.15 để trang đó mở bằng trình duyệt.
+
 ## 0.3.14 - 2026-12-31
 
 - Đổi (mọi nền tảng): `Theme surface="neutral"` dùng đúng thang slate cho cả nền sáng và tối, để màn vẽ bằng saola-ui khớp màn viết tay cùng app. Nền sáng: trang `#f8fafc`; rail, cột bên, thẻ, ô nhập, menu và hộp thoại trắng; viền và vạch chia `#e2e8f0`; chữ `#0f172a`/`#475569`. Nền tối: trang `#0b1120`, thẻ `#111827`, viền `#1e293b`.

@@ -25,6 +25,26 @@ class LayoutPropsTest {
         assertEquals(188f, sol.frames[2].w, 0.5f)
     }
 
+    /** Hàng ngày / tháng / năm: ô `Select` không co, không cho bề rộng, phải ôm nội dung thì tháng mới có chỗ và năm không tràn. */
+    @Test
+    fun selectThatHugsLeavesRoomForItsSiblings() {
+        fun row(day: Float) = suiSolveFlexLayout(
+            axis = SUIAxis.HORIZONTAL, availableMain = 330f, availableCross = null, padding = SUIEdgeInsetsPx(), gap = 4f,
+            align = SUIAlign.CENTER, justify = SUIJustify.START,
+            children = listOf(
+                SUILayoutChildInput(SUILayoutProps.create(shrink = 0.0)) { _, _ -> day to 68f },
+                SUILayoutChildInput(SUILayoutProps.create(grow = 1.0)) { _, _ -> 70f to 68f },
+                SUILayoutChildInput(SUILayoutProps.create(width = "78", grow = 1.0, shrink = 0.0)) { _, _ -> 78f to 68f },
+            ),
+        ).frames
+        val hugged = row(72f)
+        assertEquals(72f, hugged[0].w, 0.5f)
+        assertEquals(330f, hugged[2].x + hugged[2].w, 0.5f)
+        assertEquals("giãn hết hàng thì ô tháng mất chỗ", 0f, row(330f)[1].w, 0.5f)
+        // dấu này không được lọt vào so sánh với Default: thành phần ngoài hàng ngang vẫn giãn như cũ
+        assertEquals(true, SUILayoutProps.Default.copy(hugsInRow = true).scaled(2f).hugsInRow)
+    }
+
     @Test
     fun twoPassLayoutWeightedShrinkWithMinFreeze() {
         val sol = suiSolveFlexLayout(

@@ -115,6 +115,8 @@ data class SUILayoutProps(
     val offsetY: Float = 0f,
     val hidden: Boolean = false,
     val order: Int = 0,
+    /** Thành phần tự giãn hết bề ngang (`Select`) nhưng trong hàng ngang ôm nội dung, như web. */
+    internal val hugsInRow: Boolean = false,
 ) {
     companion object {
         val Default = SUILayoutProps()
@@ -566,6 +568,11 @@ fun SUIFlexLayout(
                 // dò cỡ trong khung của cha khi có (vùng cuộn con không chịu chiều cao vô hạn)
                 val mw = w?.roundToInt() ?: if (constraints.hasBoundedWidth) constraints.maxWidth else Int.MAX_VALUE
                 val mh = h?.roundToInt() ?: if (constraints.hasBoundedHeight) constraints.maxHeight else Int.MAX_VALUE
+                // con tự giãn hết bề ngang thì đo thử ra cả hàng: lấy bề rộng nội dung
+                if (axis == SUIAxis.HORIZONTAL && w == null && propsList[i].hugsInRow) {
+                    val hug = min(mw, measurables[i].maxIntrinsicWidth(mh))
+                    return@SUILayoutChildInput hug.toFloat() to measurables[i].measure(Constraints(hug, hug, 0, mh)).height.toFloat()
+                }
                 val placeable = measurables[i].measure(Constraints(0, mw, 0, mh))
                 placeable.width.toFloat() to placeable.height.toFloat()
             }

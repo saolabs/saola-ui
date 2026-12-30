@@ -35,7 +35,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -57,7 +56,6 @@ fun SUILink(
     content: (@Composable () -> Unit)? = null,
 ) {
     val theme = LocalSUITheme.current
-    val uriHandler = LocalUriHandler.current
     val color = if (disabled) theme.colors.onSurface.copy(alpha = 0.45f) else theme.colors.primary
 
     val mod = modifier
@@ -65,7 +63,7 @@ fun SUILink(
         .clickable(enabled = !disabled) {
             onClick?.invoke()
             if (external) {
-                runCatching { uriHandler.openUri(to) }
+                SaolaRouter.open(to)
             } else {
                 SaolaRouter.go(to, params)
             }

@@ -54,7 +54,7 @@ fun SUISelect(
     // report(nhãn mới, nhãn cũ): nhãn cũ chỉ xoá khi vẫn đang là nhãn hiện tại (mục khác đã báo trước thì giữ)
     val registry = remember { SUISelectScope(false, {}) { now, was -> if (now != null) current = now else if (current == was) current = null } }
     CompositionLocalProvider(LocalSUISelect provides registry) { content() }
-    androidx.compose.foundation.layout.Column(modifier.suiComponentLayout(layout).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    androidx.compose.foundation.layout.Column(modifier.suiComponentLayout(layout.copy(hugsInRow = true)).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (label.isNotEmpty()) Text(label, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant))
         Box {
             androidx.compose.foundation.layout.Column(
