@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.14 - 2026-12-31
+
+- Đổi (mọi nền tảng): `Theme surface="neutral"` dùng đúng thang slate cho cả nền sáng và tối, để màn vẽ bằng saola-ui khớp màn viết tay cùng app. Nền sáng: trang `#f8fafc`; rail, cột bên, thẻ, ô nhập, menu và hộp thoại trắng; viền và vạch chia `#e2e8f0`; chữ `#0f172a`/`#475569`. Nền tối: trang `#0b1120`, thẻ `#111827`, viền `#1e293b`.
+- Đổi (mọi nền tảng): `NavRail` và `NavBar` dùng nền `surfaceContainerLow` như cột bên của `Scaffold`; vạch chia lấy trọn `outlineVariant` (0.3.13 pha nhạt một nửa).
+- Đổi (web, iOS, Android): `Menu`, `Modal`, `Alert`, `Loading`, danh sách của `Select` (Android) dùng nền `surfaceContainerLow`; `Card outlined` và mục đang chọn của `Segment` dùng `surfaceContainerLowest`.
+- Đổi (web, iOS, Android, nền sáng có `seed`): nền mục đang chọn (`secondaryContainer`) nhạt hơn, vẫn mang màu của seed.
+
 ## 0.3.13 - 2026-12-30
 
 - Đổi (mọi nền tảng): `Theme surface="neutral"` nền sáng có nền trang (`surface`) màu trắng, không còn ngả xám xanh.

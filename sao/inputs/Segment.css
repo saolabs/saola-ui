@@ -2,4 +2,4 @@
 
 .sui-segment__item { display: inline-flex; flex: 1 0 auto; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border: 0; border-radius: 9999px; background: none; color: var(--sui-color-on-surface-variant); font-family: var(--sui-font-sans); font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 
-.sui-segment__item--selected { background-color: var(--sui-color-surface); color: var(--sui-color-on-surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.sui-segment__item--selected { background-color: var(--sui-color-surface-container-lowest); color: var(--sui-color-on-surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }

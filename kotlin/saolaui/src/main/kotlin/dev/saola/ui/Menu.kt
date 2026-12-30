@@ -76,7 +76,7 @@ fun SUIMenu(
                 if (caret) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-down", size = 15.0, color = "inherit") }
             }
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = colors.surfaceContainer) {
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = colors.surfaceContainerLow) {
             CompositionLocalProvider(LocalSUIMenuClose provides { expanded = false }, LocalSUIInFlexLayout provides false) { content() }
         }
     }

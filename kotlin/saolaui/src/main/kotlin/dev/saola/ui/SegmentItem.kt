@@ -49,7 +49,7 @@ fun SUISegmentItem(
     val colors = LocalSUITheme.current.colors
     val fg = if (selected) colors.onSurface else colors.onSurfaceVariant
     var mod = modifier.suiComponentLayout(layout)
-    if (selected) mod = mod.shadow(1.dp, CircleShape).background(colors.surface, CircleShape)
+    if (selected) mod = mod.shadow(1.dp, CircleShape).background(colors.surfaceContainerLowest, CircleShape)
     Row(
         mod.clip(CircleShape).selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,

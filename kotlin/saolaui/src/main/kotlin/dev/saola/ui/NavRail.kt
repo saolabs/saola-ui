@@ -50,11 +50,11 @@ fun SUINavRail(
     content: @Composable () -> Unit,
 ) {
     val colors = LocalSUITheme.current.colors
-    val line = colors.outlineVariant.copy(alpha = 0.5f)
+    val line = colors.outlineVariant
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.suiComponentLayout(layout).width(if (compact) 56.dp else 80.dp).fillMaxHeight().background(colors.surface)
+        modifier = modifier.suiComponentLayout(layout).width(if (compact) 56.dp else 80.dp).fillMaxHeight().background(colors.surfaceContainerLow)
             .drawBehind {
                 val w = 1.dp.toPx()
                 drawRect(line, Offset(if (layoutDirection == LayoutDirection.Ltr) size.width - w else 0f, 0f), Size(w, size.height))

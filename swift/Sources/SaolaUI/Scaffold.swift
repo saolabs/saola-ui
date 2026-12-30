@@ -62,7 +62,7 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                             sidebar()
                                 .frame(width: sidebarWidth, height: geo.size.height, alignment: .top)
                                 .background(colors.surfaceContainerLow)
-                                .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant.opacity(0.5)).frame(width: 1) }
+                                .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant).frame(width: 1) }
                         }
                     }
                     VStack(spacing: 0) {

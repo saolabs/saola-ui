@@ -54,7 +54,7 @@ fun SUILoading(
     if (duration > 0) LaunchedEffect(Unit) { kotlinx.coroutines.delay(duration.toLong()); onClose() }
     Dialog(onDismissRequest = {}, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Row(
-            modifier.suiComponentLayout(layout).background(colors.surfaceContainerHigh, RoundedCornerShape(16.dp)).padding(24.dp),
+            modifier.suiComponentLayout(layout).background(colors.surfaceContainerLow, RoundedCornerShape(16.dp)).padding(24.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {

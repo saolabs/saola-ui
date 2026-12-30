@@ -54,7 +54,7 @@ fun SUINavBar(
                 // NavItem Compose cao ~60dp (chỉ báo 32 + nhãn): viên thuốc 64dp, chỉ chừa lề ngang
                 Modifier.fillMaxWidth().height(64.dp)
                     .shadow(8.dp, androidx.compose.foundation.shape.CircleShape)
-                    .background(colors.surface, androidx.compose.foundation.shape.CircleShape)
+                    .background(colors.surfaceContainerLow, androidx.compose.foundation.shape.CircleShape)
                     .padding(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
@@ -62,9 +62,9 @@ fun SUINavBar(
         }
         return
     }
-    val line = colors.outlineVariant.copy(alpha = 0.5f)
+    val line = colors.outlineVariant
     Box(
-        modifier.suiComponentLayout(layout).fillMaxWidth().background(colors.surface)
+        modifier.suiComponentLayout(layout).fillMaxWidth().background(colors.surfaceContainerLow)
             .drawBehind { drawRect(line, size = Size(size.width, 1.dp.toPx())) }
             .windowInsetsPadding(WindowInsets.navigationBars),
     ) {

@@ -29,8 +29,8 @@ public struct SUINavBar<Content: View>: View {
             HStack(spacing: 0) { content() }
                 .frame(maxWidth: .infinity)
                 .frame(height: 64)
-                .background(colors.surface.ignoresSafeArea(edges: .bottom))
-                .overlay(alignment: .top) { colors.outlineVariant.opacity(0.5).frame(height: 1) }
+                .background(colors.surfaceContainerLow.ignoresSafeArea(edges: .bottom))
+                .overlay(alignment: .top) { colors.outlineVariant.frame(height: 1) }
                 .suiLayout(layout)
         }
     }

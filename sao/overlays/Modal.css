@@ -4,7 +4,7 @@
 
 .sui-overlay__scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.32); animation: sui-fade 0.2s; }
 
-.sui-modal { position: relative; display: flex; flex-direction: column; width: min(560px, calc(100% - 48px)); max-height: calc(100% - 48px); border-radius: 28px; box-sizing: border-box; background-color: var(--sui-color-surface-container-high); color: var(--sui-color-on-surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); animation: sui-pop 0.2s; }
+.sui-modal { position: relative; display: flex; flex-direction: column; width: min(560px, calc(100% - 48px)); max-height: calc(100% - 48px); border-radius: 28px; box-sizing: border-box; background-color: var(--sui-color-surface-container-low); color: var(--sui-color-on-surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); animation: sui-pop 0.2s; }
 
 .sui-overlay--sheet .sui-modal { width: min(640px, 100%); max-height: 90%; border-radius: 28px 28px 0 0; background-color: var(--sui-color-surface-container-low); animation: sui-rise 0.25s; }
 

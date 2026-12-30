@@ -36,7 +36,7 @@ public struct SUICard<Content: View>: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         // bóng trên hình nền, không trên nội dung (shadow sau background làm chữ nhòe)
-        .background(shape.fill(variant == "filled" ? colors.surfaceContainerHighest : variant == "outlined" ? colors.surface : colors.surfaceContainerLow)
+        .background(shape.fill(variant == "filled" ? colors.surfaceContainerHighest : variant == "outlined" ? colors.surfaceContainerLowest : colors.surfaceContainerLow)
             .shadow(color: variant == "elevated" ? .black.opacity(0.12) : .clear, radius: 2, y: 1))
         .overlay { if variant == "outlined" { shape.stroke(colors.outlineVariant, lineWidth: 1) } }
         .suiLayout(layout)

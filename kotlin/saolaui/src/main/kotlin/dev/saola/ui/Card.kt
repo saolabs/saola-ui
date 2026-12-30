@@ -43,7 +43,7 @@ fun SUICard(
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
     val bg = when (variant) {
         "filled" -> colors.surfaceContainerHighest
-        "outlined" -> colors.surface
+        "outlined" -> colors.surfaceContainerLowest
         else -> colors.surfaceContainerLow
     }
     var mod = modifier.suiComponentLayout(layout).fillMaxWidth()

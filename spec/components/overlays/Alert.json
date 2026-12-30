@@ -46,7 +46,7 @@
     "enabled"
   ],
   "tokens": {
-    "container": "color.surfaceContainerHigh",
+    "container": "color.surfaceContainerLow",
     "shape": "shape.radius.xl",
     "destructive": "nút xác nhận màu color.error"
   },

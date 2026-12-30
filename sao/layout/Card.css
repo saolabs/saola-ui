@@ -4,7 +4,7 @@
 
 .sui-card--filled { background-color: var(--sui-color-surface-container-highest); }
 
-.sui-card--outlined { background-color: var(--sui-color-surface); border: 1px solid var(--sui-color-outline-variant); }
+.sui-card--outlined { background-color: var(--sui-color-surface-container-lowest); border: 1px solid var(--sui-color-outline-variant); }
 
 .sui-card__head { display: flex; flex-direction: column; gap: 2px; }
 

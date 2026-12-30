@@ -35,7 +35,7 @@
   ],
   "tokens": {
     "width": 80,
-    "container": "color.surface"
+    "container": "color.surfaceContainerLow"
   },
   "a11y": {
     "minTarget": 0,

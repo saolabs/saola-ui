@@ -70,7 +70,7 @@ fun SUIModal(
     if (variant == "dialog") {
         // như web: min(560px, 100% - 48px)
         Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.padding(horizontal = 24.dp).widthIn(max = 560.dp).background(colors.surfaceContainerHigh, RoundedCornerShape(28.dp))) { panel() }
+            Box(Modifier.padding(horizontal = 24.dp).widthIn(max = 560.dp).background(colors.surfaceContainerLow, RoundedCornerShape(28.dp))) { panel() }
         }
     } else {
         ModalBottomSheet(

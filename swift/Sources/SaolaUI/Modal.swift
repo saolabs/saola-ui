@@ -49,7 +49,7 @@ public struct SUIModal<Content: View>: View {
                         panel(colors)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: 560)
-                            .background(colors.surfaceContainerHigh, in: RoundedRectangle(cornerRadius: 28))
+                            .background(colors.surfaceContainerLow, in: RoundedRectangle(cornerRadius: 28))
                             .padding(24)
                     }
                 }

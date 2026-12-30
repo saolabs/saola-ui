@@ -141,12 +141,12 @@ fn seed_role(cell: Cell) -> Option<SeedRole> {
     })
 }
 
-/// Nền nhấn ở chế độ sáng `(l, chroma)`. `secondaryContainer` là nền mục đang chọn (NavItem, ListItem, Chip, TableRow): phải
-/// đủ sắc độ để nhận ra là màu của seed; gần như không màu (0.008) thì trên rail/sidebar xám nó thành một ô xám bẩn.
+/// Nền nhấn ở chế độ sáng `(l, chroma)`. `secondaryContainer` là nền mục đang chọn (NavItem, ListItem, Chip, TableRow): nhạt
+/// nhưng phải còn sắc của seed; gần như không màu (0.008) thì nó thành một ô xám bẩn. Với seed `#ff5a36` là `#fff1ee`.
 fn light_container(name: &str) -> Option<(f64, f64)> {
     match name {
         "primaryContainer" => Some((0.955, 0.008)),
-        "secondaryContainer" => Some((0.93, 0.035)),
+        "secondaryContainer" => Some((0.9683, 0.0157)),
         _ => None,
     }
 }
@@ -174,15 +174,53 @@ fn seed_scheme_css(m: usize, indent: &str) -> String {
     out
 }
 
-/// Vai trung tính (bảng N/NV) ở chế độ `m` → `(l, chroma, hue)`: `<Theme surface="neutral">` vẽ chúng trắng/xám
-/// ánh xanh (slate) cố định, không theo seed; màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
-/// Ở chế độ sáng nền trang (`surface`) và `surfaceContainerLow` (sidebar, sheet, thẻ nổi) là trắng: các mảng lớn chỉ tách nhau bằng viền, không chồng các bậc xám.
+/// Vai trung tính của `<Theme surface="neutral">` ở chế độ sáng và tối: thang slate cố định, không theo seed.
+/// Nền trang (`surface`) xám rất nhạt; rail, sidebar, thẻ, menu, hộp thoại (`surfaceContainerLowest`/`Low`) trắng, tách bằng viền `outlineVariant`.
+const NEUTRAL: &[(&str, [&str; 2])] = &[
+    ("surface", ["#f8fafc", "#0b1120"]),
+    ("surfaceDim", ["#e2e8f0", "#0b1120"]),
+    ("surfaceBright", ["#f8fafc", "#334155"]),
+    ("surfaceContainerLowest", ["#ffffff", "#111827"]),
+    ("surfaceContainerLow", ["#ffffff", "#0f172a"]),
+    ("surfaceContainer", ["#f1f5f9", "#1e293b"]),
+    ("surfaceContainerHigh", ["#f1f5f9", "#1e293b"]),
+    ("surfaceContainerHighest", ["#e2e8f0", "#334155"]),
+    ("onSurface", ["#0f172a", "#e2e8f0"]),
+    ("onSurfaceVariant", ["#475569", "#cbd5e1"]),
+    ("outline", ["#64748b", "#94a3b8"]),
+    ("outlineVariant", ["#e2e8f0", "#1e293b"]),
+    ("inverseSurface", ["#1e293b", "#e2e8f0"]),
+    ("inverseOnSurface", ["#f1f5f9", "#1e293b"]),
+];
+
+/// Vai trung tính (bảng N/NV) ở chế độ `m` → `(l, chroma, hue)`; màu seed chỉ còn ở các vai nhấn (primary, secondary, tertiary, container).
 fn neutral_role(m: usize, name: &str, cell: Cell) -> Option<(f64, f64, f64)> {
+    if m < 2 {
+        return NEUTRAL.iter().find(|(role, _)| *role == name).map(|(_, hex)| hex_oklch(hex[m]));
+    }
     match cell {
-        _ if m == 0 && matches!(name, "surface" | "surfaceBright" | "surfaceContainerLow") => Some((1.0, 0.0, SLATE_HUE)),
         Tone(N | Nv, _) => seed_role(cell).map(|s| (s.l, slate_chroma(s.l), SLATE_HUE)),
         _ => None,
     }
+}
+
+/// `#rrggbb` → OKLCH, làm tròn vừa đủ để `oklch_hex` trả lại đúng mã màu.
+fn hex_oklch(hex: &str) -> (f64, f64, f64) {
+    let rgb = hct::Rgb::from_hex(hex).expect("hex");
+    let lin = |c: u8| {
+        let c = f64::from(c) / 255.0;
+        if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }
+    };
+    let (r, g, b) = (lin(rgb.r), lin(rgb.g), lin(rgb.b));
+    let l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b).cbrt();
+    let m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b).cbrt();
+    let s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b).cbrt();
+    let a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    let bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    let round = |x: f64, k: f64| (x * k).round() / k;
+    let c = round(a.hypot(bb), 1e4);
+    let h = if c == 0.0 { 0.0 } else { round(bb.atan2(a).to_degrees().rem_euclid(360.0), 10.0) };
+    (round(0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1e4), c, h)
 }
 
 const SLATE_HUE: f64 = 255.0;

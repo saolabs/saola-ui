@@ -30,7 +30,7 @@
     "enabled"
   ],
   "tokens": {
-    "container": "color.surfaceContainerHigh",
+    "container": "color.surfaceContainerLow",
     "scrim": "đen 32%, chặn chạm"
   },
   "a11y": {

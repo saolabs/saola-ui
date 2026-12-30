@@ -74,9 +74,10 @@ fn wcag_contrast_pairs_and_glass_tint_hold() {
     }
 }
 
-/// Mục đang chọn (`secondaryContainer`) phải mang màu seed, không được nhạt tới mức thành xám trên rail/sidebar.
+/// Mục đang chọn (`secondaryContainer`) phải còn màu seed, không nhạt tới mức thành xám. `surface="neutral"`: nền trang rất nhạt,
+/// rail/sidebar/thẻ/menu trắng, một màu viền, và đổi qua OKLCH rồi về vẫn đúng mã màu.
 #[test]
-fn selected_container_keeps_the_seed_colour_and_neutral_surfaces_are_white() {
+fn selected_container_keeps_the_seed_colour_and_neutral_palette_is_exact() {
     let css = include_str!("../sao/_tokens.css");
     let chroma: f64 = css
         .lines()
@@ -84,8 +85,17 @@ fn selected_container_keeps_the_seed_colour_and_neutral_surfaces_are_white() {
         .and_then(|v| v.split(' ').nth(1))
         .and_then(|c| c.parse().ok())
         .expect("light seeded secondary-container");
-    assert!(chroma >= 0.03, "secondary-container chroma {chroma} reads as grey");
-    for role in ["surface", "surfaceContainerLow"] {
-        assert_eq!(saola_ui::tokens::color_with_surface("light", "neutral", role), "#ffffff", "{role}");
+    assert!(chroma >= 0.015, "secondary-container chroma {chroma} reads as grey");
+    for (role, light, dark) in [
+        ("surface", "#f8fafc", "#0b1120"),
+        ("surfaceContainerLowest", "#ffffff", "#111827"),
+        ("surfaceContainerLow", "#ffffff", "#0f172a"),
+        ("surfaceContainerHigh", "#f1f5f9", "#1e293b"),
+        ("onSurface", "#0f172a", "#e2e8f0"),
+        ("onSurfaceVariant", "#475569", "#cbd5e1"),
+        ("outlineVariant", "#e2e8f0", "#1e293b"),
+    ] {
+        assert_eq!(saola_ui::tokens::color_with_surface("light", "neutral", role), light, "{role}");
+        assert_eq!(saola_ui::tokens::color_with_surface("dark", "neutral", role), dark, "{role}");
     }
 }

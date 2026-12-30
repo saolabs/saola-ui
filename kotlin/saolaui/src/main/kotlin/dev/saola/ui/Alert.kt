@@ -58,7 +58,7 @@ fun SUIAlert(
     AlertDialog(
         onDismissRequest = onCancel,
         modifier = modifier.suiComponentLayout(layout),
-        containerColor = colors.surfaceContainerHigh,
+        containerColor = colors.surfaceContainerLow,
         title = if (title.isEmpty()) null else ({ Text(title, style = suiTextStyle(24f, 32f, 400, colors.onSurface)) }),
         text = if (message.isEmpty()) null else ({ Text(message, style = suiTextStyle(14f, 20f, 400, colors.onSurfaceVariant)) }),
         confirmButton = {

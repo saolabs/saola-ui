@@ -48,7 +48,7 @@
     "enabled"
   ],
   "tokens": {
-    "container": "color.surfaceContainer",
+    "container": "color.surfaceContainerLow",
     "shape": "shape.radius.xs",
     "trigger": "IconButton theo icon; có label thì nút chữ"
   },

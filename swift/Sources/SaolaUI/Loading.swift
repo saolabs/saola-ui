@@ -30,7 +30,7 @@ public struct SUILoading: View {
                         }
                     }
                     .padding(24)
-                    .background(colors.surfaceContainerHigh, in: RoundedRectangle(cornerRadius: 16))
+                    .background(colors.surfaceContainerLow, in: RoundedRectangle(cornerRadius: 16))
                     .suiLayout(layout)
                 }
                 .interactiveDismissDisabled()

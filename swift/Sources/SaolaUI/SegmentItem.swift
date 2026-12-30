@@ -28,7 +28,7 @@ public struct SUISegmentItem: View {
             .padding(.horizontal, 4)
             .foregroundStyle(selected ? colors.onSurface : colors.onSurfaceVariant)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Capsule().fill(selected ? colors.surface : Color.clear).shadow(color: selected ? .black.opacity(0.12) : .clear, radius: 2, y: 1))
+            .background(Capsule().fill(selected ? colors.surfaceContainerLowest : Color.clear).shadow(color: selected ? .black.opacity(0.12) : .clear, radius: 2, y: 1))
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

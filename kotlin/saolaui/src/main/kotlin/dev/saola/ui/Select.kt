@@ -75,7 +75,7 @@ fun SUISelect(
                 onDismissRequest = { expanded = false },
                 // rộng bằng ô (Material mặc định co theo chữ dài nhất)
                 modifier = Modifier.width(with(androidx.compose.ui.platform.LocalDensity.current) { fieldW.toDp() }),
-                containerColor = colors.surfaceContainer,
+                containerColor = colors.surfaceContainerLow,
             ) {
                 val scope = SUISelectScope(true, { v -> expanded = false; onChange(v) }) { _, _ -> }
                 CompositionLocalProvider(LocalSUISelect provides scope) { content() }
