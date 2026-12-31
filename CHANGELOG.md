@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 - 2027-01-01
+
+- Sửa (web SSR): bọc `@slot('trailing')` của `SectionHeader` trong phần tử `<span>` và thay `Math.min`/`Math.max`/`Math.round` ở `ProgressRing` bằng phép so sánh chuẩn để biên dịch sạch sang MiniJinja SSR.
+
 ## 0.4.0 - 2027-01-01
 
 - Thêm (mọi nền tảng): `ListGroup` (khung danh sách nhóm inset bo góc không đệm kép, hỗ trợ thu gọn `collapsible`/`open` và slot `trailing`) và `ProgressRing` (vòng tiến độ theo tỷ lệ `0..1`, tùy chỉnh `size`, `thickness`, `tone`, `label`).

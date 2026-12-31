@@ -23,7 +23,7 @@
         </div>
         <div class="sui-section-header__end">
             @if(@hasSlot('trailing'))
-                @slot('trailing')
+                <span class="sui-section-header__trailing">@slot('trailing')</span>
             @endif
             @if(actionLabel)
                 <button type="button" class="sui-section-header__action" @click($view.emit('action'))>{{ actionLabel }}<Icon name="arrow-right" :size="14" /></button>
