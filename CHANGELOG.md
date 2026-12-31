@@ -1,5 +1,9 @@
 # Changelog
 
+## Chưa phát hành
+
+- Thêm: spec của prop nhận object khai được `keys`; `Theme` khai các khoá của `colors`. Với saola-compiler 0.0.26, gõ sai khoá (`sidebr`) là lỗi khi `saola check` và khi biên dịch; trước đây màu lặng lẽ giữ mặc định.
+
 ## 0.3.16 - 2026-12-31
 
 - Thêm (web, iOS, macOS, Android): prop `colors` của `Theme` để dự án đặt màu riêng cho nền trang (`surface`), cột bên của `Scaffold` (`sidebar`) và `NavRail` (`rail`); nền tối đặt trong `dark`. Không truyền thì mọi thứ như cũ. Thẻ, menu, hộp thoại không đổi theo.

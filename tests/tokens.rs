@@ -107,6 +107,12 @@ fn selected_container_keeps_the_seed_colour_and_neutral_palette_is_exact() {
 fn project_colors_reach_every_palette_except_contrast() {
     let theme = include_str!("../sao/foundation/Theme.sao");
     let css = include_str!("../sao/_tokens.css");
+    // khoá compiler nhận (`keys` của spec) phải đúng bằng các vai dưới đây, ở cả hai nền
+    let spec: serde_json::Value = serde_json::from_str(include_str!("../spec/components/foundation/Theme.json")).unwrap();
+    let keys = |v: &serde_json::Value| v.as_object().unwrap().keys().filter(|k| *k != "dark").cloned().collect::<std::collections::BTreeSet<_>>();
+    let known = &spec["props"]["colors"]["keys"];
+    assert_eq!(keys(known), ["surface", "sidebar", "rail"].map(String::from).into());
+    assert_eq!(keys(&known["dark"]), keys(known));
     for role in ["surface", "sidebar", "rail"] {
         for mode in ["light", "dark"] {
             let var = format!("--sui-{mode}-{role}");

@@ -14,7 +14,7 @@
     "press": { "type": "enum", "values": ["ripple", "fade", "none"], "default": "ripple" },
     "surface": { "type": "enum", "values": ["tinted", "neutral"], "default": "tinted", "note": "neutral: nền, chữ và viền trắng/xám ánh xanh (slate), không ám màu seed; seed chỉ còn ở các vai nhấn" },
     "gradient": { "type": "string", "default": "", "note": "dải màu 135° cho nút đặc (filled): danh sách màu hex, có thể kèm vị trí %, vd \"#ff6e4a, #ff5a36 60%, #e11d48\"; rỗng: màu primary" },
-    "colors": { "type": "object", "default": {}, "note": "nền riêng của dự án, mã hex: `surface` (nền trang), `sidebar` (cột bên và ngăn kéo của Scaffold), `rail` (NavRail); nền tối đặt trong `dark`, vd { surface: '#ffffff', sidebar: '#f7f9fc', dark: { sidebar: '#0f172a' } }. Khoá không truyền giữ màu của bảng; mode contrast bỏ qua" }
+    "colors": { "type": "object", "keys": { "surface": "color", "sidebar": "color", "rail": "color", "dark": { "surface": "color", "sidebar": "color", "rail": "color" } }, "default": {}, "note": "nền riêng của dự án, mã hex: `surface` (nền trang), `sidebar` (cột bên và ngăn kéo của Scaffold), `rail` (NavRail); nền tối đặt trong `dark`, vd { surface: '#ffffff', sidebar: '#f7f9fc', dark: { sidebar: '#0f172a' } }. Khoá không truyền giữ màu của bảng; mode contrast bỏ qua" }
   },
   "events": {},
   "slots": {

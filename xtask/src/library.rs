@@ -208,6 +208,9 @@ impl Library {
                     let list: Vec<&str> = values.iter().filter_map(Value::as_str).collect();
                     return format!("`{n}` ({})", list.join("\\|"));
                 }
+                if let Some(keys) = p["keys"].as_object() {
+                    return format!("`{n}` {{{}}}", keys.keys().cloned().collect::<Vec<_>>().join(", "));
+                }
                 match &p["default"] {
                     Value::Null if p["optional"] != true && p["required"] != false => format!("`{n}`*"),
                     Value::Null => format!("`{n}`"),

@@ -63,7 +63,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Strong` | — | — | `default` |
 | `Surface` | `material` (solid\|tonal\|glass), `elevation` (0\|1\|2\|3\|4\|5), `shape` (none\|xs\|sm\|md\|lg\|xl\|full), `border` = false, `tone` (surface\|surfaceContainerLowest\|surfaceContainerLow\|surfaceContainer\|surfaceContainerHigh\|surfaceContainerHighest\|primaryContainer\|secondaryContainer\|tertiaryContainer\|errorContainer), `padding` = "0" | — | `default`, `header`, `footer` |
 | `Text` | `variant` (displayLarge\|displayMedium\|displaySmall\|headlineLarge\|headlineMedium\|headlineSmall\|titleLarge\|titleMedium\|titleSmall\|bodyLarge\|bodyMedium\|bodySmall\|labelLarge\|labelMedium\|labelSmall), `color` (onSurface\|onSurfaceVariant\|primary\|onPrimary\|secondary\|tertiary\|error\|success\|warning\|info\|inherit), `weight` (400\|500\|600\|700\|regular\|medium\|semibold\|bold), `align` (start\|center\|end\|justify), `maxLines`, `ellipsis` = false, `selectable` = false, `tabularNums` = false | — | `default` |
-| `Theme` | `seed` = "#1f6feb", `mode` (system\|light\|dark\|contrast), `density` (comfortable\|compact), `style` (saola\|glass\|cupertino), `fontScale` = 1.0, `press` (ripple\|fade\|none), `surface` (tinted\|neutral), `gradient`, `colors` = {} | — | `default` |
+| `Theme` | `seed` = "#1f6feb", `mode` (system\|light\|dark\|contrast), `density` (comfortable\|compact), `style` (saola\|glass\|cupertino), `fontScale` = 1.0, `press` (ripple\|fade\|none), `surface` (tinted\|neutral), `gradient`, `colors` {surface, sidebar, rail, dark} | — | `default` |
 | `WebView` | `url`*, `title` | `load`, `error` | — |
 
 ## inputs

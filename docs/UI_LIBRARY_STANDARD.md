@@ -77,6 +77,7 @@ Hai thư viện trùng tiền tố: dự án đổi tên một bên bằng `sao.
 ```
 
 - Prop không có `default` và không `optional: true` là bắt buộc.
+- Prop `object` có tập khoá cố định thì khai `keys`: `{ "surface": "color", "dark": { "surface": "color" } }`. Khoá lạ là lỗi khi `saola check` và khi biên dịch. Không khai `keys` thì nhận mọi khoá.
 - `exportRoot: true` cho phép `@use acmeui::Tag` thay vì `@use acmeui::data::Tag`.
 - `layoutProps: true` nhận `margin`, `width`, `fill`… Bản Swift/Kotlin khi đó có tham số `layout: SUILayoutProps`, nên crate phải phụ thuộc `saola-ui`.
 - Thứ tự prop trong spec là thứ tự tham số `init` của Swift và thứ tự trong `@props`.
