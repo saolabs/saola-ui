@@ -49,6 +49,8 @@ data class SUIColorScheme(
     val surfaceContainer: Color,
     val surfaceContainerHigh: Color,
     val surfaceContainerHighest: Color,
+    val sidebar: Color,
+    val rail: Color,
     val onSurface: Color,
     val onSurfaceVariant: Color,
     val outline: Color,
@@ -96,6 +98,8 @@ data class SUIColorScheme(
         "surfaceContainer" -> surfaceContainer
         "surfaceContainerHigh" -> surfaceContainerHigh
         "surfaceContainerHighest" -> surfaceContainerHighest
+        "sidebar" -> sidebar
+        "rail" -> rail
         "onSurface" -> onSurface
         "onSurfaceVariant" -> onSurfaceVariant
         "outline" -> outline
@@ -146,6 +150,8 @@ data class SUIColorScheme(
             surfaceContainer = Color(0xFFE9EEF5),
             surfaceContainerHigh = Color(0xFFE4E9F0),
             surfaceContainerHighest = Color(0xFFDEE3EA),
+            sidebar = Color(0xFFEFF4FB),
+            rail = Color(0xFFEFF4FB),
             onSurface = Color(0xFF181C21),
             onSurfaceVariant = Color(0xFF3F4753),
             outline = Color(0xFF6F7884),
@@ -193,6 +199,8 @@ data class SUIColorScheme(
             surfaceContainer = Color(0xFF1C2025),
             surfaceContainerHigh = Color(0xFF262A2F),
             surfaceContainerHighest = Color(0xFF31353A),
+            sidebar = Color(0xFF181C21),
+            rail = Color(0xFF181C21),
             onSurface = Color(0xFFDEE3EA),
             onSurfaceVariant = Color(0xFFBDC7D5),
             outline = Color(0xFF88929E),
@@ -240,6 +248,8 @@ data class SUIColorScheme(
             surfaceContainer = Color(0xFFE4E9F0),
             surfaceContainerHigh = Color(0xFFD8DDE4),
             surfaceContainerHighest = Color(0xFFCDD2D9),
+            sidebar = Color(0xFFEFF4FB),
+            rail = Color(0xFFEFF4FB),
             onSurface = Color(0xFF000000),
             onSurfaceVariant = Color(0xFF1E2631),
             outline = Color(0xFF3F4753),
@@ -337,6 +347,8 @@ fun SUIColorScheme.Companion.seeded(seed: String, mode: Int): SUIColorScheme? {
                 surfaceContainer = o(0.9483, 0.0112, 0.0),
                 surfaceContainerHigh = o(0.931, 0.0112, 0.0),
                 surfaceContainerHighest = o(0.9138, 0.0112, 0.0),
+                sidebar = o(0.9655, 0.0112, 0.0),
+                rail = o(0.9655, 0.0112, 0.0),
                 onSurface = o(0.2241, 0.0112, 0.0),
                 onSurfaceVariant = o(0.3966, 0.0224, 0.0),
                 outline = o(0.569, 0.0224, 0.0),
@@ -384,6 +396,8 @@ fun SUIColorScheme.Companion.seeded(seed: String, mode: Int): SUIColorScheme? {
                 surfaceContainer = o(0.2414, 0.0112, 0.0),
                 surfaceContainerHigh = o(0.2845, 0.0112, 0.0),
                 surfaceContainerHighest = o(0.3276, 0.0112, 0.0),
+                sidebar = o(0.2241, 0.0112, 0.0),
+                rail = o(0.2241, 0.0112, 0.0),
                 onSurface = o(0.9138, 0.0112, 0.0),
                 onSurfaceVariant = o(0.8276, 0.0224, 0.0),
                 outline = o(0.6552, 0.0224, 0.0),
@@ -431,6 +445,8 @@ fun SUIColorScheme.Companion.seeded(seed: String, mode: Int): SUIColorScheme? {
                 surfaceContainer = o(0.931, 0.0112, 0.0),
                 surfaceContainerHigh = o(0.8966, 0.0112, 0.0),
                 surfaceContainerHighest = o(0.8621, 0.0112, 0.0),
+                sidebar = o(0.9655, 0.0112, 0.0),
+                rail = o(0.9655, 0.0112, 0.0),
                 onSurface = contrast.onSurface,
                 onSurfaceVariant = o(0.2672, 0.0224, 0.0),
                 outline = o(0.3966, 0.0224, 0.0),
@@ -484,6 +500,8 @@ fun SUIColorScheme.neutralized(mode: Int): SUIColorScheme = when (mode) {
             surfaceContainer = SUIOklch.color(0.9683, 0.0069, 247.9),
             surfaceContainerHigh = SUIOklch.color(0.9683, 0.0069, 247.9),
             surfaceContainerHighest = SUIOklch.color(0.9288, 0.0126, 255.5),
+            sidebar = SUIOklch.color(1.0, 0.0, 0.0),
+            rail = SUIOklch.color(1.0, 0.0, 0.0),
             onSurface = SUIOklch.color(0.2077, 0.0398, 265.8),
             onSurfaceVariant = SUIOklch.color(0.4455, 0.0374, 257.3),
             outline = SUIOklch.color(0.5544, 0.0407, 257.4),
@@ -531,6 +549,8 @@ fun SUIColorScheme.neutralized(mode: Int): SUIColorScheme = when (mode) {
             surfaceContainer = SUIOklch.color(0.2795, 0.0368, 260.0),
             surfaceContainerHigh = SUIOklch.color(0.2795, 0.0368, 260.0),
             surfaceContainerHighest = SUIOklch.color(0.3717, 0.0392, 257.3),
+            sidebar = SUIOklch.color(0.2077, 0.0398, 265.8),
+            rail = SUIOklch.color(0.2077, 0.0398, 265.8),
             onSurface = SUIOklch.color(0.9288, 0.0126, 255.5),
             onSurfaceVariant = SUIOklch.color(0.869, 0.0198, 252.9),
             outline = SUIOklch.color(0.7107, 0.0351, 256.8),
@@ -578,6 +598,8 @@ fun SUIColorScheme.neutralized(mode: Int): SUIColorScheme = when (mode) {
             surfaceContainer = SUIOklch.color(0.931, 0.006, 255.0),
             surfaceContainerHigh = SUIOklch.color(0.8966, 0.015, 255.0),
             surfaceContainerHighest = SUIOklch.color(0.8621, 0.015, 255.0),
+            sidebar = SUIOklch.color(0.9655, 0.006, 255.0),
+            rail = SUIOklch.color(0.9655, 0.006, 255.0),
             onSurface = onSurface,
             onSurfaceVariant = SUIOklch.color(0.2672, 0.028, 255.0),
             outline = SUIOklch.color(0.3966, 0.035, 255.0),

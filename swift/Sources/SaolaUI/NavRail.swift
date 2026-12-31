@@ -36,7 +36,7 @@ public struct SUINavRail<Header: View, Footer: View, Content: View>: View {
         .padding(.vertical, 12)
         .frame(width: compact ? 56 : 80)
         .frame(maxHeight: .infinity)
-        .background(colors.surfaceContainerLow.ignoresSafeArea())
+        .background(colors.rail.ignoresSafeArea())
         .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant).frame(width: 1).ignoresSafeArea() }
         .suiLayout(layout)
     }

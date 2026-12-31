@@ -11,6 +11,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import dev.saola.saolanative.SaolaValue
 
 @Immutable
 data class SUIThemeState(
@@ -29,6 +30,8 @@ data class SUIThemeState(
     val surface: String = "tinted",
     /** Dải màu 135° cho nút đặc (`""`: dùng màu primary); Theme lồng không đặt thì kế thừa. */
     val gradient: String = "",
+    /** Nền riêng của dự án (`surface`, `sidebar`, `rail`, và `dark` cho nền tối); Theme lồng không đặt thì kế thừa. */
+    val overrides: SaolaValue = SaolaValue.Null,
 ) {
     /** Nền dải màu của nút đặc, `null` khi không đặt. */
     val fill: androidx.compose.ui.graphics.Brush? get() {
@@ -55,7 +58,7 @@ val LocalSUITheme = compositionLocalOf { SUIThemeState() }
 internal fun parseHexColor(raw: String): Color? {
     val s = raw.trim()
     if (!s.startsWith("#")) return null
-    val hex = s.drop(1)
+    val hex = s.drop(1).let { if (it.length == 3) it.map { c -> "$c$c" }.joinToString("") else it }
     return try {
         when (hex.length) {
             6 -> {
@@ -116,6 +119,7 @@ fun SUITheme(
     press: String? = null,
     surface: String? = null,
     gradient: String? = null,
+    colors: SaolaValue = SaolaValue.Null,
     content: @Composable () -> Unit,
 ) {
     val parent = LocalSUITheme.current
@@ -139,7 +143,15 @@ fun SUITheme(
         ?.takeIf { !it.equals(SUI_DEFAULT_SEED, ignoreCase = true) }
         ?.let { remember(it, modeIndex) { SUIColorScheme.seeded(it, modeIndex) } }
         ?: base
-    val colors = if (nextSurface == "neutral") remember(tinted, modeIndex) { tinted.neutralized(modeIndex) } else tinted
+    val overrides = if (colors == SaolaValue.Null) parent.overrides else colors
+    val scheme = remember(tinted, modeIndex, nextSurface, overrides) {
+        val table = if (nextSurface == "neutral") tinted.neutralized(modeIndex) else tinted
+        when (modeIndex) {
+            0 -> table.painted(overrides)
+            1 -> table.painted(overrides["dark"])
+            else -> table
+        }
+    }
     val next = SUIThemeState(
         mode = nextMode,
         density = parseDensity(density) ?: parent.density,
@@ -149,26 +161,33 @@ fun SUITheme(
         motion = motion ?: parent.motion,
         press = press ?: parent.press,
         dark = isDark,
-        colors = colors,
+        colors = scheme,
         seed = nextSeed,
         surface = nextSurface,
         gradient = gradient ?: parent.gradient,
+        overrides = overrides,
     )
-    val material = remember(colors, isDark) { colors.toMaterial(isDark) }
+    val material = remember(scheme, isDark) { scheme.toMaterial(isDark) }
     val family = SUIFont.rememberFamily()
     val typography = remember(family, next.fontScale) { suiMaterialTypography(family, next.fontScale) }
     // thành phần Material3 dùng thẳng (nút, bộ chọn ngày/giờ, DropdownMenu, AlertDialog) và chữ trần trong view theo màu và font của theme
     androidx.compose.material3.MaterialTheme(colorScheme = material, typography = typography) {
         CompositionLocalProvider(
             LocalSUITheme provides next,
-            LocalContentColor provides colors.onSurface,
+            LocalContentColor provides scheme.onSurface,
         ) {
             // khối như <div> của web: các con xếp dọc (Box sẽ chồng chúng lên nhau)
-            androidx.compose.foundation.layout.Column(modifier = Modifier.background(colors.surface)) {
+            androidx.compose.foundation.layout.Column(modifier = Modifier.background(scheme.surface)) {
                 content()
             }
         }
     }
+}
+
+/** Bảng màu với nền riêng của dự án; khoá không truyền hoặc không phải mã hex thì giữ màu của bảng. */
+internal fun SUIColorScheme.painted(colors: SaolaValue): SUIColorScheme {
+    fun hex(key: String) = (colors[key] as? SaolaValue.Str)?.let { parseHexColor(it.v) }
+    return copy(surface = hex("surface") ?: surface, sidebar = hex("sidebar") ?: sidebar, rail = hex("rail") ?: rail)
 }
 
 /** Bảng chữ Material3 với font của thư viện; thiếu nó thì chữ rơi về font hệ thống. */

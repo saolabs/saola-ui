@@ -1,5 +1,12 @@
 # Changelog
 
+## Chưa phát hành
+
+- Thêm (web, iOS, macOS, Android): prop `colors` của `Theme` để dự án đặt màu riêng cho nền trang (`surface`), cột bên của `Scaffold` (`sidebar`) và `NavRail` (`rail`); nền tối đặt trong `dark`. Không truyền thì mọi thứ như cũ. Thẻ, menu, hộp thoại không đổi theo.
+- Thêm (mọi nền tảng): hai vai màu `sidebar` và `rail`, mặc định bằng `surfaceContainerLow`. Dự án web đang ghi đè `--sui-color-surface-container-low` để đổi màu cột bên hoặc rail thì chuyển sang `--sui-color-sidebar`, `--sui-color-rail`.
+- Thêm (iOS, Android): màu hex ba chữ số (`#fff`) như web.
+- Sửa (iPad, Android màn rộng): nền cột bên của `Scaffold` (và `NavRail` trên Android) phủ cả dưới thanh trạng thái và thanh home; trước đây hở một vệt màu nền trang ở hai đầu.
+
 ## 0.3.15 - 2026-12-31
 
 - Sửa (Android): `Select` đặt trong `Row` rộng theo nội dung như web và iOS. Trước đây nó giãn hết hàng, nên với `shrink="0"` các ô bên cạnh mất chỗ hoặc tràn khỏi màn hình.

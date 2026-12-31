@@ -90,6 +90,8 @@ fn selected_container_keeps_the_seed_colour_and_neutral_palette_is_exact() {
         ("surface", "#f8fafc", "#0b1120"),
         ("surfaceContainerLowest", "#ffffff", "#111827"),
         ("surfaceContainerLow", "#ffffff", "#0f172a"),
+        ("sidebar", "#ffffff", "#0f172a"),
+        ("rail", "#ffffff", "#0f172a"),
         ("surfaceContainerHigh", "#f1f5f9", "#1e293b"),
         ("onSurface", "#0f172a", "#e2e8f0"),
         ("onSurfaceVariant", "#475569", "#cbd5e1"),
@@ -98,4 +100,23 @@ fn selected_container_keeps_the_seed_colour_and_neutral_palette_is_exact() {
         assert_eq!(saola_ui::tokens::color_with_surface("light", "neutral", role), light, "{role}");
         assert_eq!(saola_ui::tokens::color_with_surface("dark", "neutral", role), dark, "{role}");
     }
+}
+
+/// `<Theme :colors>`: mọi biến `--sui-{light,dark}-*` mà `Theme.sao` đặt đều được CSS đọc trong từng bảng màu, và bảng tương phản cao không đọc.
+#[test]
+fn project_colors_reach_every_palette_except_contrast() {
+    let theme = include_str!("../sao/foundation/Theme.sao");
+    let css = include_str!("../sao/_tokens.css");
+    for role in ["surface", "sidebar", "rail"] {
+        for mode in ["light", "dark"] {
+            let var = format!("--sui-{mode}-{role}");
+            assert!(theme.contains(&format!("'; {var}: '")), "Theme.sao không đặt {var}");
+            // bảng sinh sẵn, bảng theo seed, bảng neutral (nền tối và `system` có thêm khối trong @media)
+            let reads = css.matches(&format!("--sui-color-{role}: var({var}, ")).count();
+            assert_eq!(reads, if mode == "light" { 3 } else { 6 }, "{var}");
+            assert!(css.contains(&format!("[style*=\"{var}:\"][data-mode=\"system\"]")), "{var} khi mode=system");
+        }
+    }
+    let contrast = css.split("[data-mode=\"contrast\"] {").skip(1).filter_map(|b| b.split('}').next());
+    assert!(contrast.clone().count() == 3 && contrast.into_iter().all(|b| !b.contains("var(--sui-light") && !b.contains("var(--sui-dark")));
 }

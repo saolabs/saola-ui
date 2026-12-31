@@ -28,7 +28,7 @@
   --sui-color-on-info: #ffffff;
   --sui-color-info-container: #cfe5ff;
   --sui-color-on-info-container: #001e32;
-  --sui-color-surface: #f6faff;
+  --sui-color-surface: var(--sui-light-surface, #f6faff);
   --sui-color-surface-dim: #d6dae1;
   --sui-color-surface-bright: #f6faff;
   --sui-color-surface-container-lowest: #ffffff;
@@ -36,6 +36,8 @@
   --sui-color-surface-container: #e9eef5;
   --sui-color-surface-container-high: #e4e9f0;
   --sui-color-surface-container-highest: #dee3ea;
+  --sui-color-sidebar: var(--sui-light-sidebar, #eff4fb);
+  --sui-color-rail: var(--sui-light-rail, #eff4fb);
   --sui-color-on-surface: #181c21;
   --sui-color-on-surface-variant: #3f4753;
   --sui-color-outline: #6f7884;
@@ -209,7 +211,7 @@
     --sui-color-on-info: #003352;
     --sui-color-info-container: #004b74;
     --sui-color-on-info-container: #cfe5ff;
-    --sui-color-surface: #101419;
+    --sui-color-surface: var(--sui-dark-surface, #101419);
     --sui-color-surface-dim: #101419;
     --sui-color-surface-bright: #35393f;
     --sui-color-surface-container-lowest: #090f15;
@@ -217,6 +219,8 @@
     --sui-color-surface-container: #1c2025;
     --sui-color-surface-container-high: #262a2f;
     --sui-color-surface-container-highest: #31353a;
+    --sui-color-sidebar: var(--sui-dark-sidebar, #181c21);
+    --sui-color-rail: var(--sui-dark-rail, #181c21);
     --sui-color-on-surface: #dee3ea;
     --sui-color-on-surface-variant: #bdc7d5;
     --sui-color-outline: #88929e;
@@ -258,7 +262,7 @@
   --sui-color-on-info: #003352;
   --sui-color-info-container: #004b74;
   --sui-color-on-info-container: #cfe5ff;
-  --sui-color-surface: #101419;
+  --sui-color-surface: var(--sui-dark-surface, #101419);
   --sui-color-surface-dim: #101419;
   --sui-color-surface-bright: #35393f;
   --sui-color-surface-container-lowest: #090f15;
@@ -266,6 +270,8 @@
   --sui-color-surface-container: #1c2025;
   --sui-color-surface-container-high: #262a2f;
   --sui-color-surface-container-highest: #31353a;
+  --sui-color-sidebar: var(--sui-dark-sidebar, #181c21);
+  --sui-color-rail: var(--sui-dark-rail, #181c21);
   --sui-color-on-surface: #dee3ea;
   --sui-color-on-surface-variant: #bdc7d5;
   --sui-color-outline: #88929e;
@@ -314,6 +320,8 @@
   --sui-color-surface-container: #e4e9f0;
   --sui-color-surface-container-high: #d8dde4;
   --sui-color-surface-container-highest: #cdd2d9;
+  --sui-color-sidebar: #eff4fb;
+  --sui-color-rail: #eff4fb;
   --sui-color-on-surface: #000000;
   --sui-color-on-surface-variant: #1e2631;
   --sui-color-outline: #3f4753;
@@ -338,7 +346,7 @@
   --sui-color-on-tertiary: oklch(from var(--sui-seed) 1 0 calc(h + 60));
   --sui-color-tertiary-container: oklch(from var(--sui-seed) 0.9138 0.0431 calc(h + 60));
   --sui-color-on-tertiary-container: oklch(from var(--sui-seed) 0.2241 0.056 calc(h + 60));
-  --sui-color-surface: oklch(from var(--sui-seed) 0.9828 0.0086 h);
+  --sui-color-surface: var(--sui-light-surface, oklch(from var(--sui-seed) 0.9828 0.0086 h));
   --sui-color-surface-dim: oklch(from var(--sui-seed) 0.8879 0.0112 h);
   --sui-color-surface-bright: oklch(from var(--sui-seed) 0.9828 0.0086 h);
   --sui-color-surface-container-lowest: oklch(from var(--sui-seed) 1 0 h);
@@ -346,6 +354,8 @@
   --sui-color-surface-container: oklch(from var(--sui-seed) 0.9483 0.0112 h);
   --sui-color-surface-container-high: oklch(from var(--sui-seed) 0.931 0.0112 h);
   --sui-color-surface-container-highest: oklch(from var(--sui-seed) 0.9138 0.0112 h);
+  --sui-color-sidebar: var(--sui-light-sidebar, oklch(from var(--sui-seed) 0.9655 0.0112 h));
+  --sui-color-rail: var(--sui-light-rail, oklch(from var(--sui-seed) 0.9655 0.0112 h));
   --sui-color-on-surface: oklch(from var(--sui-seed) 0.2241 0.0112 h);
   --sui-color-on-surface-variant: oklch(from var(--sui-seed) 0.3966 0.0224 h);
   --sui-color-outline: oklch(from var(--sui-seed) 0.569 0.0224 h);
@@ -369,7 +379,7 @@
     --sui-color-on-tertiary: oklch(from var(--sui-seed) 0.3103 0.0672 calc(h + 60));
     --sui-color-tertiary-container: oklch(from var(--sui-seed) 0.3966 0.0672 calc(h + 60));
     --sui-color-on-tertiary-container: oklch(from var(--sui-seed) 0.9138 0.0431 calc(h + 60));
-    --sui-color-surface: oklch(from var(--sui-seed) 0.188 0.0112 h);
+    --sui-color-surface: var(--sui-dark-surface, oklch(from var(--sui-seed) 0.188 0.0112 h));
     --sui-color-surface-dim: oklch(from var(--sui-seed) 0.188 0.0112 h);
     --sui-color-surface-bright: oklch(from var(--sui-seed) 0.3448 0.0112 h);
     --sui-color-surface-container-lowest: oklch(from var(--sui-seed) 0.1642 0.0112 h);
@@ -377,6 +387,8 @@
     --sui-color-surface-container: oklch(from var(--sui-seed) 0.2414 0.0112 h);
     --sui-color-surface-container-high: oklch(from var(--sui-seed) 0.2845 0.0112 h);
     --sui-color-surface-container-highest: oklch(from var(--sui-seed) 0.3276 0.0112 h);
+    --sui-color-sidebar: var(--sui-dark-sidebar, oklch(from var(--sui-seed) 0.2241 0.0112 h));
+    --sui-color-rail: var(--sui-dark-rail, oklch(from var(--sui-seed) 0.2241 0.0112 h));
     --sui-color-on-surface: oklch(from var(--sui-seed) 0.9138 0.0112 h);
     --sui-color-on-surface-variant: oklch(from var(--sui-seed) 0.8276 0.0224 h);
     --sui-color-outline: oklch(from var(--sui-seed) 0.6552 0.0224 h);
@@ -400,7 +412,7 @@
   --sui-color-on-tertiary: oklch(from var(--sui-seed) 0.3103 0.0672 calc(h + 60));
   --sui-color-tertiary-container: oklch(from var(--sui-seed) 0.3966 0.0672 calc(h + 60));
   --sui-color-on-tertiary-container: oklch(from var(--sui-seed) 0.9138 0.0431 calc(h + 60));
-  --sui-color-surface: oklch(from var(--sui-seed) 0.188 0.0112 h);
+  --sui-color-surface: var(--sui-dark-surface, oklch(from var(--sui-seed) 0.188 0.0112 h));
   --sui-color-surface-dim: oklch(from var(--sui-seed) 0.188 0.0112 h);
   --sui-color-surface-bright: oklch(from var(--sui-seed) 0.3448 0.0112 h);
   --sui-color-surface-container-lowest: oklch(from var(--sui-seed) 0.1642 0.0112 h);
@@ -408,6 +420,8 @@
   --sui-color-surface-container: oklch(from var(--sui-seed) 0.2414 0.0112 h);
   --sui-color-surface-container-high: oklch(from var(--sui-seed) 0.2845 0.0112 h);
   --sui-color-surface-container-highest: oklch(from var(--sui-seed) 0.3276 0.0112 h);
+  --sui-color-sidebar: var(--sui-dark-sidebar, oklch(from var(--sui-seed) 0.2241 0.0112 h));
+  --sui-color-rail: var(--sui-dark-rail, oklch(from var(--sui-seed) 0.2241 0.0112 h));
   --sui-color-on-surface: oklch(from var(--sui-seed) 0.9138 0.0112 h);
   --sui-color-on-surface-variant: oklch(from var(--sui-seed) 0.8276 0.0224 h);
   --sui-color-outline: oklch(from var(--sui-seed) 0.6552 0.0224 h);
@@ -429,6 +443,8 @@
   --sui-color-surface-container: oklch(from var(--sui-seed) 0.931 0.0112 h);
   --sui-color-surface-container-high: oklch(from var(--sui-seed) 0.8966 0.0112 h);
   --sui-color-surface-container-highest: oklch(from var(--sui-seed) 0.8621 0.0112 h);
+  --sui-color-sidebar: oklch(from var(--sui-seed) 0.9655 0.0112 h);
+  --sui-color-rail: oklch(from var(--sui-seed) 0.9655 0.0112 h);
   --sui-color-on-surface-variant: oklch(from var(--sui-seed) 0.2672 0.0224 h);
   --sui-color-outline: oklch(from var(--sui-seed) 0.3966 0.0224 h);
   --sui-color-outline-variant: oklch(from var(--sui-seed) 0.4828 0.0224 h);
@@ -437,7 +453,7 @@
 }
 
 .sui-theme[data-surface="neutral"][data-mode="light"], .sui-theme[data-surface="neutral"][data-mode="system"] {
-  --sui-color-surface: oklch(0.9842 0.0034 247.9);
+  --sui-color-surface: var(--sui-light-surface, oklch(0.9842 0.0034 247.9));
   --sui-color-surface-dim: oklch(0.9288 0.0126 255.5);
   --sui-color-surface-bright: oklch(0.9842 0.0034 247.9);
   --sui-color-surface-container-lowest: oklch(1 0 0);
@@ -445,6 +461,8 @@
   --sui-color-surface-container: oklch(0.9683 0.0069 247.9);
   --sui-color-surface-container-high: oklch(0.9683 0.0069 247.9);
   --sui-color-surface-container-highest: oklch(0.9288 0.0126 255.5);
+  --sui-color-sidebar: var(--sui-light-sidebar, oklch(1 0 0));
+  --sui-color-rail: var(--sui-light-rail, oklch(1 0 0));
   --sui-color-on-surface: oklch(0.2077 0.0398 265.8);
   --sui-color-on-surface-variant: oklch(0.4455 0.0374 257.3);
   --sui-color-outline: oklch(0.5544 0.0407 257.4);
@@ -455,7 +473,7 @@
 
 @media (prefers-color-scheme: dark) {
   .sui-theme[data-surface="neutral"][data-mode="system"] {
-    --sui-color-surface: oklch(0.1802 0.0325 266.6);
+    --sui-color-surface: var(--sui-dark-surface, oklch(0.1802 0.0325 266.6));
     --sui-color-surface-dim: oklch(0.1802 0.0325 266.6);
     --sui-color-surface-bright: oklch(0.3717 0.0392 257.3);
     --sui-color-surface-container-lowest: oklch(0.2101 0.0318 264.7);
@@ -463,6 +481,8 @@
     --sui-color-surface-container: oklch(0.2795 0.0368 260);
     --sui-color-surface-container-high: oklch(0.2795 0.0368 260);
     --sui-color-surface-container-highest: oklch(0.3717 0.0392 257.3);
+    --sui-color-sidebar: var(--sui-dark-sidebar, oklch(0.2077 0.0398 265.8));
+    --sui-color-rail: var(--sui-dark-rail, oklch(0.2077 0.0398 265.8));
     --sui-color-on-surface: oklch(0.9288 0.0126 255.5);
     --sui-color-on-surface-variant: oklch(0.869 0.0198 252.9);
     --sui-color-outline: oklch(0.7107 0.0351 256.8);
@@ -473,7 +493,7 @@
 }
 
 .sui-theme[data-surface="neutral"][data-mode="dark"] {
-  --sui-color-surface: oklch(0.1802 0.0325 266.6);
+  --sui-color-surface: var(--sui-dark-surface, oklch(0.1802 0.0325 266.6));
   --sui-color-surface-dim: oklch(0.1802 0.0325 266.6);
   --sui-color-surface-bright: oklch(0.3717 0.0392 257.3);
   --sui-color-surface-container-lowest: oklch(0.2101 0.0318 264.7);
@@ -481,6 +501,8 @@
   --sui-color-surface-container: oklch(0.2795 0.0368 260);
   --sui-color-surface-container-high: oklch(0.2795 0.0368 260);
   --sui-color-surface-container-highest: oklch(0.3717 0.0392 257.3);
+  --sui-color-sidebar: var(--sui-dark-sidebar, oklch(0.2077 0.0398 265.8));
+  --sui-color-rail: var(--sui-dark-rail, oklch(0.2077 0.0398 265.8));
   --sui-color-on-surface: oklch(0.9288 0.0126 255.5);
   --sui-color-on-surface-variant: oklch(0.869 0.0198 252.9);
   --sui-color-outline: oklch(0.7107 0.0351 256.8);
@@ -495,8 +517,22 @@
   --sui-color-surface-container: oklch(0.931 0.006 255);
   --sui-color-surface-container-high: oklch(0.8966 0.015 255);
   --sui-color-surface-container-highest: oklch(0.8621 0.015 255);
+  --sui-color-sidebar: oklch(0.9655 0.006 255);
+  --sui-color-rail: oklch(0.9655 0.006 255);
   --sui-color-on-surface-variant: oklch(0.2672 0.028 255);
   --sui-color-outline: oklch(0.3966 0.035 255);
   --sui-color-outline-variant: oklch(0.4828 0.035 255);
   --sui-color-inverse-surface: oklch(0.2241 0.028 255);
+}
+
+@media (prefers-color-scheme: light) {
+  .sui-theme[style*="--sui-light-surface:"][data-mode="system"] { --sui-color-surface: var(--sui-light-surface); }
+  .sui-theme[style*="--sui-light-sidebar:"][data-mode="system"] { --sui-color-sidebar: var(--sui-light-sidebar); }
+  .sui-theme[style*="--sui-light-rail:"][data-mode="system"] { --sui-color-rail: var(--sui-light-rail); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .sui-theme[style*="--sui-dark-surface:"][data-mode="system"] { --sui-color-surface: var(--sui-dark-surface); }
+  .sui-theme[style*="--sui-dark-sidebar:"][data-mode="system"] { --sui-color-sidebar: var(--sui-dark-sidebar); }
+  .sui-theme[style*="--sui-dark-rail:"][data-mode="system"] { --sui-color-rail: var(--sui-dark-rail); }
 }

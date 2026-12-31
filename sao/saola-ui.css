@@ -394,7 +394,7 @@
   flex-shrink: 0;
   width: var(--sui-sidebar-w, 280px);
   overflow: hidden;
-  background-color: var(--sui-color-surface-container-low);
+  background-color: var(--sui-color-sidebar);
   border-inline-end: 1px solid var(--sui-color-outline-variant);
 }
 
@@ -529,7 +529,7 @@
   width: 80px;
   height: 100%;
   padding: 12px 0;
-  background-color: var(--sui-color-surface-container-low);
+  background-color: var(--sui-color-rail);
   border-inline-end: 1px solid var(--sui-color-outline-variant);
 }
 

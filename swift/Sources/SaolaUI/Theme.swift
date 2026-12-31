@@ -1,4 +1,5 @@
 import SwiftUI
+import SaolaNative
 
 public struct SUIThemeContext: Sendable {
     public var mode: SUIMode
@@ -12,6 +13,8 @@ public struct SUIThemeContext: Sendable {
     public let surface: String
     /// Dải màu 135° cho nút đặc (`""`: dùng màu primary); Theme lồng không đặt thì kế thừa.
     public let gradient: String
+    /// Nền riêng của dự án (`surface`, `sidebar`, `rail`, và `dark` cho nền tối); Theme lồng không đặt thì kế thừa.
+    public let overrides: SaolaValue
     /// Nền của nút đặc.
     public func fill(_ colors: SUIColorScheme) -> AnyShapeStyle {
         let parts = gradient.split(separator: ",").map { $0.split(separator: " ") }
@@ -37,7 +40,8 @@ public struct SUIThemeContext: Sendable {
         motion: String = "normal",
         press: SUIPressMode = .fade,
         surface: String = "tinted",
-        gradient: String = ""
+        gradient: String = "",
+        colors: SaolaValue = .null
     ) {
         self.mode = mode
         self.density = density
@@ -49,6 +53,7 @@ public struct SUIThemeContext: Sendable {
         self.seed = seed
         self.surface = surface
         self.gradient = gradient
+        self.overrides = colors
         // seed khác seed mặc định: bảng suy từ seed (cùng công thức với web); seed hỏng thì giữ bảng sinh sẵn
         var s = (light: SUIColorScheme.light, dark: SUIColorScheme.dark, contrast: SUIColorScheme.contrast)
         if let seed, seed.lowercased() != suiDefaultSeed,
@@ -58,7 +63,7 @@ public struct SUIThemeContext: Sendable {
         if surface == "neutral" {
             s = (s.light.neutralized(mode: 0), s.dark.neutralized(mode: 1), s.contrast.neutralized(mode: 2))
         }
-        self.schemes = s
+        self.schemes = (s.light.painted(colors), s.dark.painted(colors["dark"]), s.contrast)
     }
 
     public func colors(systemScheme: ColorScheme) -> SUIColorScheme {
@@ -86,6 +91,17 @@ public struct SUIThemeContext: Sendable {
     public var effectivePress: SUIPressMode {
         if press != .inherit { return press }
         return .fade
+    }
+}
+
+extension SUIColorScheme {
+    /// Bảng màu với nền riêng của dự án; khoá không truyền hoặc không phải mã hex thì giữ màu của bảng.
+    func painted(_ colors: SaolaValue) -> SUIColorScheme {
+        var scheme = self
+        for (key, role) in [("surface", \SUIColorScheme.surface), ("sidebar", \.sidebar), ("rail", \.rail)] {
+            if case .string(let hex) = colors[key], let color = SUIColorParse.parse(hex) { scheme[keyPath: role] = color }
+        }
+        return scheme
     }
 }
 
@@ -125,6 +141,7 @@ public struct SUITheme<Content: View>: View {
     public let press: SUIPressMode?
     public let surface: String?
     public let gradient: String?
+    public let colors: SaolaValue
     private let content: () -> Content
 
     public init(
@@ -138,6 +155,7 @@ public struct SUITheme<Content: View>: View {
         press: String? = nil,
         surface: String? = nil,
         gradient: String? = nil,
+        colors: SaolaValue = .null,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.seed = seed
@@ -150,6 +168,7 @@ public struct SUITheme<Content: View>: View {
         self.press = press.flatMap { SUIPressMode(rawValue: $0) }
         self.surface = surface
         self.gradient = gradient
+        self.colors = colors
         self.content = content
     }
 
@@ -164,7 +183,8 @@ public struct SUITheme<Content: View>: View {
             motion: motion ?? parentTheme.motion,
             press: press ?? parentTheme.press,
             surface: surface ?? parentTheme.surface,
-            gradient: gradient ?? parentTheme.gradient
+            gradient: gradient ?? parentTheme.gradient,
+            colors: colors == .null ? parentTheme.overrides : colors
         )
     }
 
@@ -234,7 +254,8 @@ public enum SUIColorParse {
     public static func parse(_ raw: String) -> Color? {
         let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if s.hasPrefix("#") {
-            let hex = String(s.dropFirst())
+            var hex = String(s.dropFirst())
+            if hex.count == 3 { hex = hex.map { "\($0)\($0)" }.joined() }
             if hex.count == 6, let val = UInt64(hex, radix: 16) {
                 let r = Double((val >> 16) & 0xff) / 255.0
                 let g = Double((val >> 8) & 0xff) / 255.0

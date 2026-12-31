@@ -61,8 +61,9 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                         if hasSidebar && !drawerOnly {
                             sidebar()
                                 .frame(width: sidebarWidth, height: geo.size.height, alignment: .top)
-                                .background(colors.surfaceContainerLow)
-                                .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant).frame(width: 1) }
+                                // phủ cả dưới thanh trạng thái và thanh home như rail bên cạnh; nội dung vẫn trong vùng an toàn
+                                .background(colors.sidebar.ignoresSafeArea())
+                                .overlay(alignment: .trailing) { Rectangle().fill(colors.outlineVariant).frame(width: 1).ignoresSafeArea() }
                         }
                     }
                     VStack(spacing: 0) {
@@ -88,7 +89,7 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                         .frame(width: drawerW, height: geo.size.height, alignment: .top)
                         .background {
                             Rectangle()
-                                .fill(colors.surfaceContainerLow)
+                                .fill(colors.sidebar)
                                 .shadow(color: colors.shadow.opacity(drawerOpen ? 0.2 : 0), radius: 8)
                                 .ignoresSafeArea()
                         }

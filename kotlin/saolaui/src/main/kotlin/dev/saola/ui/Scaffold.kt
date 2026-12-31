@@ -25,6 +25,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
@@ -60,8 +64,8 @@ fun SUIScaffold(
                 // component của app giãn hết bề ngang cha (khối CSS): rail chỉ được rộng theo nội dung, không thì cột bên và trang còn 0
                 if (rail != null) Box(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Min)) { rail() }
                 if (sidebar != null && !drawerOnly) {
-                    androidx.compose.foundation.layout.Column(Modifier.width(sidebarWidth.dp).fillMaxHeight().background(colors.surfaceContainerLow)) { sidebar() }
-                    Box(Modifier.width(1.dp).fillMaxHeight().background(colors.outlineVariant))
+                    androidx.compose.foundation.layout.Column(Modifier.width(sidebarWidth.dp).fillMaxHeight().suiEdgeBackground(colors.sidebar)) { sidebar() }
+                    Box(Modifier.width(1.dp).fillMaxHeight().suiEdgeBackground(colors.outlineVariant))
                 }
             }
             androidx.compose.foundation.layout.Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -88,9 +92,24 @@ fun SUIScaffold(
             }
             androidx.compose.foundation.layout.Column(
                 Modifier.offset(x = offset).width(drawerW).bleedVertical(insetTop, insetBottom)
-                    .background(colors.surfaceContainerLow)
+                    .background(colors.sidebar)
                     .padding(top = insetTop, bottom = insetBottom),
             ) { sidebar() }
+        }
+    }
+}
+
+/** Nền của rail và cột bên phủ cả dưới thanh trạng thái, thanh cử chỉ như ngăn kéo. Chỉ vẽ tràn: nội dung vẫn trong vùng an toàn. `line`: vạch 1dp ở mép cuối. */
+@Composable
+internal fun Modifier.suiEdgeBackground(color: Color, line: Color? = null): Modifier {
+    val insets = androidx.compose.foundation.layout.WindowInsets.safeDrawing
+    return drawBehind {
+        val top = insets.getTop(this).toFloat()
+        val h = size.height + top + insets.getBottom(this)
+        drawRect(color, Offset(0f, -top), Size(size.width, h))
+        if (line != null) {
+            val w = 1.dp.toPx()
+            drawRect(line, Offset(if (layoutDirection == LayoutDirection.Ltr) size.width - w else 0f, -top), Size(w, h))
         }
     }
 }

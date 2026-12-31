@@ -22,51 +22,53 @@ public enum SUIPressMode: String, Sendable, Equatable {
 public let suiDefaultSeed = "#1f6feb"
 
 public struct SUIColorScheme: Sendable {
-    public let primary: Color
-    public let onPrimary: Color
-    public let primaryContainer: Color
-    public let onPrimaryContainer: Color
-    public let secondary: Color
-    public let onSecondary: Color
-    public let secondaryContainer: Color
-    public let onSecondaryContainer: Color
-    public let tertiary: Color
-    public let onTertiary: Color
-    public let tertiaryContainer: Color
-    public let onTertiaryContainer: Color
-    public let error: Color
-    public let onError: Color
-    public let errorContainer: Color
-    public let onErrorContainer: Color
-    public let success: Color
-    public let onSuccess: Color
-    public let successContainer: Color
-    public let onSuccessContainer: Color
-    public let warning: Color
-    public let onWarning: Color
-    public let warningContainer: Color
-    public let onWarningContainer: Color
-    public let info: Color
-    public let onInfo: Color
-    public let infoContainer: Color
-    public let onInfoContainer: Color
-    public let surface: Color
-    public let surfaceDim: Color
-    public let surfaceBright: Color
-    public let surfaceContainerLowest: Color
-    public let surfaceContainerLow: Color
-    public let surfaceContainer: Color
-    public let surfaceContainerHigh: Color
-    public let surfaceContainerHighest: Color
-    public let onSurface: Color
-    public let onSurfaceVariant: Color
-    public let outline: Color
-    public let outlineVariant: Color
-    public let inverseSurface: Color
-    public let inverseOnSurface: Color
-    public let inversePrimary: Color
-    public let scrim: Color
-    public let shadow: Color
+    public internal(set) var primary: Color
+    public internal(set) var onPrimary: Color
+    public internal(set) var primaryContainer: Color
+    public internal(set) var onPrimaryContainer: Color
+    public internal(set) var secondary: Color
+    public internal(set) var onSecondary: Color
+    public internal(set) var secondaryContainer: Color
+    public internal(set) var onSecondaryContainer: Color
+    public internal(set) var tertiary: Color
+    public internal(set) var onTertiary: Color
+    public internal(set) var tertiaryContainer: Color
+    public internal(set) var onTertiaryContainer: Color
+    public internal(set) var error: Color
+    public internal(set) var onError: Color
+    public internal(set) var errorContainer: Color
+    public internal(set) var onErrorContainer: Color
+    public internal(set) var success: Color
+    public internal(set) var onSuccess: Color
+    public internal(set) var successContainer: Color
+    public internal(set) var onSuccessContainer: Color
+    public internal(set) var warning: Color
+    public internal(set) var onWarning: Color
+    public internal(set) var warningContainer: Color
+    public internal(set) var onWarningContainer: Color
+    public internal(set) var info: Color
+    public internal(set) var onInfo: Color
+    public internal(set) var infoContainer: Color
+    public internal(set) var onInfoContainer: Color
+    public internal(set) var surface: Color
+    public internal(set) var surfaceDim: Color
+    public internal(set) var surfaceBright: Color
+    public internal(set) var surfaceContainerLowest: Color
+    public internal(set) var surfaceContainerLow: Color
+    public internal(set) var surfaceContainer: Color
+    public internal(set) var surfaceContainerHigh: Color
+    public internal(set) var surfaceContainerHighest: Color
+    public internal(set) var sidebar: Color
+    public internal(set) var rail: Color
+    public internal(set) var onSurface: Color
+    public internal(set) var onSurfaceVariant: Color
+    public internal(set) var outline: Color
+    public internal(set) var outlineVariant: Color
+    public internal(set) var inverseSurface: Color
+    public internal(set) var inverseOnSurface: Color
+    public internal(set) var inversePrimary: Color
+    public internal(set) var scrim: Color
+    public internal(set) var shadow: Color
     public init(
         primary: Color,
         onPrimary: Color,
@@ -104,6 +106,8 @@ public struct SUIColorScheme: Sendable {
         surfaceContainer: Color,
         surfaceContainerHigh: Color,
         surfaceContainerHighest: Color,
+        sidebar: Color,
+        rail: Color,
         onSurface: Color,
         onSurfaceVariant: Color,
         outline: Color,
@@ -150,6 +154,8 @@ public struct SUIColorScheme: Sendable {
         self.surfaceContainer = surfaceContainer
         self.surfaceContainerHigh = surfaceContainerHigh
         self.surfaceContainerHighest = surfaceContainerHighest
+        self.sidebar = sidebar
+        self.rail = rail
         self.onSurface = onSurface
         self.onSurfaceVariant = onSurfaceVariant
         self.outline = outline
@@ -199,6 +205,8 @@ public struct SUIColorScheme: Sendable {
         case "surfaceContainer": return surfaceContainer
         case "surfaceContainerHigh": return surfaceContainerHigh
         case "surfaceContainerHighest": return surfaceContainerHighest
+        case "sidebar": return sidebar
+        case "rail": return rail
         case "onSurface": return onSurface
         case "onSurfaceVariant": return onSurfaceVariant
         case "outline": return outline
@@ -249,6 +257,8 @@ public struct SUIColorScheme: Sendable {
         surfaceContainer: Color.sao(233, 238, 245),
         surfaceContainerHigh: Color.sao(228, 233, 240),
         surfaceContainerHighest: Color.sao(222, 227, 234),
+        sidebar: Color.sao(239, 244, 251),
+        rail: Color.sao(239, 244, 251),
         onSurface: Color.sao(24, 28, 33),
         onSurfaceVariant: Color.sao(63, 71, 83),
         outline: Color.sao(111, 120, 132),
@@ -297,6 +307,8 @@ public struct SUIColorScheme: Sendable {
         surfaceContainer: Color.sao(28, 32, 37),
         surfaceContainerHigh: Color.sao(38, 42, 47),
         surfaceContainerHighest: Color.sao(49, 53, 58),
+        sidebar: Color.sao(24, 28, 33),
+        rail: Color.sao(24, 28, 33),
         onSurface: Color.sao(222, 227, 234),
         onSurfaceVariant: Color.sao(189, 199, 213),
         outline: Color.sao(136, 146, 158),
@@ -345,6 +357,8 @@ public struct SUIColorScheme: Sendable {
         surfaceContainer: Color.sao(228, 233, 240),
         surfaceContainerHigh: Color.sao(216, 221, 228),
         surfaceContainerHighest: Color.sao(205, 210, 217),
+        sidebar: Color.sao(239, 244, 251),
+        rail: Color.sao(239, 244, 251),
         onSurface: Color.sao(0, 0, 0),
         onSurfaceVariant: Color.sao(30, 38, 49),
         outline: Color.sao(63, 71, 83),
@@ -439,6 +453,8 @@ public extension SUIColorScheme {
                 surfaceContainer: o(0.9483, 0.0112, 0.0),
                 surfaceContainerHigh: o(0.931, 0.0112, 0.0),
                 surfaceContainerHighest: o(0.9138, 0.0112, 0.0),
+                sidebar: o(0.9655, 0.0112, 0.0),
+                rail: o(0.9655, 0.0112, 0.0),
                 onSurface: o(0.2241, 0.0112, 0.0),
                 onSurfaceVariant: o(0.3966, 0.0224, 0.0),
                 outline: o(0.569, 0.0224, 0.0),
@@ -487,6 +503,8 @@ public extension SUIColorScheme {
                 surfaceContainer: o(0.2414, 0.0112, 0.0),
                 surfaceContainerHigh: o(0.2845, 0.0112, 0.0),
                 surfaceContainerHighest: o(0.3276, 0.0112, 0.0),
+                sidebar: o(0.2241, 0.0112, 0.0),
+                rail: o(0.2241, 0.0112, 0.0),
                 onSurface: o(0.9138, 0.0112, 0.0),
                 onSurfaceVariant: o(0.8276, 0.0224, 0.0),
                 outline: o(0.6552, 0.0224, 0.0),
@@ -535,6 +553,8 @@ public extension SUIColorScheme {
                 surfaceContainer: o(0.931, 0.0112, 0.0),
                 surfaceContainerHigh: o(0.8966, 0.0112, 0.0),
                 surfaceContainerHighest: o(0.8621, 0.0112, 0.0),
+                sidebar: o(0.9655, 0.0112, 0.0),
+                rail: o(0.9655, 0.0112, 0.0),
                 onSurface: contrast.onSurface,
                 onSurfaceVariant: o(0.2672, 0.0224, 0.0),
                 outline: o(0.3966, 0.0224, 0.0),
@@ -594,6 +614,8 @@ public extension SUIColorScheme {
             surfaceContainer: SUIOklch.color(0.9683, 0.0069, 247.9),
             surfaceContainerHigh: SUIOklch.color(0.9683, 0.0069, 247.9),
             surfaceContainerHighest: SUIOklch.color(0.9288, 0.0126, 255.5),
+            sidebar: SUIOklch.color(1.0, 0.0, 0.0),
+            rail: SUIOklch.color(1.0, 0.0, 0.0),
             onSurface: SUIOklch.color(0.2077, 0.0398, 265.8),
             onSurfaceVariant: SUIOklch.color(0.4455, 0.0374, 257.3),
             outline: SUIOklch.color(0.5544, 0.0407, 257.4),
@@ -642,6 +664,8 @@ public extension SUIColorScheme {
             surfaceContainer: SUIOklch.color(0.2795, 0.0368, 260.0),
             surfaceContainerHigh: SUIOklch.color(0.2795, 0.0368, 260.0),
             surfaceContainerHighest: SUIOklch.color(0.3717, 0.0392, 257.3),
+            sidebar: SUIOklch.color(0.2077, 0.0398, 265.8),
+            rail: SUIOklch.color(0.2077, 0.0398, 265.8),
             onSurface: SUIOklch.color(0.9288, 0.0126, 255.5),
             onSurfaceVariant: SUIOklch.color(0.869, 0.0198, 252.9),
             outline: SUIOklch.color(0.7107, 0.0351, 256.8),
@@ -690,6 +714,8 @@ public extension SUIColorScheme {
             surfaceContainer: SUIOklch.color(0.931, 0.006, 255.0),
             surfaceContainerHigh: SUIOklch.color(0.8966, 0.015, 255.0),
             surfaceContainerHighest: SUIOklch.color(0.8621, 0.015, 255.0),
+            sidebar: SUIOklch.color(0.9655, 0.006, 255.0),
+            rail: SUIOklch.color(0.9655, 0.006, 255.0),
             onSurface: self.onSurface,
             onSurfaceVariant: SUIOklch.color(0.2672, 0.028, 255.0),
             outline: SUIOklch.color(0.3966, 0.035, 255.0),

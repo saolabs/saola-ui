@@ -6,7 +6,8 @@
     fontScale: number = 1,
     press: string = 'ripple',
     surface: string = 'tinted',
-    gradient: string = ''
+    gradient: string = '',
+    colors: { surface?: string; sidebar?: string; rail?: string; dark?: { surface?: string; sidebar?: string; rail?: string } } = {}
 )
 
 <template>
@@ -18,7 +19,7 @@
         :data-press="press"
         :data-surface="surface == 'neutral' ? 'neutral' : null"
         :data-seed="seed && seed != '#1f6feb' ? 'true' : null"
-        :style="'--sui-font-scale: ' + fontScale + (seed && seed != '#1f6feb' ? '; --sui-seed: ' + seed : '') + (gradient ? '; --sui-fill-primary: linear-gradient(135deg, ' + gradient + ')' : '')"
+        :style="'--sui-font-scale: ' + fontScale + (seed && seed != '#1f6feb' ? '; --sui-seed: ' + seed : '') + (gradient ? '; --sui-fill-primary: linear-gradient(135deg, ' + gradient + ')' : '') + (colors.surface ? '; --sui-light-surface: ' + colors.surface : '') + (colors.sidebar ? '; --sui-light-sidebar: ' + colors.sidebar : '') + (colors.rail ? '; --sui-light-rail: ' + colors.rail : '') + (colors.dark?.surface ? '; --sui-dark-surface: ' + colors.dark?.surface : '') + (colors.dark?.sidebar ? '; --sui-dark-sidebar: ' + colors.dark?.sidebar : '') + (colors.dark?.rail ? '; --sui-dark-rail: ' + colors.dark?.rail : '')"
     >
         @children
     </div>
