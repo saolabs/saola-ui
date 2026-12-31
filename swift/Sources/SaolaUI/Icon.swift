@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 public enum SUISvgPathParser {
     public static func parse(_ d: String) -> Path {
@@ -329,4 +332,29 @@ extension SUIIcon {
         images[name] = image
         return image
     }
+
+    #if os(iOS)
+    @MainActor private static var uiImages: [String: UIImage] = [:]
+
+    /// Icon thành `UIImage` template (24pt @3x) cho `UITabBarItem` gốc của iOS 26+ để hệ thống tô màu & khúc xạ kính lỏng.
+    @MainActor static func uiImage(_ name: String) -> UIImage? {
+        if let ready = uiImages[name] { return ready }
+        let (points, scale) = (24.0, 3.0)
+        let pixels = Int(points * scale)
+        guard let paths = SUIIconCatalog.paths[name],
+              let context = CGContext(data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return nil }
+        context.translateBy(x: 0, y: CGFloat(pixels))
+        context.scaleBy(x: CGFloat(pixels) / 24, y: -CGFloat(pixels) / 24)
+        context.setLineWidth(1.9)
+        context.setLineCap(.round)
+        context.setLineJoin(.round)
+        for d in paths { context.addPath(SUISvgPathParser.parse(d).cgPath) }
+        context.strokePath()
+        guard let drawn = context.makeImage() else { return nil }
+        let img = UIImage(cgImage: drawn, scale: scale, orientation: .up).withRenderingMode(.alwaysTemplate)
+        uiImages[name] = img
+        return img
+    }
+    #endif
 }

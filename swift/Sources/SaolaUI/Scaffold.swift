@@ -72,7 +72,7 @@ public struct SUIScaffold<Rail: View, Sidebar: View, Header: View, TopBar: View,
                         VStack(spacing: 0) { content() }
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             // thanh dưới nổi trên nội dung: danh sách cuộn luồn qua sau nó (kính), vẫn cuộn hết được tới dòng cuối
-                            .safeAreaInset(edge: .bottom, spacing: 0) { if !wide && !keyboard { bottomBar() } }
+                            .safeAreaInset(edge: .bottom, spacing: 0) { if !wide && !keyboard && !drawerOpen { bottomBar() } }
                             // kéo nội dung xuống thì đóng bàn phím như trang cuộn của `NativeShell`, để lấy lại thanh đáy
                             .scrollDismissesKeyboard(.interactively)
                     }

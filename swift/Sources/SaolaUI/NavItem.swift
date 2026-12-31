@@ -5,6 +5,7 @@ public struct SUINavItem: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
     @Environment(\.suiFloatingNav) private var floating
+    @Environment(\.suiNativeTabCollect) private var nativeCollect
 
     public let icon: String
     public let label: String
@@ -30,12 +31,23 @@ public struct SUINavItem: View {
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
+        let slotId = icon + "|" + label
         // mục điều hướng là tab: thay màn hiện tại, không chồng lịch sử (web: thẻ <a>)
-        let select = {
+        let select: @MainActor () -> Void = {
             onClick()
             if !to.isEmpty { SaolaRouter.replace(to, params) }
         }
-        return Button(action: select) {
+        if nativeCollect {
+            return AnyView(
+                Color.clear
+                    .frame(width: 0, height: 0)
+                    .preference(
+                        key: SUINavSlotKey.self,
+                        value: [SUINavSlot(id: slotId, icon: icon, label: label, badge: badge, frame: .zero, active: active, select: select)]
+                    )
+            )
+        }
+        return AnyView(Button(action: select) {
             VStack(spacing: 2) {
                 SUIIcon(name: icon, size: 24, color: "inherit")
                     .frame(width: compact ? 40 : 56, height: 24)
@@ -67,7 +79,10 @@ public struct SUINavItem: View {
             .background {
                 if floating {
                     GeometryReader { g in
-                        Color.clear.preference(key: SUINavSlotKey.self, value: [SUINavSlot(id: icon + label, frame: g.frame(in: .named("suiNavBar")), active: active, select: select)])
+                        Color.clear.preference(
+                            key: SUINavSlotKey.self,
+                            value: [SUINavSlot(id: slotId, icon: icon, label: label, badge: badge, frame: g.frame(in: .named("suiNavBar")), active: active, select: select)]
+                        )
                     }
                 }
             }
@@ -75,6 +90,6 @@ public struct SUINavItem: View {
         .buttonStyle(.plain)
         .accessibilityLabel(label)
         .accessibilityAddTraits(active ? .isSelected : [])
-        .suiLayout(layout)
+        .suiLayout(layout))
     }
 }

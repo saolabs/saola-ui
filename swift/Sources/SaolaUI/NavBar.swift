@@ -4,6 +4,7 @@ import SaolaNative
 public struct SUINavBar<Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
+    @Environment(\.saolaHasNativeTabHost) private var hasNativeTabHost
 
     public let variant: String
     public let layout: SUILayoutProps
@@ -17,13 +18,14 @@ public struct SUINavBar<Content: View>: View {
 
     public var body: some View {
         let colors = theme.colors(systemScheme: systemScheme)
-        // iOS: tab bar nào cũng là kính nổi (HIG), kể cả `standard`; thanh đặc chỉ còn trên macOS
         #if os(iOS)
-        let glass = true
+        if #available(iOS 26.0, *), hasNativeTabHost {
+            SUINativeTabBarBridge(tint: colors.primary, content: content)
+        } else {
+            SUIFloatingBar(content: content).suiLayout(layout)
+        }
         #else
-        let glass = variant == "floating"
-        #endif
-        if glass {
+        if variant == "floating" {
             SUIFloatingBar(content: content).suiLayout(layout)
         } else {
             HStack(spacing: 0) { content() }
@@ -33,16 +35,22 @@ public struct SUINavBar<Content: View>: View {
                 .overlay(alignment: .top) { colors.outlineVariant.frame(height: 1) }
                 .suiLayout(layout)
         }
+        #endif
     }
 }
 
-/// Một mục trong thanh nổi báo khung và hành động của nó, để thanh vẽ viên chọn và cho kéo ngón tay qua lại.
+/// Một mục trong thanh điều hướng báo thông tin và hành động của nó lên `SUINavBar`.
 struct SUINavSlot: Equatable {
     let id: String
+    let icon: String
+    let label: String
+    let badge: String
     let frame: CGRect
     let active: Bool
-    let select: () -> Void
-    static func == (a: Self, b: Self) -> Bool { a.id == b.id && a.frame == b.frame && a.active == b.active }
+    let select: @MainActor () -> Void
+    static func == (a: Self, b: Self) -> Bool {
+        a.id == b.id && a.icon == b.icon && a.label == b.label && a.badge == b.badge && a.frame == b.frame && a.active == b.active
+    }
 }
 
 struct SUINavSlotKey: PreferenceKey {
@@ -51,15 +59,70 @@ struct SUINavSlotKey: PreferenceKey {
 }
 
 private struct SUIFloatingNavKey: EnvironmentKey { static let defaultValue = false }
+private struct SUINativeTabCollectKey: EnvironmentKey { static let defaultValue = false }
 
 extension EnvironmentValues {
     var suiFloatingNav: Bool {
         get { self[SUIFloatingNavKey.self] }
         set { self[SUIFloatingNavKey.self] = newValue }
     }
+
+    /// `true` khi `SUINavBar` chỉ thu thập mục để gửi lên `UITabBarController` gốc của iOS 26+.
+    var suiNativeTabCollect: Bool {
+        get { self[SUINativeTabCollectKey.self] }
+        set { self[SUINativeTabCollectKey.self] = newValue }
+    }
 }
 
-/// Tab bar kiểu iOS: viên kính lỏng nổi trên nội dung, không nền phía sau. Bấm, hoặc giữ rồi kéo viên chọn sang mục khác.
+#if os(iOS)
+/// Thu thập các `SUINavItem` và chuyển thẳng sang `UITabBarController` gốc (hiệu ứng Liquid Glass hệ thống).
+@available(iOS 26.0, *)
+private struct SUINativeTabBarBridge<Content: View>: View {
+    let tint: Color
+    let content: () -> Content
+    @State private var owner = UUID()
+    @State private var slots: [SUINavSlot] = []
+
+    var body: some View {
+        HStack(spacing: 0) { content() }
+            .environment(\.suiNativeTabCollect, true)
+            .frame(width: 0, height: 0)
+            .clipped()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onPreferenceChange(SUINavSlotKey.self) { next in
+                slots = next
+                publish(next)
+            }
+            .onChange(of: tint) { _, _ in
+                if !slots.isEmpty { publish(slots) }
+            }
+            .onAppear {
+                if !slots.isEmpty { publish(slots) }
+            }
+            .onDisappear {
+                SaolaTabBarState.shared.clear(owner: owner)
+            }
+    }
+
+    @MainActor
+    private func publish(_ next: [SUINavSlot]) {
+        let items = next.map { s in
+            SaolaNativeTabItem(
+                id: s.id,
+                title: s.label,
+                badge: s.badge,
+                image: SUIIcon.uiImage(s.icon),
+                active: s.active,
+                select: s.select
+            )
+        }
+        SaolaTabBarState.shared.update(owner: owner, items: items, tint: tint)
+    }
+}
+#endif
+
+/// Thanh nổi dự phòng cho iOS < 26, macOS `floating` và SwiftUI Preview (ngoài `SaolaRoot`).
 private struct SUIFloatingBar<Content: View>: View {
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.suiTheme) private var theme
@@ -76,19 +139,18 @@ private struct SUIFloatingBar<Content: View>: View {
         let colors = theme.colors(systemScheme: systemScheme)
         HStack(spacing: 0) { content() }
             .environment(\.suiFloatingNav, true)
-            .background(alignment: .topLeading) { pill(colors.onSurface) }
-            .coordinateSpace(name: "suiNavBar")
-            .onPreferenceChange(SUINavSlotKey.self) { slots = $0 }
             .padding(4)
             .frame(maxWidth: .infinity)
             .frame(height: 60)
+            .background(alignment: .topLeading) { pill(colors.onSurface) }
+            .coordinateSpace(name: "suiNavBar")
+            .onPreferenceChange(SUINavSlotKey.self) { slots = $0 }
             .modifier(SUIGlassCapsule())
             .simultaneousGesture(
                 DragGesture(minimumDistance: 8, coordinateSpace: .named("suiNavBar"))
                     .onChanged { dragX = $0.location.x }
                     .onEnded { g in
                         dragX = nil
-                        // thả ở mục xuất phát thì nút của mục đó đã tự nhận cú bấm
                         if let target = slot(at: g.location.x), target.id != slot(at: g.startLocation.x)?.id { target.select() }
                     }
             )
