@@ -10,11 +10,22 @@ fn web_menu_list_is_kept_inside_the_screen() {
     let triggers = sao.lines().filter(|l| l.contains("aria-haspopup=\"menu\"")).collect::<Vec<_>>();
     assert_eq!(triggers.len(), 2);
     assert!(triggers.iter().all(|l| l.contains("@click(toggle(event))")), "nút mở nào cũng phải đo vị trí trước khi mở");
-    assert!(sao.contains(":style=\"'--sui-menu-edge: ' + edge + 'px'\""));
+    assert!(sao.contains(":style=\"'--sui-menu-edge: ' + edge + 'px; --sui-menu-top: ' + top + 'px; --sui-menu-bottom: ' + bottom + 'px'\""));
 
     let css = read("saola-ui.css");
     let list = css.lines().find(|l| l.starts_with(".sui-menu__list {")).unwrap();
     assert!(list.contains("right: 0; translate: max(0px, 100% + 8px - var(--sui-menu-edge, 100vw));"), "{list}");
+}
+
+/// Danh sách dài hơn phần màn hình còn lại phải cuộn được, mở xuống hay mở lên cũng vậy; không thì mục ở đầu nằm ngoài màn hình.
+#[test]
+fn web_menu_list_scrolls_when_the_screen_is_too_short() {
+    let css = fs::read_to_string(library_dir().join("sao/saola-ui.css")).unwrap();
+    let rule = |start: &str| css.lines().find(|l| l.starts_with(start)).unwrap();
+    let list = rule(".sui-menu__list {");
+    assert!(list.contains("overflow-y: auto;") && list.contains("100dvh - var(--sui-menu-bottom, 0px)"), "{list}");
+    let up = rule(".sui-menu__list--top {");
+    assert!(up.contains("max-height: max(160px, var(--sui-menu-top, 100dvh) - 12px);"), "{up}");
 }
 
 /// `collapse`: ở màn hẹp nhãn chỉ ẩn khỏi mắt (`display: none` thì trình đọc màn hình không còn tên nút), và nút không có icon
