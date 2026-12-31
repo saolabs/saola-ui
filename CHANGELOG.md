@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.16 - 2026-12-31
 
 - Thêm (web, iOS, macOS, Android): prop `colors` của `Theme` để dự án đặt màu riêng cho nền trang (`surface`), cột bên của `Scaffold` (`sidebar`) và `NavRail` (`rail`); nền tối đặt trong `dark`. Không truyền thì mọi thứ như cũ. Thẻ, menu, hộp thoại không đổi theo.
 - Thêm (mọi nền tảng): hai vai màu `sidebar` và `rail`, mặc định bằng `surfaceContainerLow`. Dự án web đang ghi đè `--sui-color-surface-container-low` để đổi màu cột bên hoặc rail thì chuyển sang `--sui-color-sidebar`, `--sui-color-rail`.
