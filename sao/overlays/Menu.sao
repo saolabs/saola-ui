@@ -17,14 +17,23 @@
 <script setup lang="ts">
     // Danh sách neo theo mép phải của nút. CSS cần vị trí mép đó trên màn hình để đẩy danh sách vào khi nút nằm sát mép trái.
     function toggle(e: MouseEvent) {
+        (e.currentTarget as HTMLElement).focus(); // Safari không focus nút khi bấm chuột, mà onKey chỉ nhận phím khi focus nằm trong menu
         setEdge(((e.currentTarget as HTMLElement).closest('.sui-menu') as HTMLElement).getBoundingClientRect().right);
         setOpen(!open);
+    }
+
+    // Trả focus về nút vì mục đang focus biến mất cùng danh sách. Chặn nổi bọt để hộp thoại chứa menu không đóng theo.
+    function onKey(e: KeyboardEvent) {
+        if (e.key !== 'Escape' || !open) return;
+        e.stopPropagation();
+        setOpen(false);
+        ((e.currentTarget as HTMLElement).querySelector('.sui-menu__trigger') as HTMLElement).focus();
     }
 </script>
 
 {{-- Bấm một mục: sự kiện click của mục nổi lên khung danh sách, khung đóng menu. --}}
 <template>
-    <div class="sui-menu {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+    <div class="sui-menu {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" @keydown(onKey(event))>
         @if(label)
             <button type="button" class="sui-menu__trigger sui-menu__trigger--text" @class({ 'sui-menu__trigger--collapse': collapse && icon !== 'more-vertical' }) aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" @click(toggle(event))><Icon #if="icon !== 'more-vertical'" :name="icon" :size="18" /><span class="sui-menu__text">{{ label }}</span><Icon #if="caret" name="chevron-down" :size="15" /></button>
         @else

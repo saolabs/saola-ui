@@ -37,3 +37,14 @@ fn web_menu_button_spaces_its_icon_from_its_label() {
     let button = css.lines().find(|l| l.starts_with(".sui-menu__trigger--text {")).unwrap();
     assert!(button.contains("gap: 4px;"), "{button}");
 }
+
+/// Phím nổi từ nút hoặc mục đang focus lên khung menu: khung phải nghe phím, và bấm nút phải focus nút (Safari không tự làm).
+#[test]
+fn web_menu_closes_on_escape_and_returns_focus_to_its_button() {
+    let sao = fs::read_to_string(library_dir().join("sao/overlays/Menu.sao")).unwrap();
+    let root = sao.lines().find(|l| l.contains("<div class=\"sui-menu ")).unwrap();
+    assert!(root.contains("@keydown(onKey(event))"), "{root}");
+    assert!(sao.contains("(e.currentTarget as HTMLElement).focus();"));
+    let (_, on_key) = sao.split_once("function onKey(").unwrap();
+    assert!(on_key.contains("'Escape'") && on_key.contains("setOpen(false);") && on_key.contains("querySelector('.sui-menu__trigger') as HTMLElement).focus();"));
+}

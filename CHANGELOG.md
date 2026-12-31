@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.18 - 2026-12-31
+
+- Sửa (web): phím Escape đóng `Menu` và trả focus về nút mở. Menu nằm trong hộp thoại thì Escape chỉ đóng menu.
+
 ## 0.3.17 - 2026-12-31
 
 - Thêm: spec của prop nhận object khai được `keys`; `Theme` khai các khoá của `colors`. Với saola-compiler 0.0.26, gõ sai khoá (`sidebr`) là lỗi khi `saola check` và khi biên dịch; trước đây màu lặng lẽ giữ mặc định.
