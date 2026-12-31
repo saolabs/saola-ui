@@ -41,6 +41,7 @@ fun SUITopAppBar(
     title: String = "",
     size: String = "small",
     backButton: Boolean = false,
+    subtitle: String = "",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
@@ -61,7 +62,10 @@ fun SUITopAppBar(
             leading?.invoke()
         }
         Row(Modifier.weight(1f).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (title.isNotEmpty()) Text(title, style = if (size == "large") suiTextStyle(32f, 40f, 700, colors.onSurface) else suiTextStyle(22f, 28f, 500, colors.onSurface), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (title.isNotEmpty()) Column {
+                Text(title, style = if (size == "large") suiTextStyle(32f, 40f, 700, colors.onSurface) else suiTextStyle(22f, 28f, 500, colors.onSurface), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (subtitle.isNotEmpty()) Text(subtitle, style = if (size == "large") suiTextStyle(20f, 26f, 700, colors.onSurfaceVariant) else suiTextStyle(13f, 18f, 600, colors.onSurfaceVariant), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
             CompositionLocalProvider(LocalSUIInFlexLayout provides false) { content() }
         }
         if (trailing != null) Row(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) { trailing() }

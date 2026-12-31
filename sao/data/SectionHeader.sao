@@ -5,6 +5,8 @@
     subtitle: string = '',
     chevron: boolean = false,
     actionLabel: string = '',
+    collapsible: boolean = false,
+    open: boolean = true,
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -12,22 +14,42 @@
 )
 
 <template>
-    <div #if="actionLabel" class="sui-section-header sui-section-header--action {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
-        <h3 class="sui-section-header__text">{{ title }}</h3>
-        <button type="button" class="sui-section-header__action" @click($view.emit('action'))>{{ actionLabel }}<Icon name="arrow-right" :size="14" /></button>
+    <div #if="actionLabel || @hasSlot('trailing')" class="sui-section-header sui-section-header--action {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <div class="sui-section-header__lead">
+            <h3 class="sui-section-header__text">{{ title }}</h3>
+            @if(subtitle)
+                <span class="sui-section-header__subtitle">{{ subtitle }}</span>
+            @endif
+        </div>
+        <div class="sui-section-header__end">
+            @if(@hasSlot('trailing'))
+                @slot('trailing')
+            @endif
+            @if(actionLabel)
+                <button type="button" class="sui-section-header__action" @click($view.emit('action'))>{{ actionLabel }}<Icon name="arrow-right" :size="14" /></button>
+            @endif
+        </div>
     </div>
     <button
         #else
         type="button"
         class="sui-section-header {{ suiClass }}"
-        @class({ 'sui-section-header--link': chevron, 'sui-hidden': suiHidden })
+        @class({ 'sui-section-header--link': chevron || collapsible, 'sui-section-header--collapsible': collapsible, 'sui-hidden': suiHidden })
+        :aria-expanded="collapsible ? (open ? 'true' : 'false') : null"
         :style="suiLayoutStyle + suiStyle"
         @click($view.emit('click'))
     >
-        <span class="sui-section-header__title">
-            <span class="sui-section-header__text">{{ title }}</span>
-            @if(chevron)
-                <Icon name="chevron-right" :size="20" />
+        <span class="sui-section-header__row">
+            <span class="sui-section-header__title">
+                <span class="sui-section-header__text">{{ title }}</span>
+                @if(chevron && !collapsible)
+                    <Icon name="chevron-right" :size="20" />
+                @endif
+            </span>
+            @if(collapsible)
+                <span class="sui-section-header__toggle" @class({ 'sui-section-header__toggle--closed': !open })>
+                    <Icon name="chevron-down" :size="18" />
+                </span>
             @endif
         </span>
         @if(subtitle)

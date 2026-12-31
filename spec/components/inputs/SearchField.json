@@ -13,6 +13,14 @@
     "disabled": {
       "type": "boolean",
       "default": false
+    },
+    "shape": {
+      "type": "enum",
+      "values": [
+        "pill",
+        "rounded"
+      ],
+      "default": "pill"
     }
   },
   "events": {
@@ -25,7 +33,13 @@
       "when": "Enter / nút tìm trên bàn phím"
     }
   },
-  "slots": {},
+  "slots": {
+    "trailing": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
   "states": [
     "enabled",
     "disabled"

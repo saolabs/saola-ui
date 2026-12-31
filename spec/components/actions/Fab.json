@@ -21,6 +21,15 @@
         "lg"
       ],
       "default": "md"
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "filled",
+        "glass"
+      ],
+      "default": "filled",
+      "note": "glass: nút nổi tròn/pill kính lỏng (iOS 26+ .glassEffect, web backdrop blur)"
     }
   },
   "events": {

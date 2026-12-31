@@ -2,7 +2,7 @@
   "specVersion": 1,
   "library": "saolaui",
   "crate": "saola-ui",
-  "version": "0.3.19",
+  "version": "0.4.0",
   "swiftModule": "SaolaUI",
   "swiftSources": "swift/Sources/SaolaUI",
   "kotlinPackage": "dev.saola.ui",
@@ -735,6 +735,29 @@
         }
       }
     },
+    "feedback::ProgressRing": {
+      "name": "ProgressRing",
+      "group": "feedback",
+      "saoView": "saolaui.feedback.ProgressRing",
+      "spec": "spec/components/feedback/ProgressRing.json",
+      "targets": {
+        "web": {
+          "sao": "sao/feedback/ProgressRing.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/ProgressRing.swift",
+          "symbol": "SUIProgressRing"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ProgressRing.kt",
+          "symbol": "SUIProgressRing"
+        },
+        "rust": {
+          "file": "src/desktop/ProgressRing.rs",
+          "symbol": "saola_ui::desktop::progress_ring"
+        }
+      }
+    },
     "feedback::Skeleton": {
       "name": "Skeleton",
       "group": "feedback",
@@ -1425,6 +1448,29 @@
         }
       }
     },
+    "layout::ListGroup": {
+      "name": "ListGroup",
+      "group": "layout",
+      "saoView": "saolaui.layout.ListGroup",
+      "spec": "spec/components/layout/ListGroup.json",
+      "targets": {
+        "web": {
+          "sao": "sao/layout/ListGroup.sao"
+        },
+        "swift": {
+          "file": "swift/Sources/SaolaUI/ListGroup.swift",
+          "symbol": "SUIListGroup"
+        },
+        "kotlin": {
+          "file": "kotlin/saolaui/src/main/kotlin/dev/saola/ui/ListGroup.kt",
+          "symbol": "SUIListGroup"
+        },
+        "rust": {
+          "file": "src/desktop/ListGroup.rs",
+          "symbol": "saola_ui::desktop::list_group"
+        }
+      }
+    },
     "layout::Row": {
       "name": "Row",
       "group": "layout",
@@ -1937,6 +1983,7 @@
     "Banner": "feedback::Banner",
     "EmptyState": "feedback::EmptyState",
     "ProgressBar": "feedback::ProgressBar",
+    "ProgressRing": "feedback::ProgressRing",
     "Skeleton": "feedback::Skeleton",
     "Spinner": "feedback::Spinner",
     "Avatar": "foundation::Avatar",
@@ -1967,6 +2014,7 @@
     "Footer": "layout::Footer",
     "Grid": "layout::Grid",
     "Hero": "layout::Hero",
+    "ListGroup": "layout::ListGroup",
     "Row": "layout::Row",
     "Scaffold": "layout::Scaffold",
     "ScrollView": "layout::ScrollView",

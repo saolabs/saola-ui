@@ -49,6 +49,8 @@ fun SUIMenuItem(
     disabled: Boolean = false,
     href: String = "",
     selected: Boolean = false,
+    subtitle: String = "",
+    divider: Boolean = false,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
@@ -56,8 +58,16 @@ fun SUIMenuItem(
     val colors = LocalSUITheme.current.colors
     val close = LocalSUIMenuClose.current
     val tint = if (destructive) colors.error else colors.onSurface
+    if (divider) {
+        androidx.compose.material3.HorizontalDivider(color = colors.outlineVariant)
+    }
     DropdownMenuItem(
-        text = { Text(label, style = suiTextStyle(14f, 20f, if (selected) 600 else 400, tint)) },
+        text = {
+            androidx.compose.foundation.layout.Column {
+                Text(label, style = suiTextStyle(14f, 20f, if (selected) 600 else 400, tint))
+                if (subtitle.isNotEmpty()) Text(subtitle, style = suiTextStyle(12f, 16f, 400, colors.onSurfaceVariant))
+            }
+        },
         onClick = { close(); onClick(); if (href.isNotEmpty()) SaolaRouter.open(href) },
         enabled = !disabled,
         modifier = modifier.suiComponentLayout(layout),

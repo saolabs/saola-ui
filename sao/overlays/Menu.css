@@ -32,6 +32,10 @@
 
 a.sui-menu__item { text-decoration: none; }
 
-.sui-menu__label { flex: 1; }
+.sui-menu__label { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 1px; }
+
+.sui-menu__subtitle { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sui-color-on-surface-variant); }
+
+.sui-menu__item--divider { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--sui-color-outline-variant); }
 
 .sui-menu__item--selected { font-weight: 600; }

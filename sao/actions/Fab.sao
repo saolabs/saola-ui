@@ -4,6 +4,7 @@
     icon: string,
     label: string = '',
     size: string = 'md',
+    variant: string = 'filled',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -11,7 +12,7 @@
 )
 
 <template>
-    <button type="button" class="sui-fab sui-fab--{{ size }} {{ suiClass }}" @class({ 'sui-fab--extended': label, 'sui-hidden': suiHidden }) :aria-label="label ? label : icon" :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
+    <button type="button" class="sui-fab sui-fab--{{ size }} sui-fab--{{ variant }} {{ suiClass }}" @class({ 'sui-fab--extended': label, 'sui-hidden': suiHidden }) :aria-label="label ? label : icon" :style="suiLayoutStyle + suiStyle" @click($view.emit('click'))>
         <Icon :name="icon" :size="24" />
         @if(label)
             <span>{{ label }}</span>

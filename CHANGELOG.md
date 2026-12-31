@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - 2027-01-01
+
+- Thêm (mọi nền tảng): `ListGroup` (khung danh sách nhóm inset bo góc không đệm kép, hỗ trợ thu gọn `collapsible`/`open` và slot `trailing`) và `ProgressRing` (vòng tiến độ theo tỷ lệ `0..1`, tùy chỉnh `size`, `thickness`, `tone`, `label`).
+- Thêm (mọi nền tảng): biến thể kính lỏng `variant="glass"` cho `IconButton` và `Fab` (dùng `.glassEffect` gốc trên iOS/macOS 26+ cho cả `Button`, `IconButton`, `Fab`).
+- Thêm (mọi nền tảng): `MenuItem` hỗ trợ `subtitle` (dòng phụ) và `divider` (vạch chia nhóm trong `Menu`).
+- Thêm (mọi nền tảng): `SectionHeader` thêm `collapsible`, `open` và slot `trailing`; `SearchField` thêm `shape` (`pill` | `rounded`) và slot `trailing`; `TopAppBar` thêm `subtitle`; `Card` thêm `tone` và slot `header`/`footer`; `MediaCard` thêm `variant` (`vertical` | `hero` | `horizontal`), `eyebrow` và slot `footer`; `Banner` thêm prop `icon`.
+
 ## 0.3.19 - 2026-12-31
 
 - Thêm (iOS 26+): `NavBar` và `NavItem` đẩy danh sách mục (kèm icon `UIImage` template 24pt) lên `UITabBarController` gốc của `saola-native` (0.4.16+) để dùng hiệu ứng giọt nước kính lỏng hệ thống; `Scaffold` ẩn `bottomBar` khi mở ngăn kéo trái.

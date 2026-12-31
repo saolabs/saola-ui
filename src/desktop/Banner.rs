@@ -5,6 +5,7 @@ pub struct Props {
     pub title: String,
     pub message: String,
     pub tone: String,
+    pub icon: String,
     pub layout: LayoutProps,
 }
 

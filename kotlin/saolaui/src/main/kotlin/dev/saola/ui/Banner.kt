@@ -33,25 +33,27 @@ fun SUIBanner(
     compact: Boolean = false,
     closable: Boolean = false,
     closeLabel: String = "Đóng",
+    icon: String = "",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClose: () -> Unit = {},
     content: @Composable () -> Unit = {},
 ) {
     val colors = LocalSUITheme.current.colors
-    val (back, ink, icon) = when (tone) {
+    val (back, ink, defaultIcon) = when (tone) {
         "success" -> Triple(colors.successContainer, colors.onSuccessContainer, "check-circle")
         "warning" -> Triple(colors.warningContainer, colors.onWarningContainer, "warning")
         "error" -> Triple(colors.errorContainer, colors.onErrorContainer, "error")
         else -> Triple(colors.infoContainer, colors.onInfoContainer, "info")
     }
+    val iconName = icon.ifEmpty { defaultIcon }
     Row(
         modifier.suiComponentLayout(layout).fillMaxWidth().background(back, RoundedCornerShape(12.dp)).padding(start = if (compact) 12.dp else 16.dp, end = if (compact) 4.dp else 16.dp, top = if (compact) 4.dp else 12.dp, bottom = if (compact) 4.dp else 12.dp),
         horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 12.dp),
         verticalAlignment = if (compact) Alignment.CenterVertically else Alignment.Top,
     ) {
         CompositionLocalProvider(LocalContentColor provides ink) {
-            if (!compact) SUIIcon(name = icon, size = 20.0, color = "inherit")
+            if (!compact) SUIIcon(name = iconName, size = 20.0, color = "inherit")
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (title.isNotEmpty()) Text(title, style = suiTextStyle(14f, 20f, 600, ink))
                 if (message.isNotEmpty()) Text(message, style = suiTextStyle(14f, 20f, 400, ink))

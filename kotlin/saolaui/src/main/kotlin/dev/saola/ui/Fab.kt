@@ -48,18 +48,23 @@ fun SUIFab(
     icon: String,
     label: String = "",
     size: String = "md",
+    variant: String = "filled",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
     val colors = LocalSUITheme.current.colors
     val side = when (size) { "sm" -> 40.dp; "lg" -> 96.dp; else -> 56.dp }
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(when (size) { "sm" -> 12.dp; "lg" -> 28.dp; else -> 16.dp })
+    val isGlass = variant == "glass"
+    val shape = if (isGlass) androidx.compose.foundation.shape.CircleShape else androidx.compose.foundation.shape.RoundedCornerShape(when (size) { "sm" -> 12.dp; "lg" -> 28.dp; else -> 16.dp })
+    val bg = if (isGlass) colors.surfaceContainerLow.copy(alpha = 0.82f) else colors.primaryContainer
+    val fg = if (isGlass) colors.onSurface else colors.onPrimaryContainer
     androidx.compose.foundation.layout.Row(
         modifier.suiComponentLayout(layout)
             .defaultMinSize(minWidth = side, minHeight = side)
-            .shadow(6.dp, shape)
-            .background(colors.primaryContainer, shape)
+            .shadow(if (isGlass) 4.dp else 6.dp, shape)
+            .background(bg, shape)
+            .let { if (isGlass) it.border(1.dp, colors.outlineVariant.copy(alpha = 0.65f), shape) else it }
             .clip(shape)
             .clickable(onClick = onClick)
             .padding(start = if (label.isEmpty()) 0.dp else 16.dp, end = if (label.isEmpty()) 0.dp else 20.dp)
@@ -67,7 +72,7 @@ fun SUIFab(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
     ) {
-        CompositionLocalProvider(LocalContentColor provides colors.onPrimaryContainer) { SUIIcon(name = icon, size = 24.0, color = "inherit") }
-        if (label.isNotEmpty()) Text(label, style = suiTextStyle(16f, 24f, 500, colors.onPrimaryContainer))
+        CompositionLocalProvider(LocalContentColor provides fg) { SUIIcon(name = icon, size = 24.0, color = "inherit") }
+        if (label.isNotEmpty()) Text(label, style = suiTextStyle(16f, 24f, 500, fg))
     }
 }

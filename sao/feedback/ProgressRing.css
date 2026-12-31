@@ -1,0 +1,29 @@
+.sui-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--sui-ring-size, 64px);
+  height: var(--sui-ring-size, 64px);
+  --sui-ring-color: var(--sui-color-primary);
+  font-family: var(--sui-font-sans);
+}
+
+.sui-ring--secondary { --sui-ring-color: var(--sui-color-secondary); }
+.sui-ring--success { --sui-ring-color: var(--sui-color-success); }
+.sui-ring--warning { --sui-ring-color: var(--sui-color-warning); }
+.sui-ring--error { --sui-ring-color: var(--sui-color-error); }
+
+.sui-ring__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--sui-ring-color) var(--sui-ring-pct, 0%), var(--sui-color-surface-container-highest) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--sui-ring-thick, 7px)), #000 calc(100% - var(--sui-ring-thick, 7px) + 0.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--sui-ring-thick, 7px)), #000 calc(100% - var(--sui-ring-thick, 7px) + 0.5px));
+}
+
+.sui-ring__center { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.sui-ring__label { font-size: 13px; line-height: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sui-color-on-surface); }

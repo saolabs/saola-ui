@@ -8,6 +8,8 @@ pub struct Props {
     pub disabled: bool,
     pub href: String,
     pub selected: bool,
+    pub subtitle: String,
+    pub divider: bool,
     pub layout: LayoutProps,
 }
 
@@ -25,7 +27,14 @@ pub fn render(props: &Props, key: impl Into<String>, on_click: Option<Handler>) 
     if props.selected {
         lbl.style.set("font-weight", "600");
     }
-    children.push(lbl);
+    if props.subtitle.is_empty() {
+        children.push(lbl);
+    } else {
+        let mut sub = text_node(format!("{key}-sub"), props.subtitle.clone());
+        sub.style.set("font-size", "12px");
+        set_role_color(&mut sub.style, &theme, "color", "onSurfaceVariant");
+        children.push(styled("div", format!("{key}-txt"), &[("display", "flex"), ("flex-direction", "column"), ("flex-grow", "1")], vec![lbl, sub]));
+    }
     if props.selected {
         children.push(icon::render(
             &icon::Props { name: "check".to_string(), size: 20.0, ..Default::default() },

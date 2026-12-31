@@ -3,6 +3,7 @@
 @props(
     placeholder: string = 'Tìm kiếm',
     disabled: boolean = false,
+    shape: string = 'pill',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -25,7 +26,7 @@
 </script>
 
 <template>
-    <label class="sui-search {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+    <div class="sui-search sui-search--{{ shape }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
         <Icon name="search" :size="20" />
         <input
             type="search"
@@ -37,5 +38,8 @@
             @input(changed($event.target.value))
             @keydown(onKey($event))
         >
-    </label>
+        @if(@hasSlot('trailing'))
+            <div class="sui-search__trailing">@slot('trailing')</div>
+        @endif
+    </div>
 </template>

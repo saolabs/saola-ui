@@ -9,6 +9,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
     public let title: String
     public let size: String
     public let backButton: Bool
+    public let subtitle: String
     public let layout: SUILayoutProps
     private let leading: () -> Leading
     private let trailing: () -> Trailing
@@ -18,6 +19,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
         title: String = "",
         size: String = "small",
         backButton: Bool = false,
+        subtitle: String = "",
         layout: SUILayoutProps = .default,
         @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
         @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() },
@@ -26,6 +28,7 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
         self.title = title
         self.size = size
         self.backButton = backButton
+        self.subtitle = subtitle
         self.layout = layout
         self.leading = leading
         self.trailing = trailing
@@ -56,9 +59,17 @@ public struct SUITopAppBar<Leading: View, Trailing: View, Content: View>: View {
             .fixedSize(horizontal: true, vertical: false)
             HStack(spacing: 8) {
                 if !title.isEmpty {
-                    Text(title)
-                        .font(SUIFont.font(size: size == "large" ? 32 : 22, weight: size == "large" ? 700 : 500, scale: theme.fontScale))
-                        .lineLimit(1)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(title)
+                            .font(SUIFont.font(size: size == "large" ? 32 : 22, weight: size == "large" ? 700 : 500, scale: theme.fontScale))
+                            .lineLimit(1)
+                        if !subtitle.isEmpty {
+                            Text(subtitle)
+                                .font(SUIFont.font(size: size == "large" ? 20 : 13, weight: size == "large" ? 700 : 600, scale: theme.fontScale))
+                                .foregroundStyle(colors.onSurfaceVariant)
+                                .lineLimit(1)
+                        }
+                    }
                 }
                 content()
             }

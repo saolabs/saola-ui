@@ -22,10 +22,33 @@
         "outlined"
       ],
       "default": "elevated"
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "neutral",
+      "note": "pha màu bề mặt thẻ theo vai trò màu (hỗ trợ cả sáng và tối)"
     }
   },
   "events": {},
   "slots": {
+    "header": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "footer": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
     "default": {
       "content": "block",
       "required": false,

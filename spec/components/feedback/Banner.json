@@ -36,6 +36,11 @@
     "closeLabel": {
       "type": "string",
       "default": "Đóng"
+    },
+    "icon": {
+      "type": "icon",
+      "optional": true,
+      "note": "biểu tượng riêng thay cho icon mặc định theo tone"
     }
   },
   "events": {

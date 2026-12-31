@@ -5,3 +5,5 @@
 .sui-fab--lg { width: 96px; height: 96px; border-radius: 28px; }
 
 .sui-fab--extended { width: auto; padding: 0 20px 0 16px; }
+
+.sui-fab--glass { border-radius: var(--sui-radius-full, 9999px); background-color: color-mix(in srgb, var(--sui-color-surface-container-low) 68%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); color: var(--sui-color-on-surface); border: 1px solid color-mix(in srgb, var(--sui-color-outline-variant) 70%, transparent); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); }

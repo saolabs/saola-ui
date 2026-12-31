@@ -40,19 +40,22 @@ import androidx.compose.foundation.clickable
 fun SUISearchField(
     placeholder: String = "Tìm kiếm",
     disabled: Boolean = false,
+    shape: String = "pill",
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onInput: (String) -> Unit = {},
     onSubmit: (String) -> Unit = {},
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalSUITheme.current.colors
     var text by remember { mutableStateOf("") }
     var focused by remember { mutableStateOf(false) }
     val style = suiTextStyle(16f, 24f, 400, colors.onSurface)
+    val boxShape = if (shape == "rounded") androidx.compose.foundation.shape.RoundedCornerShape(12.dp) else CircleShape
     Row(
         modifier.suiComponentLayout(layout).fillMaxWidth().height(44.dp)
-            .background(colors.surfaceContainerLowest, CircleShape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, CircleShape)
+            .background(colors.surfaceContainerLowest, boxShape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, boxShape)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -75,5 +78,8 @@ fun SUISearchField(
                 }
             },
         )
+        if (trailing != null) {
+            CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { trailing() }
+        }
     }
 }

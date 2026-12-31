@@ -18,7 +18,8 @@
         "standard",
         "filled",
         "tonal",
-        "outlined"
+        "outlined",
+        "glass"
       ],
       "default": "standard"
     },

@@ -1,0 +1,58 @@
+{
+  "name": "ProgressRing",
+  "path": "saolaui::feedback::ProgressRing",
+  "exportRoot": true,
+  "phase": "U12",
+  "role": "progressbar",
+  "layoutProps": true,
+  "props": {
+    "value": {
+      "type": "number",
+      "default": 0,
+      "note": "tiến độ từ 0 đến 1 (khớp ProgressBar)"
+    },
+    "size": {
+      "type": "number",
+      "default": 64
+    },
+    "thickness": {
+      "type": "number",
+      "default": 7
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "primary"
+    },
+    "label": {
+      "type": "string",
+      "default": "",
+      "note": "chữ ngắn đặt ở tâm vòng (vd: '82%')"
+    }
+  },
+  "events": {},
+  "slots": {
+    "default": {
+      "content": "inline",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "track": "color.surfaceContainerHighest",
+    "indicator": "color.<tone>"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.label"
+  }
+}

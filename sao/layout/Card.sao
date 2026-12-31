@@ -2,6 +2,7 @@
     title: string = '',
     subtitle: string = '',
     variant: string = 'elevated',
+    tone: string = 'neutral',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -9,7 +10,10 @@
 )
 
 <template>
-    <section class="sui-card sui-card--{{ variant }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+    <section class="sui-card sui-card--{{ variant }} sui-card--tone-{{ tone }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(@hasSlot('header'))
+            <div class="sui-card__top">@slot('header')</div>
+        @endif
         @if(title)
             <header class="sui-card__head">
                 <h3 class="sui-card__title">{{ title }}</h3>
@@ -19,5 +23,8 @@
             </header>
         @endif
         @children
+        @if(@hasSlot('footer'))
+            <div class="sui-card__footer">@slot('footer')</div>
+        @endif
     </section>
 </template>

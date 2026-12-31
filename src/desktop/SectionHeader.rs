@@ -5,6 +5,8 @@ pub struct Props {
     pub title: String,
     pub subtitle: String,
     pub action_label: String,
+    pub collapsible: bool,
+    pub open: bool,
     pub layout: LayoutProps,
 }
 

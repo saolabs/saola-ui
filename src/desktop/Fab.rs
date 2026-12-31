@@ -4,6 +4,7 @@ use super::{Handler, LayoutProps, Node, current_theme, set_role_color, text_node
 pub struct Props {
     pub label: String,
     pub extended: bool,
+    pub variant: String,
     pub layout: LayoutProps,
 }
 

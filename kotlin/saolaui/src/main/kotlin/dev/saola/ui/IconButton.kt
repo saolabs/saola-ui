@@ -61,6 +61,7 @@ fun SUIIconButton(
     val (bg, fg) = when (variant) {
         "filled" -> colors.primary to colors.onPrimary
         "tonal" -> colors.secondaryContainer to colors.onSecondaryContainer
+        "glass" -> colors.surfaceContainerLow.copy(alpha = 0.78f) to (if (selected) colors.primary else colors.onSurface)
         else -> Color.Transparent to (if (selected) colors.primary else colors.onSurfaceVariant)
     }
     androidx.compose.foundation.layout.Box(
@@ -69,9 +70,16 @@ fun SUIIconButton(
             .suiComponentLayout(layout)
             .size(d)
             .alpha(if (disabled) 0.38f else 1f)
+            .let { if (variant == "glass") it.shadow(3.dp, androidx.compose.foundation.shape.CircleShape) else it }
             .clip(androidx.compose.foundation.shape.CircleShape)
             .then(if (fill != null) Modifier.background(fill) else Modifier.background(bg))
-            .let { if (variant == "outlined") it.border(1.dp, colors.outline, androidx.compose.foundation.shape.CircleShape) else it }
+            .let {
+                when (variant) {
+                    "outlined" -> it.border(1.dp, colors.outline, androidx.compose.foundation.shape.CircleShape)
+                    "glass" -> it.border(1.dp, colors.outlineVariant.copy(alpha = 0.65f), androidx.compose.foundation.shape.CircleShape)
+                    else -> it
+                }
+            }
             .clickable(enabled = !disabled, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },
     ) {

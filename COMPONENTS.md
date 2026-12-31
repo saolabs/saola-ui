@@ -9,8 +9,8 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 |---|---|---|---|
 | `Button` | `variant` (filled\|tonal\|outlined\|text\|elevated\|glass), `size` (sm\|md\|lg), `disabled` = false, `loading` = false, `icon`, `trailingIcon`, `fullWidth` = false, `type` (button\|submit), `press` (inherit\|ripple\|fade\|none) | `click` | `default` |
 | `Chip` | `label`*, `icon`, `selected` = false, `disabled` = false, `closable` = false, `closeLabel` = "Gỡ" | `click`, `close` | — |
-| `Fab` | `icon`*, `label`, `size` (sm\|md\|lg) | `click` | — |
-| `IconButton` | `icon`*, `label`*, `variant` (standard\|filled\|tonal\|outlined), `size` (sm\|md\|lg), `selected` = false, `disabled` = false | `click` | — |
+| `Fab` | `icon`*, `label`, `size` (sm\|md\|lg), `variant` (filled\|glass) | `click` | — |
+| `IconButton` | `icon`*, `label`*, `variant` (standard\|filled\|tonal\|outlined\|glass), `size` (sm\|md\|lg), `selected` = false, `disabled` = false | `click` | — |
 | `Link` | `to`*, `params`, `external` = false, `underline` (hover\|always\|none), `disabled` = false | `click` | `default` |
 
 ## chat
@@ -29,12 +29,12 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Badge` | `label`*, `tone` (primary\|neutral\|error) | — | — |
 | `Cover` | `title`*, `subtitle`, `color` = "#334155", `src`, `ratio` = 0.68 | `click` | — |
 | `ListItem` | `headline`*, `supporting`, `icon`, `selected` = false, `disabled` = false, `variant` (plain\|outlined), `lines` = 1 | `click` | `leading`, `trailing` |
-| `MediaCard` | `title`*, `subtitle`, `src`, `shape` (rounded\|circle), `icon` = "image" | `click` | — |
+| `MediaCard` | `title`*, `subtitle`, `src`, `shape` (rounded\|circle), `icon` = "image", `variant` (vertical\|hero\|horizontal), `eyebrow` | `click` | `footer` |
 | `MiniPlayer` | `title`*, `subtitle`, `src`, `playing` = false, `progress` = 0 | `toggle`, `next`, `open` | — |
 | `Rating` | `value`*, `count` | — | — |
 | `ReorderItem` | — | — | `default` |
 | `ReorderList` | — | `reorder` (array) | `default` |
-| `SectionHeader` | `title`*, `subtitle`, `chevron` = false, `actionLabel` | `click`, `action` | — |
+| `SectionHeader` | `title`*, `subtitle`, `chevron` = false, `actionLabel`, `collapsible` = false, `open` = true | `click`, `action` | `trailing` |
 | `Stat` | `label`*, `value`*, `hint`, `icon`, `tone` (neutral\|success\|error) | — | — |
 | `SwipeAction` | `label`*, `icon`, `tone` (primary\|danger\|neutral) | `click` | — |
 | `SwipeItem` | — | — | `default`, `actions` |
@@ -46,9 +46,10 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 
 | Component | Props (default; `*` required) | Events | Slots |
 |---|---|---|---|
-| `Banner` | `title`, `message`, `tone` (info\|success\|warning\|error), `compact` = false, `closable` = false, `closeLabel` = "Đóng" | `close` | `default` |
+| `Banner` | `title`, `message`, `tone` (info\|success\|warning\|error), `compact` = false, `closable` = false, `closeLabel` = "Đóng", `icon` | `close` | `default` |
 | `EmptyState` | `title`*, `message`, `icon` = "archive" | — | `default` |
 | `ProgressBar` | `value` = 0, `indeterminate` = false | — | — |
+| `ProgressRing` | `value` = 0, `size` = 64, `thickness` = 7, `tone` (primary\|secondary\|success\|warning\|error), `label` | — | `default` |
 | `Skeleton` | `shape` (text\|rect\|circle) | — | — |
 | `Spinner` | `size` = 24 | — | — |
 
@@ -73,7 +74,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Checkbox` | `checked` = false, `label`, `disabled` = false | `change` (boolean) | — |
 | `DatePicker` | `value`, `mode` (date\|time), `label`, `disabled` = false | `change` (string) | — |
 | `Radio` | `checked` = false, `label`, `disabled` = false | `select` | — |
-| `SearchField` | `placeholder` = "Tìm kiếm", `disabled` = false | `input` (string), `submit` (string) | — |
+| `SearchField` | `placeholder` = "Tìm kiếm", `disabled` = false, `shape` (pill\|rounded) | `input` (string), `submit` (string) | `trailing` |
 | `Segment` | — | — | `default` |
 | `SegmentItem` | `label`*, `icon`, `selected` = false | `click` | — |
 | `Select` | `label`, `placeholder`, `disabled` = false | `change` (string) | `default` |
@@ -88,12 +89,13 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 |---|---|---|---|
 | `Accordion` | `title`*, `open` = false | `toggle` (boolean) | `default` |
 | `Box` | `padding` = "0", `background`, `shape` (none\|xs\|sm\|md\|lg\|xl\|full), `border` = false, `elevation` (0\|1\|2\|3\|4\|5), `material` (solid\|tonal\|glass) | — | `default` |
-| `Card` | `title`, `subtitle`, `variant` (elevated\|filled\|outlined) | — | `default` |
+| `Card` | `title`, `subtitle`, `variant` (elevated\|filled\|outlined), `tone` (neutral\|primary\|secondary\|success\|warning\|error) | — | `header`, `footer`, `default` |
 | `Carousel` | `gap` = "md", `padding` = "md", `snap` = true | — | `default` |
 | `Divider` | `inset` = "0", `vertical` = false, `thickness` = 1 | — | — |
 | `Footer` | `note` | — | `default` |
 | `Grid` | `minItemWidth` = 140, `gap` = "md" | — | `default` |
 | `Hero` | `title`*, `subtitle`, `eyebrow`, `align` (center\|start) | — | `default` |
+| `ListGroup` | `title`, `subtitle`, `collapsible` = false, `open` = true | `toggle` | `trailing`, `default` |
 | `Row` | `gap` = "0", `align` (start\|center\|end\|stretch), `justify` (start\|center\|end\|between\|around\|evenly), `padding` = "0", `wrap` = false | — | `default` |
 | `Scaffold` | `drawerOpen` = false, `sidebarWidth` = 280, `skipLabel`, `drawerOnly` = false | `drawerClose` | `rail`, `sidebar`, `header`, `topBar`, `bottomBar`, `default` |
 | `ScrollView` | `anchor` (top\|bottom), `padding` = "0", `gap` = "0", `refreshing` = false | `refresh`, `end` | `default` |
@@ -113,7 +115,7 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Shortcut` | `icon`*, `label`*, `tone` (default\|accent\|muted\|plain) | `click` | — |
 | `TabItem` | `label`*, `icon`, `selected` = false, `count` | `click` | — |
 | `Tabs` | — | — | `default` |
-| `TopAppBar` | `title`, `size` (small\|large), `backButton` = false | — | `leading`, `trailing`, `default` |
+| `TopAppBar` | `title`, `size` (small\|large), `backButton` = false, `subtitle` | — | `leading`, `trailing`, `default` |
 
 ## overlays
 
@@ -122,6 +124,6 @@ Import with `@use saolaui::{ Name }`; pass a prop as `name="text"` or `:name="ex
 | `Alert` | `open` = false, `title`, `message`, `confirm` = "OK", `cancel`, `destructive` = false | `confirm`, `cancel` | — |
 | `Loading` | `open` = false, `message`, `duration` = 0 | `close` | — |
 | `Menu` | `icon` = "more-vertical", `label`, `caret` = false, `collapse` = false, `placement` (bottom\|top), `ariaLabel` | — | `default` |
-| `MenuItem` | `label`*, `icon`, `destructive` = false, `disabled` = false, `href`, `selected` = false | `click` | — |
+| `MenuItem` | `label`*, `icon`, `destructive` = false, `disabled` = false, `href`, `selected` = false, `subtitle`, `divider` = false | `click` | — |
 | `Modal` | `open` = false, `title`, `variant` (sheet\|dialog) | `close` | `default` |
 | `Toast` | `open` = false, `message`, `action`, `duration` = 3000 | `close`, `action` | — |

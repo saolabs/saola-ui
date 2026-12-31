@@ -6,6 +6,8 @@
     src: string = '',
     shape: string = 'rounded',
     icon: string = 'image',
+    variant: string = 'vertical',
+    eyebrow: string = '',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -13,17 +15,27 @@
 )
 
 <template>
-    <button type="button" class="sui-media sui-media--{{ shape }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle" :aria-label="subtitle ? title + ', ' + subtitle : title" @click($view.emit('click'))>
-        <span class="sui-media__art">
-            @if(src)
-                <img :src="src" alt="" loading="lazy">
-            @else
-                <Icon :name="icon" :size="32" />
-            @endif
-        </span>
-        <span class="sui-media__title">{{ title }}</span>
-        @if(subtitle)
-            <span class="sui-media__subtitle">{{ subtitle }}</span>
+    <div class="sui-media sui-media--{{ shape }} sui-media--{{ variant }} {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        <button type="button" class="sui-media__body" :aria-label="subtitle ? title + ', ' + subtitle : title" @click($view.emit('click'))>
+            <span class="sui-media__art">
+                @if(src)
+                    <img :src="src" alt="" loading="lazy">
+                @else
+                    <Icon :name="icon" :size="32" />
+                @endif
+            </span>
+            <span class="sui-media__meta">
+                @if(eyebrow)
+                    <span class="sui-media__eyebrow">{{ eyebrow }}</span>
+                @endif
+                <span class="sui-media__title">{{ title }}</span>
+                @if(subtitle)
+                    <span class="sui-media__subtitle">{{ subtitle }}</span>
+                @endif
+            </span>
+        </button>
+        @if(@hasSlot('footer'))
+            <div class="sui-media__footer">@slot('footer')</div>
         @endif
-    </button>
+    </div>
 </template>

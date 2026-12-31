@@ -54,16 +54,25 @@ fun SUISectionHeader(
     subtitle: String = "",
     chevron: Boolean = false,
     actionLabel: String = "",
+    collapsible: Boolean = false,
+    open: Boolean = true,
     layout: SUILayoutProps = SUILayoutProps.Default,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
     onAction: () -> Unit = {},
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalSUITheme.current.colors
-    if (actionLabel.isNotEmpty()) {
+    if (actionLabel.isNotEmpty() || trailing != null) {
         Row(modifier.suiComponentLayout(layout).fillMaxWidth().defaultMinSize(minHeight = 32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(title, style = suiTextStyle(14f, 20f, 700, colors.onSurfaceVariant), modifier = Modifier.semantics { heading() })
-            Text("$actionLabel →", style = suiTextStyle(13f, 20f, 600, colors.primary), modifier = Modifier.clickable(onClick = onAction).padding(4.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(title, style = suiTextStyle(14f, 20f, 700, colors.onSurfaceVariant), modifier = Modifier.semantics { heading() })
+                if (subtitle.isNotEmpty()) Text(subtitle, style = suiTextStyle(13f, 18f, 400, colors.onSurfaceVariant))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                trailing?.invoke()
+                if (actionLabel.isNotEmpty()) Text("$actionLabel →", style = suiTextStyle(13f, 20f, 600, colors.primary), modifier = Modifier.clickable(onClick = onAction).padding(4.dp))
+            }
         }
         return
     }
@@ -73,9 +82,14 @@ fun SUISectionHeader(
             .semantics { heading() },
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = suiTextStyle(22f, 28f, 700, colors.onSurface))
-            if (chevron) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-right", size = 20.0, color = "inherit") }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = suiTextStyle(22f, 28f, 700, colors.onSurface))
+                if (chevron && !collapsible) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SUIIcon(name = "chevron-right", size = 20.0, color = "inherit") }
+            }
+            if (collapsible) CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) {
+                SUIIcon(name = if (open) "chevron-down" else "chevron-right", size = 18.0, color = "inherit")
+            }
         }
         if (subtitle.isNotEmpty()) Text(subtitle, style = suiTextStyle(14f, 20f, 400, colors.onSurfaceVariant))
     }

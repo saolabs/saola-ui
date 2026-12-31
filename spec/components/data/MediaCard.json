@@ -28,6 +28,21 @@
     "icon": {
       "type": "string",
       "default": "image"
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "vertical",
+        "hero",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "note": "vertical: thẻ dọc mặc định; hero: ảnh rộng 16:9 nổi bật; horizontal: chữ trái + ảnh vuông phải"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "",
+      "note": "nhãn nhỏ/nguồn trên tiêu đề"
     }
   },
   "events": {
@@ -36,7 +51,13 @@
       "when": "bấm thẻ"
     }
   },
-  "slots": {},
+  "slots": {
+    "footer": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
   "states": [
     "enabled"
   ],

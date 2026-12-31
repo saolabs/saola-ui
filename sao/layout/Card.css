@@ -6,6 +6,14 @@
 
 .sui-card--outlined { background-color: var(--sui-color-surface-container-lowest); border: 1px solid var(--sui-color-outline-variant); }
 
+.sui-card--tone-primary { background-color: color-mix(in srgb, var(--sui-color-primary-container) 55%, var(--sui-color-surface-container-low)); border-color: color-mix(in srgb, var(--sui-color-primary) 24%, transparent); }
+.sui-card--tone-secondary { background-color: color-mix(in srgb, var(--sui-color-secondary-container) 60%, var(--sui-color-surface-container-low)); border-color: color-mix(in srgb, var(--sui-color-secondary) 24%, transparent); }
+.sui-card--tone-success { background-color: color-mix(in srgb, var(--sui-color-success-container) 55%, var(--sui-color-surface-container-low)); border-color: color-mix(in srgb, var(--sui-color-success) 24%, transparent); }
+.sui-card--tone-warning { background-color: color-mix(in srgb, var(--sui-color-warning-container) 55%, var(--sui-color-surface-container-low)); border-color: color-mix(in srgb, var(--sui-color-warning) 24%, transparent); }
+.sui-card--tone-error { background-color: color-mix(in srgb, var(--sui-color-error-container) 55%, var(--sui-color-surface-container-low)); border-color: color-mix(in srgb, var(--sui-color-error) 24%, transparent); }
+
+.sui-card__top, .sui-card__footer { display: flex; align-items: center; gap: 8px; }
+
 .sui-card__head { display: flex; flex-direction: column; gap: 2px; }
 
 .sui-card__title { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }

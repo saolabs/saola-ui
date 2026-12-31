@@ -20,6 +20,7 @@ pub fn render(props: &Props, key: impl Into<String>, on_click: Option<Handler>) 
     let (bg, fg) = match props.variant.as_str() {
         "filled" => (Some("primary"), "onPrimary"),
         "tonal" => (Some("secondaryContainer"), "onSecondaryContainer"),
+        "glass" => (Some("surfaceContainerLow"), if props.selected { "primary" } else { "onSurface" }),
         _ => (None, if props.selected { "primary" } else { "onSurfaceVariant" }),
     };
     if let Some(bg) = bg {

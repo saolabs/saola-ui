@@ -1,0 +1,46 @@
+@use saolaui::foundation::Icon
+
+@props(
+    title: string = '',
+    subtitle: string = '',
+    collapsible: boolean = false,
+    open: boolean = true,
+    suiLayoutStyle: string = '',
+    suiHidden: boolean = false,
+    suiClass: string = '',
+    suiStyle: string = ''
+)
+
+<template>
+    <section class="sui-list-group {{ suiClass }}" @class({ 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
+        @if(title || @hasSlot('trailing'))
+            <div class="sui-list-group__head">
+                <button #if="collapsible" type="button" class="sui-list-group__toggle" :aria-expanded="open ? 'true' : 'false'" @click($view.emit('toggle'))>
+                    <span class="sui-list-group__titles">
+                        <span class="sui-list-group__title">{{ title }}</span>
+                        @if(subtitle)
+                            <span class="sui-list-group__subtitle">{{ subtitle }}</span>
+                        @endif
+                    </span>
+                    <span class="sui-list-group__chevron" @class({ 'sui-list-group__chevron--closed': !open })>
+                        <Icon name="chevron-down" :size="18" />
+                    </span>
+                </button>
+                <div #else class="sui-list-group__titles">
+                    @if(title)
+                        <h3 class="sui-list-group__title">{{ title }}</h3>
+                    @endif
+                    @if(subtitle)
+                        <span class="sui-list-group__subtitle">{{ subtitle }}</span>
+                    @endif
+                </div>
+                @if(@hasSlot('trailing'))
+                    <div class="sui-list-group__trailing">@slot('trailing')</div>
+                @endif
+            </div>
+        @endif
+        @if(!collapsible || open)
+            <div class="sui-list-group__body">@children</div>
+        @endif
+    </section>
+</template>

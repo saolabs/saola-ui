@@ -11,7 +11,13 @@
 
 .sui-top-bar__side { display: flex; align-items: center; flex-shrink: 0; }
 
-.sui-top-bar__title { display: flex; align-items: center; flex: 1; min-width: 0; padding: 0 12px; }
+.sui-top-bar__title { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 0 12px; }
+
+.sui-top-bar__heading { display: flex; flex-direction: column; min-width: 0; }
+
+.sui-top-bar__subtitle { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--sui-color-on-surface-variant); }
+
+.sui-top-bar--large .sui-top-bar__subtitle { font-size: 20px; line-height: 26px; font-weight: 700; }
 
 .sui-top-bar__text {
   margin: 0;

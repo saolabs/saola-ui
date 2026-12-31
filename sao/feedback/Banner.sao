@@ -7,6 +7,7 @@
     compact: boolean = false,
     closable: boolean = false,
     closeLabel: string = 'Đóng',
+    icon: string = '',
     suiLayoutStyle: string = '',
     suiHidden: boolean = false,
     suiClass: string = '',
@@ -15,7 +16,7 @@
 
 <template>
     <div :role="tone === 'error' ? 'alert' : 'status'" class="sui-banner sui-banner--{{ tone }} {{ suiClass }}" @class({ 'sui-banner--compact': compact, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
-        <Icon #if="!compact" :name="tone === 'success' ? 'check-circle' : (tone === 'warning' ? 'warning' : (tone === 'error' ? 'error' : 'info'))" :size="20" />
+        <Icon #if="!compact" :name="icon ? icon : (tone === 'success' ? 'check-circle' : (tone === 'warning' ? 'warning' : (tone === 'error' ? 'error' : 'info')))" :size="20" />
         <div class="sui-banner__body">
             @if(title)
                 <p class="sui-banner__title">{{ title }}</p>

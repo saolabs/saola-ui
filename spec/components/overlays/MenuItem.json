@@ -30,6 +30,16 @@
       "type": "boolean",
       "default": false,
       "note": "mục đang chọn (ngôn ngữ hiện tại): dấu tích + aria-current"
+    },
+    "subtitle": {
+      "type": "string",
+      "optional": true,
+      "note": "dòng phụ nhỏ dưới nhãn chính (vd: 'Mới nhất trước' trong menu sắp xếp)"
+    },
+    "divider": {
+      "type": "boolean",
+      "default": false,
+      "note": "vẽ vạch chia nhóm ngay phía trên mục này"
     }
   },
   "events": {

@@ -41,6 +41,7 @@ public struct SUIIconButton: View {
             switch variant {
             case "filled": return (colors.primary, colors.onPrimary)
             case "tonal": return (colors.secondaryContainer, colors.onSecondaryContainer)
+            case "glass": return (colors.surface.opacity(0.68), selected ? colors.primary : colors.onSurface)
             default: return (.clear, selected ? colors.primary : colors.onSurfaceVariant)
             }
         }()
@@ -48,10 +49,7 @@ public struct SUIIconButton: View {
             SUIIcon(name: icon, size: size == "sm" ? 18 : 24, color: "inherit")
                 .foregroundStyle(fg)
                 .frame(width: d, height: d)
-                .background(Circle().fill(variant == "filled" ? theme.fill(colors) : AnyShapeStyle(bg)))
-                .overlay {
-                    if variant == "outlined" { Circle().strokeBorder(colors.outline, lineWidth: 1) }
-                }
+                .modifier(SUIIconGlassSurface(isGlass: variant == "glass", isFilled: variant == "filled", isOutlined: variant == "outlined", bg: bg, fill: theme.fill(colors), border: colors.outline, glassBorder: colors.outlineVariant.opacity(0.65)))
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -60,5 +58,35 @@ public struct SUIIconButton: View {
         .accessibilityLabel(label)
         .help(label)
         .suiLayout(layout)
+    }
+}
+
+private struct SUIIconGlassSurface: ViewModifier {
+    let isGlass: Bool
+    let isFilled: Bool
+    let isOutlined: Bool
+    let bg: Color
+    let fill: AnyShapeStyle
+    let border: Color
+    let glassBorder: Color
+
+    func body(content: Content) -> some View {
+        if isGlass {
+            if #available(iOS 26.0, macOS 26.0, *) {
+                content.glassEffect(.regular.interactive(), in: Circle())
+            } else {
+                content
+                    .background(.ultraThinMaterial, in: Circle())
+                    .background(Circle().fill(bg))
+                    .overlay { Circle().strokeBorder(glassBorder, lineWidth: 1) }
+                    .shadow(color: .black.opacity(0.1), radius: 6, y: 2)
+            }
+        } else {
+            content
+                .background(Circle().fill(isFilled ? fill : AnyShapeStyle(bg)))
+                .overlay {
+                    if isOutlined { Circle().strokeBorder(border, lineWidth: 1) }
+                }
+        }
     }
 }

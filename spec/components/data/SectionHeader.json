@@ -21,6 +21,16 @@
       "type": "string",
       "optional": true,
       "note": "nút chữ bên phải tiêu đề; có nó thì tiêu đề cỡ nhỏ"
+    },
+    "collapsible": {
+      "type": "boolean",
+      "default": false,
+      "note": "hiển thị mũi tên thu/mở ở cuối hàng (bấm phát sự kiện click)"
+    },
+    "open": {
+      "type": "boolean",
+      "default": true,
+      "note": "trạng thái mở khi collapsible=true"
     }
   },
   "events": {
@@ -33,7 +43,13 @@
       "when": "chạm/nhấp nút actionLabel"
     }
   },
-  "slots": {},
+  "slots": {
+    "trailing": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
   "states": [
     "enabled"
   ],

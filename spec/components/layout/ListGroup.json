@@ -1,0 +1,58 @@
+{
+  "name": "ListGroup",
+  "path": "saolaui::layout::ListGroup",
+  "exportRoot": true,
+  "phase": "U12",
+  "role": "group",
+  "layoutProps": true,
+  "props": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "collapsible": {
+      "type": "boolean",
+      "default": false,
+      "note": "cho phép bấm tiêu đề nhóm để thu gọn/mở rộng danh sách"
+    },
+    "open": {
+      "type": "boolean",
+      "default": true,
+      "note": "trạng thái mở khi collapsible=true"
+    }
+  },
+  "events": {
+    "toggle": {
+      "payload": null,
+      "when": "bấm tiêu đề nhóm khi collapsible=true"
+    }
+  },
+  "slots": {
+    "trailing": {
+      "content": "block",
+      "required": false,
+      "many": true
+    },
+    "default": {
+      "content": "block",
+      "required": false,
+      "many": true
+    }
+  },
+  "states": [
+    "enabled"
+  ],
+  "tokens": {
+    "container": "color.surfaceContainerLowest",
+    "border": "color.outlineVariant",
+    "shape": "shape.radius.lg"
+  },
+  "a11y": {
+    "minTarget": 0,
+    "label": "prop.title"
+  }
+}

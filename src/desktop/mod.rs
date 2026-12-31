@@ -82,6 +82,8 @@ pub mod image;
 pub mod link;
 #[path = "ListItem.rs"]
 pub mod list_item;
+#[path = "ListGroup.rs"]
+pub mod list_group;
 #[path = "Loading.rs"]
 pub mod loading;
 #[path = "Menu.rs"]
@@ -100,6 +102,8 @@ pub mod nav_item;
 pub mod nav_rail;
 #[path = "ProgressBar.rs"]
 pub mod progress_bar;
+#[path = "ProgressRing.rs"]
+pub mod progress_ring;
 #[path = "Radio.rs"]
 pub mod radio;
 #[path = "Rating.rs"]

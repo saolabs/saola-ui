@@ -116,23 +116,7 @@ public struct SUIButton<Label: View>: View {
             .padding(.horizontal, hPad)
             .frame(height: controlHeight)
             .frame(maxWidth: fullWidth ? .infinity : nil)
-            .background {
-                if style.isGlass {
-                    ZStack {
-                        shape.fill(.ultraThinMaterial)
-                        shape.fill(style.bg)
-                    }
-                } else {
-                    shape.fill(variant == "filled" ? theme.fill(colors) : AnyShapeStyle(style.bg))
-                }
-            }
-            .clipShape(shape)
-            .overlay {
-                if let b = style.border {
-                    shape.strokeBorder(b, lineWidth: 1)
-                }
-            }
-            .shadow(color: colors.shadow.opacity(sh.key.alpha), radius: sh.key.blur, x: 0, y: sh.key.y)
+            .modifier(SUIButtonSurface(isGlass: style.isGlass, isFilled: variant == "filled", bg: style.bg, fill: theme.fill(colors), border: style.border, shadowColor: colors.shadow.opacity(sh.key.alpha), shadowRadius: sh.key.blur, shadowY: sh.key.y))
             .frame(minHeight: SUISpace.minTarget)
             .contentShape(Rectangle())
         }
@@ -141,5 +125,42 @@ public struct SUIButton<Label: View>: View {
         .opacity(isBlocked ? 0.52 : 1.0)
         // Như `.sui-btn` trên web: `flex-shrink: 0`, chữ không xuống dòng và không bị cắt trong hàng
         .suiLayout(rigidLayout)
+    }
+}
+
+private struct SUIButtonSurface: ViewModifier {
+    let isGlass: Bool
+    let isFilled: Bool
+    let bg: Color
+    let fill: AnyShapeStyle
+    let border: Color?
+    let shadowColor: Color
+    let shadowRadius: CGFloat
+    let shadowY: CGFloat
+
+    func body(content: Content) -> some View {
+        let shape = Capsule(style: .continuous)
+        if isGlass {
+            if #available(iOS 26.0, macOS 26.0, *) {
+                content.glassEffect(.regular.interactive(), in: shape)
+            } else {
+                content
+                    .background {
+                        ZStack {
+                            shape.fill(.ultraThinMaterial)
+                            shape.fill(bg)
+                        }
+                    }
+                    .clipShape(shape)
+                    .overlay { if let b = border { shape.strokeBorder(b, lineWidth: 1) } }
+                    .shadow(color: shadowColor, radius: shadowRadius, x: 0, y: shadowY)
+            }
+        } else {
+            content
+                .background(shape.fill(isFilled ? fill : AnyShapeStyle(bg)))
+                .clipShape(shape)
+                .overlay { if let b = border { shape.strokeBorder(b, lineWidth: 1) } }
+                .shadow(color: shadowColor, radius: shadowRadius, x: 0, y: shadowY)
+        }
     }
 }
