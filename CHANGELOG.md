@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.19 - 2026-12-31
+
+- Thêm (iOS 26+): `NavBar` và `NavItem` đẩy danh sách mục (kèm icon `UIImage` template 24pt) lên `UITabBarController` gốc của `saola-native` (0.4.16+) để dùng hiệu ứng giọt nước kính lỏng hệ thống; `Scaffold` ẩn `bottomBar` khi mở ngăn kéo trái.
+- Sửa (web): danh sách `Menu` tự cuộn khi dài hơn phần màn hình còn lại (cả khi mở xuống lẫn mở lên).
+
 ## 0.3.18 - 2026-12-31
 
 - Sửa (web): phím Escape đóng `Menu` và trả focus về nút mở. Menu nằm trong hộp thoại thì Escape chỉ đóng menu.
