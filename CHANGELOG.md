@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành
+## 0.3.17 - 2026-12-31
 
 - Thêm: spec của prop nhận object khai được `keys`; `Theme` khai các khoá của `colors`. Với saola-compiler 0.0.26, gõ sai khoá (`sidebr`) là lỗi khi `saola check` và khi biên dịch; trước đây màu lặng lẽ giữ mặc định.
 
