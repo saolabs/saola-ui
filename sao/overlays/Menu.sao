@@ -12,7 +12,7 @@
     suiClass: string = '',
     suiStyle: string = ''
 )
-@state(open: boolean = false, edge: number = 0, top: number = 0, bottom: number = 0)
+@state(open: boolean = false, up: boolean = false, edge: number = 0, top: number = 0, bottom: number = 0)
 
 <script setup lang="ts">
     // Danh sách neo theo mép phải của nút. CSS cần vị trí nút trên màn hình để đẩy danh sách vào khi nút nằm sát mép trái,
@@ -20,7 +20,9 @@
     function toggle(e: MouseEvent) {
         (e.currentTarget as HTMLElement).focus(); // Safari không focus nút khi bấm chuột, mà onKey chỉ nhận phím khi focus nằm trong menu
         const at = ((e.currentTarget as HTMLElement).closest('.sui-menu') as HTMLElement).getBoundingClientRect();
-        setEdge(at.right);
+        const main = (e.currentTarget as HTMLElement).closest('.sui-scaffold__main'); // trong Scaffold, mép trái là mép cột nội dung: cột bên nằm đè lên phần tràn ra
+        setEdge(at.right - (main ? main.getBoundingClientRect().left : 0));
+        setUp(placement === 'top' || (window.innerHeight - at.bottom < 240 && at.top > window.innerHeight - at.bottom)); // hết chỗ phía dưới thì mở lên trên
         setTop(at.top);
         setBottom(at.bottom);
         setOpen(!open);
@@ -45,7 +47,7 @@
         @endif
         @if(open)
             <div class="sui-menu__scrim" @click(setOpen(false))></div>
-            <div role="menu" class="sui-menu__list" @class({ 'sui-menu__list--top': placement === 'top' }) :style="'--sui-menu-edge: ' + edge + 'px; --sui-menu-top: ' + top + 'px; --sui-menu-bottom: ' + bottom + 'px'" @click(setOpen(false))>@children</div>
+            <div role="menu" class="sui-menu__list" @class({ 'sui-menu__list--top': up }) :style="'--sui-menu-edge: ' + edge + 'px; --sui-menu-top: ' + top + 'px; --sui-menu-bottom: ' + bottom + 'px'" @click(setOpen(false))>@children</div>
         @endif
     </div>
 </template>

@@ -15,6 +15,39 @@ fn web_menu_list_is_kept_inside_the_screen() {
     let css = read("saola-ui.css");
     let list = css.lines().find(|l| l.starts_with(".sui-menu__list {")).unwrap();
     assert!(list.contains("right: 0; translate: max(0px, 100% + 8px - var(--sui-menu-edge, 100vw));"), "{list}");
+
+    // trong Scaffold, khoảng trống tính từ mép cột nội dung: tính từ mép màn hình thì cột bên che phần trái của danh sách
+    assert!(sao.contains("closest('.sui-scaffold__main')") && sao.contains("setEdge(at.right - (main ? main.getBoundingClientRect().left : 0));"));
+}
+
+/// `Text maxLines="2" ellipsis`: số dòng đi từ prop sang CSS qua một biến, và `display: block` trong style sẽ làm CSS cắt dòng mất tác dụng.
+#[test]
+fn web_text_is_cut_at_its_line_count() {
+    let read = |file: &str| fs::read_to_string(library_dir().join("sao").join(file)).unwrap();
+    assert!(read("foundation/Text.sao").contains("(ellipsis && maxLines > 1 ? '; --sui-text-lines: ' + maxLines + ';' : '; display: block;')"));
+    let css = read("saola-ui.css");
+    let (_, rule) = css.split_once(".sui-text--ellipsis {").unwrap();
+    let rule = rule.split('}').next().unwrap();
+    assert!(rule.contains("display: -webkit-box;") && rule.contains("-webkit-line-clamp: var(--sui-text-lines);"), "{rule}");
+}
+
+/// Menu của một dòng mở ra ngoài khung `ListGroup`: khung mà cắt phần tràn thì menu ở dòng cuối chỉ còn một vạch.
+#[test]
+fn web_menu_opened_from_a_list_row_is_not_cut_by_the_list() {
+    let read = |file: &str| fs::read_to_string(library_dir().join("sao").join(file)).unwrap();
+    let css = read("saola-ui.css");
+    let body = css.lines().find(|l| l.starts_with(".sui-list-group__body {")).unwrap();
+    assert!(!body.contains("overflow"), "{body}");
+    assert!(css.contains(".sui-list-group__body > :last-child { border-end-start-radius"), "dòng cuối phải tự bo góc theo khung");
+    let sao = read("overlays/Menu.sao");
+    assert!(sao.contains("setUp(placement === 'top' || ") && sao.contains("'sui-menu__list--top': up"), "hết chỗ phía dưới thì mở lên");
+}
+
+/// View xoá `value` sau khi gửi thì ô phải trống: thuộc tính `value` của thẻ không đổi chữ người dùng đã gõ, `@bind` thì có.
+#[test]
+fn web_text_field_follows_its_value() {
+    let sao = fs::read_to_string(library_dir().join("sao/inputs/TextField.sao")).unwrap();
+    assert_eq!(sao.matches(" @bind(value) ").count(), 2, "cả ô một dòng lẫn nhiều dòng");
 }
 
 /// Danh sách dài hơn phần màn hình còn lại phải cuộn được, mở xuống hay mở lên cũng vậy; không thì mục ở đầu nằm ngoài màn hình.

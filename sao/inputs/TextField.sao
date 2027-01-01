@@ -24,16 +24,16 @@
     }
 </script>
 
-{{-- ponytail: value chỉ là giá trị đầu trên web (ô giữ chữ đang gõ); đổi value từ ngoài sau khi gõ chưa ghi đè ô. --}}
+{{-- `@bind(value)`: view đổi `value` (xoá ô sau khi gửi) thì chữ trong ô đổi theo, kể cả khi người dùng đã gõ; không đụng ô khi bộ gõ đang ghép dấu. --}}
 <template>
     <label class="sui-field {{ suiClass }}" @class({ 'sui-field--error': error, 'sui-field--disabled': disabled, 'sui-hidden': suiHidden }) :style="suiLayoutStyle + suiStyle">
         @if(label)
             <span class="sui-field__label">{{ label }}</span>
         @endif
         @if(multiline)
-            <textarea class="sui-field__input" :rows="rows" :style="'min-height:' + (rows * 1.5 + 1.6) + 'em'" :name="name || null" :autocomplete="autocomplete || null" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value))>{{ value }}</textarea>
+            <textarea class="sui-field__input" :rows="rows" :style="'min-height:' + (rows * 1.5 + 1.6) + 'em'" :name="name || null" :autocomplete="autocomplete || null" @bind(value) :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value))></textarea>
         @else
-            <input class="sui-field__input" :type="type" :name="name || null" :autocomplete="autocomplete || null" :value="value" :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value)) @keydown(onKey($event))>
+            <input class="sui-field__input" :type="type" :name="name || null" :autocomplete="autocomplete || null" @bind(value) :placeholder="placeholder" :aria-label="label ? label : placeholder" @disabled(disabled) @input($view.emit('input', $event.target.value)) @keydown(onKey($event))>
         @endif
         @if(error)
             <span class="sui-field__error">{{ error }}</span>

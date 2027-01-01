@@ -16,4 +16,8 @@
 
 .sui-list-group__trailing { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-.sui-list-group__body { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--sui-radius-lg, 16px); background-color: var(--sui-color-surface-container-lowest); border: 1px solid var(--sui-color-outline-variant); }
+/* Bo góc dòng đầu và dòng cuối thay cho `overflow: hidden`: khung cắt phần tràn thì cắt luôn menu mở từ một dòng. */
+.sui-list-group__body { display: flex; flex-direction: column; border-radius: var(--sui-radius-lg, 16px); background-color: var(--sui-color-surface-container-lowest); border: 1px solid var(--sui-color-outline-variant); }
+
+.sui-list-group__body > :first-child { border-start-start-radius: calc(var(--sui-radius-lg, 16px) - 1px); border-start-end-radius: calc(var(--sui-radius-lg, 16px) - 1px); }
+.sui-list-group__body > :last-child { border-end-start-radius: calc(var(--sui-radius-lg, 16px) - 1px); border-end-end-radius: calc(var(--sui-radius-lg, 16px) - 1px); }

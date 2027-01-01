@@ -13,8 +13,10 @@
 }
 
 .sui-text--ellipsis {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--sui-text-lines);
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .sui-text--single-ellipsis {
