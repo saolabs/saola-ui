@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 - 2027-01-01
+
+- Sửa (web): `Text` có `ellipsis` và `maxLines` từ 2 trở lên nay cắt đúng số dòng; trước đây chữ hiện hết vì thẻ luôn là `display: block`.
+- Sửa (web): danh sách `Menu` nằm trong cột nội dung của `Scaffold` không còn bị cột bên che phần trái.
+- Sửa (web): menu mở từ một dòng trong `ListGroup` không còn bị khung danh sách cắt mất; hết chỗ phía dưới nút thì menu tự mở lên trên.
+- Sửa (web): đổi `value` của `TextField` từ view (ví dụ xoá ô sau khi gửi) nay đổi chữ trong ô, kể cả khi người dùng đã gõ.
+
 ## 0.4.1 - 2027-01-01
 
 - Sửa (web SSR): bọc `@slot('trailing')` của `SectionHeader` trong phần tử `<span>` và thay `Math.min`/`Math.max`/`Math.round` ở `ProgressRing` bằng phép so sánh chuẩn để biên dịch sạch sang MiniJinja SSR.
