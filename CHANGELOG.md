@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 - 2027-01-01
+
+- Sửa (web): bấm nút, menu, ô bật tắt nằm trong `ListItem` không còn kích hoạt cả hàng, giống iOS và Android.
+- Sửa (web): `subtitle` dài của `MenuItem` xuống dòng, không còn bị mép danh sách cắt mất.
+- Sửa (Android): chữ đặt thẳng trong `<Theme>` giữ cỡ chữ, dãn dòng, giãn chữ, độ đậm của trang như web, chỉ đổi sang họ phông của thư viện. Trước đây nó về kiểu `bodyLarge` của Material (16sp, giãn 0,5sp), nên trông thưa hơn web. `fontScale` của `Theme` vì vậy không còn phóng loại chữ này, cũng như web.
+
 ## 0.4.2 - 2027-01-01
 
 - Sửa (web): `Text` có `ellipsis` và `maxLines` từ 2 trở lên nay cắt đúng số dòng; trước đây chữ hiện hết vì thẻ luôn là `display: block`.
