@@ -1153,7 +1153,7 @@ a.sui-menu__item { text-decoration: none; }
 
 .sui-menu__label { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 1px; }
 
-.sui-menu__subtitle { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sui-color-on-surface-variant); }
+.sui-menu__subtitle { white-space: normal; overflow-wrap: anywhere; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--sui-color-on-surface-variant); }
 
 .sui-menu__item--divider { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--sui-color-outline-variant); }
 

@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -11,6 +13,8 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.isSpecified
 import dev.saola.saolanative.SaolaValue
 
 @Immutable
@@ -170,11 +174,13 @@ fun SUITheme(
     val material = remember(scheme, isDark) { scheme.toMaterial(isDark) }
     val family = SUIFont.rememberFamily()
     val typography = remember(family, next.fontScale) { suiMaterialTypography(family, next.fontScale) }
-    // thành phần Material3 dùng thẳng (nút, bộ chọn ngày/giờ, DropdownMenu, AlertDialog) và chữ trần trong view theo màu và font của theme
+    val page = LocalTextStyle.current
+    // thành phần Material3 dùng thẳng (nút, bộ chọn ngày/giờ, DropdownMenu, AlertDialog) theo màu và bảng chữ của theme
     androidx.compose.material3.MaterialTheme(colorScheme = material, typography = typography) {
         CompositionLocalProvider(
             LocalSUITheme provides next,
             LocalContentColor provides scheme.onSurface,
+            LocalTextStyle provides suiBareTextStyle(page, typography),
         ) {
             // khối như <div> của web: các con xếp dọc (Box sẽ chồng chúng lên nhau)
             androidx.compose.foundation.layout.Column(modifier = Modifier.background(scheme.surface)) {
@@ -189,6 +195,13 @@ internal fun SUIColorScheme.painted(colors: SaolaValue): SUIColorScheme {
     fun hex(key: String) = (colors[key] as? SaolaValue.Str)?.let { parseHexColor(it.v) }
     return copy(surface = hex("surface") ?: surface, sidebar = hex("sidebar") ?: sidebar, rail = hex("rail") ?: rail)
 }
+
+/**
+ * Chữ trần trong Theme: như `.sui-theme` của web, chỉ đổi họ phông và màu; cỡ, dãn dòng, giãn chữ là của trang.
+ * `MaterialTheme` thì đặt lại tất cả thành `bodyLarge`, nên chỉ dùng kiểu đó khi bên ngoài chưa ai đặt cỡ chữ.
+ */
+internal fun suiBareTextStyle(page: TextStyle, typography: Typography): TextStyle =
+    if (page.fontSize.isSpecified) page.copy(fontFamily = typography.bodyLarge.fontFamily, color = Color.Unspecified) else typography.bodyLarge
 
 /** Bảng chữ Material3 với font của thư viện; thiếu nó thì chữ rơi về font hệ thống. */
 private fun suiMaterialTypography(family: androidx.compose.ui.text.font.FontFamily, scale: Float): androidx.compose.material3.Typography {

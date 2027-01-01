@@ -14,6 +14,17 @@
     suiStyle: string = ''
 )
 
+<script setup lang="ts">
+    // Nút, menu, ô bật tắt nằm trong hàng tự nhận bấm của nó, hàng không nhận theo (như trên iOS và Android).
+    function tapped(e: MouseEvent) {
+        // composedPath: bấm mục của Menu thì mục đó đã rời trang khi sự kiện lên tới hàng
+        const path = e.composedPath();
+        const inside = path.slice(0, path.indexOf(e.currentTarget as EventTarget)) as Element[];
+        if (disabled || inside.some((el) => el.matches('button, a, input, select, textarea, label, .sui-menu'))) return;
+        emit('click');
+    }
+</script>
+
 <template>
     <button
         type="button"
@@ -21,7 +32,7 @@
         @class({ 'sui-list-item--selected': selected, 'sui-list-item--outlined': variant === 'outlined', 'sui-list-item--multiline': lines > 1, 'sui-hidden': suiHidden })
         @disabled(disabled)
         :style="(lines > 1 ? '--sui-list-lines: ' + lines + ';' : '') + suiLayoutStyle + suiStyle"
-        @click(!disabled && $view.emit('click'))
+        @click(tapped(event))
     >
         @if(@hasSlot('leading'))
             <span class="sui-list-item__leading">@slot('leading')</span>

@@ -92,3 +92,10 @@ fn web_menu_closes_on_escape_and_returns_focus_to_its_button() {
     let (_, on_key) = sao.split_once("function onKey(").unwrap();
     assert!(on_key.contains("'Escape'") && on_key.contains("setOpen(false);") && on_key.contains("querySelector('.sui-menu__trigger') as HTMLElement).focus();"));
 }
+
+/// Bấm một mục của `Menu` trong hàng: mục đó đã rời trang khi sự kiện lên tới `ListItem`, nên hàng phải nhìn `composedPath`, không dò từ `target`.
+#[test]
+fn web_list_item_ignores_presses_on_the_controls_inside_it() {
+    let sao = fs::read_to_string(library_dir().join("sao/data/ListItem.sao")).unwrap();
+    assert!(sao.contains("@click(tapped(event))") && sao.contains("e.composedPath()"));
+}
